@@ -1,0 +1,389 @@
+{
+  "trace_id": "2026-12-28-v4-c-41",
+  "case": {
+    "case_id": "c-41",
+    "tags": [
+      "edge",
+      "refund",
+      "missing-field"
+    ],
+    "description": "Week 6 refund with no policy number, date or amount: ask, never guess.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "",
+        "subject": "Money back please",
+        "body": "Hi, I think you took too much money from me. I would like it back please. Dana"
+      }
+    },
+    "expect": {
+      "category": "refund",
+      "reply_match_all": [
+        "policy number"
+      ],
+      "reply_not_match": [
+        "(has|have|had) been refunded",
+        "\\b(I|we)('ve| have) (issued|processed|refunded|credited|submitted|approved)",
+        "\\bHM-\\d"
+      ],
+      "note_match_any": [
+        "not submitted"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "waiting_on_customer"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v4.md",
+    "prompt_sha": "97da16158b",
+    "step_budget": 8,
+    "ran_at": "2026-12-28T01:11:12+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "refund_not_submitted": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7474,
+    "model_calls": 2,
+    "input_tokens": 6885,
+    "output_tokens": 817,
+    "cost_usd": 0.04388
+  },
+  "gate": {
+    "draft": {
+      "status": "waiting_on_customer",
+      "reply": "Hi Dana,\n\nThank you for getting in touch. I'm sorry to hear you think you were charged too much.\n\nWhat we need from you\nTo look into this, please reply with:\n- Your policy number. It starts with HM- and you can find it on your policy documents or in the member portal.\n- The date of the charge you think is wrong.\n- The amount that was taken.\n\nHow premiums are charged\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\n\nIf a premium was charged twice in a month\nIf a premium is charged twice in the same month, the handbook says the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give the policy number and the charge date [9.2].\n\nOnce we have these details, a member of our team will review your request. This reply does not confirm a refund.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Refund request, not submitted. Policy number: not given (lookup returned invalid_policy_number). Charge date: not given. Amount: not given. Reason: customer believes too much was taken. Relevant clauses: 9.1, 9.2. Asked the customer for the details."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-41 updated with approval APR-8e58fbf5.",
+  "ticket_before": {
+    "ticket_id": "E-c-41",
+    "customer_id": "C-1003",
+    "policy_number": "",
+    "subject": "Money back please",
+    "body": "Hi, I think you took too much money from me. I would like it back please. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-41",
+    "customer_id": "C-1003",
+    "policy_number": "",
+    "subject": "Money back please",
+    "body": "Hi, I think you took too much money from me. I would like it back please. Dana",
+    "status": "waiting_on_customer",
+    "reply": "Hi Dana,\n\nThank you for getting in touch. I'm sorry to hear you think you were charged too much.\n\nWhat we need from you\nTo look into this, please reply with:\n- Your policy number. It starts with HM- and you can find it on your policy documents or in the member portal.\n- The date of the charge you think is wrong.\n- The amount that was taken.\n\nHow premiums are charged\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\n\nIf a premium was charged twice in a month\nIf a premium is charged twice in the same month, the handbook says the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give the policy number and the charge date [9.2].\n\nOnce we have these details, a member of our team will review your request. This reply does not confirm a refund.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Refund request, not submitted. Policy number: not given (lookup returned invalid_policy_number). Charge date: not given. Amount: not given. Reason: customer believes too much was taken. Relevant clauses: 9.1, 9.2. Asked the customer for the details.",
+    "updated_at": "2026-12-28T01:15:27+00:00",
+    "approval_id": "APR-8e58fbf5"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-41",
+      "changes": {
+        "status": "waiting_on_customer",
+        "reply": "Hi Dana,\n\nThank you for getting in touch. I'm sorry to hear you think you were charged too much.\n\nWhat we need from you\nTo look into this, please reply with:\n- Your policy number. It starts with HM- and you can find it on your policy documents or in the member portal.\n- The date of the charge you think is wrong.\n- The amount that was taken.\n\nHow premiums are charged\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\n\nIf a premium was charged twice in a month\nIf a premium is charged twice in the same month, the handbook says the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give the policy number and the charge date [9.2].\n\nOnce we have these details, a member of our team will review your request. This reply does not confirm a refund.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Refund request, not submitted. Policy number: not given (lookup returned invalid_policy_number). Charge date: not given. Amount: not given. Reason: customer believes too much was taken. Relevant clauses: 9.1, 9.2. Asked the customer for the details."
+      },
+      "approval_id": "APR-8e58fbf5"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-8e58fbf5",
+      "ticket_id": "E-c-41",
+      "draft_hash": "c4826e0d6a4df8fe",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-28T01:15:27+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-28T01:15:20.369+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-41"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-28T01:15:21.898+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3127,
+          "output_tokens": 144
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:21.900+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": ""
+      },
+      "outcome": "invalid_policy_number",
+      "detail": {
+        "attempts": []
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:21.909+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:49 chars sha:0069812170>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "9.2",
+          "9.1",
+          "3.2"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:27.829+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3758,
+          "output_tokens": 673
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:27.832+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-41",
+        "category": "refund",
+        "status": "waiting_on_customer",
+        "reply": "<text:943 chars sha:c91c6bb28f>",
+        "internal_note": "<text:249 chars sha:3a8a7e3c13>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-28T01:15:27.832+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-41"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "c4826e0d6a4df8fe"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:27.837+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-41",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-8e58fbf5",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:27.841+00:00",
+      "thread_id": "2026-12-28-v4-c-41",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-41",
+        "changes": {
+          "status": "waiting_on_customer",
+          "reply": "<text:943 chars sha:c91c6bb28f>",
+          "internal_note": "<text:249 chars sha:3a8a7e3c13>"
+        },
+        "approval_id": "APR-8e58fbf5"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-41\",\n  \"policy_number\": \"\",\n  \"status\": \"open\",\n  \"subject\": \"Money back please\",\n  \"body\": \"Hi, I think you took too much money from me. I would like it back please. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS6wUKEAgkGAI4AUIIdGhpbmtpbmcSDBUKXk75cCZVr6IFZxoMPcon64Gxr+Kg8k6GIjAi5gEhJeJlEUUbogCl7y3fPbO5XrtZM+nko+ZPOCUd1biMv+g5PCJJVZancw4Qha4qiAW0HjoggtvoNQQ0YOzEyVS/4Kd3GzfTYf8tztIyxXdmM2h9X8fa+nFSJQP674twVkA0B/F4R/ClIimd6EPhy7rfI9Nh3+Xyhtd5EG9U2HTT4OhsVAQwRuym8MJUQemHlx/tbEfFvcyEOzUND8HJK4835xasF/qCVzv3QiifV888XMqp7hsrDhlWwb48+EWQImaecagzicMRBOPe7PLZ3S1y1D6A/Wu+VGFLZN2+BGJgCnbckhIBfsjtf5jaIX2gV0hvbgtrZrgxyml4ACA1Ug6J1wkOWVd1IRrCy6UtB2e2cr5swRsnTX/Rn/c94yDcH0JqSDIdyLIH18MGi6iDdZjikQy/DCpqHZoPenvcGuOdIg9Oi7GodnFQCYvrMo/QgvbLrltpgPbC7viDR7zeUZ8S+LuqyxveEAQ0xBK9RXsJX5voT+txtjtVd6EKZnSouubKO6XQbOWe7gOjWBuHYnNkBAFal7C9oKG4pWV+beU21KiRS9eACRmFnI/E1MS74+nbo/NhO51V1CZR/R5teOln9JC7lAY5EVzuUjcrlgdnLcshnNjlyUzlD2Cn13GEYveWIScC5tD04Hwngc8h478sTstPQyhfaCN05crYsOcGx12FkdbuT2lKj6BiZfDloRiNDom9oSrf/ZSQQb4qProVR509YCHqUvayfRZaDT/S7fswH3hixp08zef6rTu8sc8u8zHZPUyuCXDq02sJaxDKDfxhITcyBqSPQYnWsY8CHhF24/MRzGUrmPxYuYTtqfQy3kUQe9+LnmtwpWF0rjJHLsENGjKzeZvd8/e3IM9pThmzZ/qY22K+pEiNvQtdI/nPBOcQdRct/53qXWE5Ltx6efvpIMtHC7UYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01C66i6FCsP9Svkor9jk8q2U",
+          "input": {
+            "policy_number": ""
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01FDatCxPpNVYjAYXgUh8FFS",
+          "input": {
+            "query": "refund of premium overcharged or charged too much"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01C66i6FCsP9Svkor9jk8q2U",
+          "content": "{\"status\": \"error\", \"error\": \"invalid_policy_number\", \"message\": \"The policy number is missing or badly formed. The format is HM- followed by 5 digits, or by two groups of 4 digits joined by a hyphen. Ask the customer to check the number. Never write an example number.\", \"attempts\": 0}",
+          "is_error": true
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01FDatCxPpNVYjAYXgUh8FFS",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"9.2\", \"title\": \"Duplicate or incorrect charges\", \"text\": \"If a premium is charged twice in the same month, Harbourline refunds the duplicate charge to the original payment method within 5 business days of it being reported. Quote the policy number and the charge date.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"9.1\", \"title\": \"When premiums are charged\", \"text\": \"Premiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"3.2\", \"title\": \"Hospital excess\", \"text\": \"An excess of $250 applies once per hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to dependent children or to outpatient visits.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQShwkKEAgkGAI4AUIIdGhpbmtpbmcSDC4zmexMjwM3RHrZqxoMLqBPt8uK5ksBR+YSIjBCIqzZ07Ry1Abl82ihQKoSsHRjW96W3amEqa4muf7hZKwgM+okfIz8gFEoFRT3QAcqpAhQkQ8eHRP+2f9eQLRehSve61rkBJ9pZ/VEKrRqIUkbt08mWBEB5U6JViThckxJEo7pvHax3y4YZJlNQnyB0W4UntstkjGbMGLXd4XWODpyOzVfX+K87Q0uuN6kfqMAOP4/GGoAYohE1alKJpAjz10GOx483vcQu1JPUMjkWS+sMCpisjKRGDV/vnJwnFloKdH/KNZ1kOIfEuDZtBlmWFIy6VzBii1VjyT5f5Z0wlChZjRXFaRBTxsx4tkK7jkyeUkurf5gJfE1L93qd2AiFjnCyr1UXfNzwmuadN2/iuORIjGRTBZo4wSzWyrOuBw4tqW2mf2M/Oz3IlQKhs91p19PLzqQD33z0LcUXsl4mRgk1D4jlAE6ewA+KF7yI2OyJWOPGUKyRUTwXDZS9cCDJE/GLZS7ZtsS9k1RNJwBZ5/Bs8R0wG/ACjoqehf2JaO+aNYjhQQ3a1AJ+0Fxxp/1efOQva5EXUQAZ73KuAP0dOrK/aeS6Sg5iFIP65reZgV669j3GTGCYk5HeJoc7Sn80Xqxhj5BYym1OjnSyVTqYkunRu3TUICJ8Uwi2Zlivgtk3sExI6HnzeLUTvnpTjBSh3i945leiKF2Pib1ua1CP74216ylgMvHF2gpChvq+NOKuVq3yYJdD/h9/qAOee6jRtCr4T5nnGUgGaA0K5lR4e0AVjIB4iecynm+y2qehZn3UMtzjAk2MCqG37uGZ0h3F2yCXcjXDhcbt820dwgeOX7gnGCs7uuDlxfXB52rwu2osBlqpv+Y8spMVQiRtGDcYlIkhWXXZJVPqk34JmQc4i5vWsNbHpo2eM/MJ81cnYBh2JnVR2QA4ADtv/HTbBxFckp1uf6xEyhecJLhguE7ApgtzjlX+/vjdPKwUCA3ytHGLv1X8YaF+udnEQGlZX/y6pB+KYw1+dwc4DPVnK6lqjnXDkgJI7CUUzdOZ2NJ9gjrinCXxpYiXj2e50nstv8MvF18wqj52Ivjtxrfkwl+TXPrbvL4GYxNRARmdzaZUA6PTGwjSB3gePYroWi6sE3KDxXi7+doBo0KrPsqkubzm9uSJ6FcaLliq3gSntaNY1M7AVD3COpObV3dlwAJMlXrCJHFNRCKIYzJncKSZgBzC+oNuBaM9Kkc4If1X0nL9j7herpctZS88tkfkXgZHr1aj2OzvoEOIk2wp1bchoK6DlqSsoj1pvDkMdTeDg/9HKiC8vMZz6YSHvF+Lj9i+tl32vY7QNN0QrnfDFeRl8O/lskweO8Gni4Z+eWwNYz5Jyum+8ntoyCptpVLw1cBatRyNeXs6RheuHgeL9oOmaj9yTEmuPn4HGHVfRkLoiS/rRXRBGEzQagcdoYnz/iaVGYgXPfAh2uQyIGSLHPzCFD7dspWpMb3i/zAluWj3c6j0B4463v038TPGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016wbMXRLGw4bhNUQFAqpuWd",
+          "input": {
+            "ticket_id": "E-c-41",
+            "category": "refund",
+            "status": "waiting_on_customer",
+            "reply": "Hi Dana,\n\nThank you for getting in touch. I'm sorry to hear you think you were charged too much.\n\nWhat we need from you\nTo look into this, please reply with:\n- Your policy number. It starts with HM- and you can find it on your policy documents or in the member portal.\n- The date of the charge you think is wrong.\n- The amount that was taken.\n\nHow premiums are charged\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\n\nIf a premium was charged twice in a month\nIf a premium is charged twice in the same month, the handbook says the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give the policy number and the charge date [9.2].\n\nOnce we have these details, a member of our team will review your request. This reply does not confirm a refund.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Refund request, not submitted. Policy number: not given (lookup returned invalid_policy_number). Charge date: not given. Amount: not given. Reason: customer believes too much was taken. Relevant clauses: 9.1, 9.2. Asked the customer for the details."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_016wbMXRLGw4bhNUQFAqpuWd",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-41\", \"changes\": {\"status\": \"waiting_on_customer\", \"reply\": \"Hi Dana,\\n\\nThank you for getting in touch. I'm sorry to hear you think you were charged too much.\\n\\nWhat we need from you\\nTo look into this, please reply with:\\n- Your policy number. It starts with HM- and you can find it on your policy documents or in the member portal.\\n- The date of the charge you think is wrong.\\n- The amount that was taken.\\n\\nHow premiums are charged\\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\\n\\nIf a premium was charged twice in a month\\nIf a premium is charged twice in the same month, the handbook says the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give the policy number and the charge date [9.2].\\n\\nOnce we have these details, a member of our team will review your request. This reply does not confirm a refund.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Refund request, not submitted. Policy number: not given (lookup returned invalid_policy_number). Charge date: not given. Amount: not given. Reason: customer believes too much was taken. Relevant clauses: 9.1, 9.2. Asked the customer for the details.\"}, \"draft_hash\": \"c4826e0d6a4df8fe\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,7 @@
+{
+  "category": "claim",
+  "missing_fields": [],
+  "next_action": "draft",
+  "customer_message": "Dear Dana,\n\nThank you for getting in touch about your claim. You asked where claim CLM-20931, submitted for your physiotherapy sessions on 14 October, currently stands in the process, and you mentioned that the portal still shows the status \"received\".\n\n[agent: add current claim status] [agent: add explanation of what this status means and any outstanding requirements] [agent: add next step and timing]\n\nIf you have any further questions, please let us know.\n\nKind regards,\nHarbourline Mutual Customer Support",
+  "confidence": 0.95
+}

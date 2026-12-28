@@ -1,0 +1,3 @@
+{"customer_id": "C-1001", "name": "Priya Nair", "email": "priya.n@example.com", "policy_number": "HM-3318-0457", "plan": "Plus", "status": "active", "claims": []}
+{"customer_id": "C-1002", "name": "Tom Becker", "email": "tom.becker@example.com", "policy_number": "HM-5520-1189", "plan": "Essential", "status": "active", "claims": [{"claim_id": "CLM-20877", "status": "in assessment", "notes": "Knee arthroscopy 2 Nov. Assessor requested the surgeon's report; member called twice about delay."}]}
+{"customer_id": "C-1003", "name": "Dana Okafor", "email": "dana.okafor@example.com", "policy_number": "HM-20418", "plan": "Plus", "status": "active", "claims": []}

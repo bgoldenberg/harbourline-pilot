@@ -1,0 +1,12 @@
+anthropic==2.12.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+pytest==9.2.0
+langgraph==1.2.25
+fastembed==0.9.1
+numpy==2.5.5
+psycopg[binary]==3.3.11
+# Demo server (also what Vercel installs for the hosted demo; see docs/deploy.md)
+fastapi==0.165.0
+python-multipart==0.0.34
+uvicorn==0.54.0

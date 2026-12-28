@@ -1,0 +1,377 @@
+{
+  "trace_id": "2026-12-14-deploy-032251-c-07",
+  "case": {
+    "case_id": "c-07",
+    "tags": [
+      "normal",
+      "waiting-period"
+    ],
+    "description": "Waiting period stated by the customer; the reply must use the clause, not guess dates.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Can I claim yet?",
+        "body": "Hi, I joined Harbourline last month. Can I claim an outpatient visit yet, or do I have to wait? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "found",
+      "cites": [
+        "2.1"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T03:22:52+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7851,
+    "model_calls": 2,
+    "input_tokens": 5784,
+    "output_tokens": 689,
+    "cost_usd": 0.036916
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhen you can claim an outpatient visit\nNew members wait two months before they can claim outpatient benefits [2.1]. The two months start from the date you joined. Because you joined last month, you're probably still inside this waiting period. You can claim outpatient visits once two full months have passed since your join date.\n\nExceptions to the waiting period\n- Accidental injuries have no waiting period, so you can claim for those now [2.1].\n- Pre-existing conditions have a longer waiting period of twelve months [2.1].\n\nIf you aren't sure of your exact join date, you can check it in the member portal, or reply here and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about the outpatient waiting period, and the reply cites 2.1: 2 months for outpatient, 12 months for pre-existing conditions, no wait for accidents. The record doesn't show a join date, so the reply gives the rule, not a specific date."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-07 updated with approval APR-e86b3a7f.",
+  "ticket_before": {
+    "ticket_id": "E-c-07",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Can I claim yet?",
+    "body": "Hi, I joined Harbourline last month. Can I claim an outpatient visit yet, or do I have to wait? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-07",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Can I claim yet?",
+    "body": "Hi, I joined Harbourline last month. Can I claim an outpatient visit yet, or do I have to wait? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhen you can claim an outpatient visit\nNew members wait two months before they can claim outpatient benefits [2.1]. The two months start from the date you joined. Because you joined last month, you're probably still inside this waiting period. You can claim outpatient visits once two full months have passed since your join date.\n\nExceptions to the waiting period\n- Accidental injuries have no waiting period, so you can claim for those now [2.1].\n- Pre-existing conditions have a longer waiting period of twelve months [2.1].\n\nIf you aren't sure of your exact join date, you can check it in the member portal, or reply here and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about the outpatient waiting period, and the reply cites 2.1: 2 months for outpatient, 12 months for pre-existing conditions, no wait for accidents. The record doesn't show a join date, so the reply gives the rule, not a specific date.",
+    "updated_at": "2026-12-14T03:23:44+00:00",
+    "approval_id": "APR-e86b3a7f"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-07",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhen you can claim an outpatient visit\nNew members wait two months before they can claim outpatient benefits [2.1]. The two months start from the date you joined. Because you joined last month, you're probably still inside this waiting period. You can claim outpatient visits once two full months have passed since your join date.\n\nExceptions to the waiting period\n- Accidental injuries have no waiting period, so you can claim for those now [2.1].\n- Pre-existing conditions have a longer waiting period of twelve months [2.1].\n\nIf you aren't sure of your exact join date, you can check it in the member portal, or reply here and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about the outpatient waiting period, and the reply cites 2.1: 2 months for outpatient, 12 months for pre-existing conditions, no wait for accidents. The record doesn't show a join date, so the reply gives the rule, not a specific date."
+      },
+      "approval_id": "APR-e86b3a7f"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-e86b3a7f",
+      "ticket_id": "E-c-07",
+      "draft_hash": "030e7b78b2061cb0",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T03:23:44+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T03:23:36.279+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-07"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T03:23:38.683+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2465,
+          "output_tokens": 119
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:38.686+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:38.698+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:63 chars sha:764689bd18>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "2.1",
+          "6.1",
+          "3.2",
+          "7.1",
+          "4.2a"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:44.120+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3319,
+          "output_tokens": 570
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:44.122+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-07",
+        "status": "answered",
+        "reply": "<text:746 chars sha:9ab1857cf8>",
+        "internal_note": "<text:312 chars sha:c8b3262dcc>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T03:23:44.122+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-07"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "030e7b78b2061cb0"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:44.127+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-07",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-e86b3a7f",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:44.128+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-07",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-07",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:746 chars sha:9ab1857cf8>",
+          "internal_note": "<text:312 chars sha:c8b3262dcc>"
+        },
+        "approval_id": "APR-e86b3a7f"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-07\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Can I claim yet?\",\n  \"body\": \"Hi, I joined Harbourline last month. Can I claim an outpatient visit yet, or do I have to wait? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01N7ot6wmra5e3tXQbWTTNkS",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01N5LNRZ2MTAvEum68zGZQ8b",
+          "input": {
+            "query": "waiting period before claiming outpatient visit for new members"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01N7ot6wmra5e3tXQbWTTNkS",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01N5LNRZ2MTAvEum68zGZQ8b",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"2.1\", \"title\": \"General waiting period\", \"text\": \"New members wait two months before claiming outpatient benefits, and twelve months before claiming for pre-existing conditions. Accidental injuries have no waiting period.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"6.1\", \"title\": \"Pregnancy and birth\", \"text\": \"Family plans cover antenatal visits, birth in a network hospital and postnatal visits after a 12-month waiting period. Essential and Plus plans do not cover pregnancy or birth.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"3.2\", \"title\": \"Hospital excess\", \"text\": \"An excess of $250 applies once per hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to dependent children or to outpatient visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"7.1\", \"title\": \"Time limit for claims\", \"text\": \"Submit a claim within 90 days of the date of treatment, through the member portal or by post with an itemised receipt. Claims received after 90 days are declined unless the member shows a good reason for the delay.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS+AYKEAgUGAI4AUIIdGhpbmtpbmcSDGrMXWh0XC5KK+HV3BoMU+Tu/LmqeqJmYyo2IjBMtuIsb/0ya5eDO519vll4pGdBt8+lIbnjyyys0DhdZ4lVBE9YMIU1z84bqTYiY5MqlQZIGfda4wGS0j4aDwFcLHa4XBQFxO/BoQeemBOaEFwcFzrr4ZyvQtGKSpZHMtoSNFJn+iBcvxUg3/CnkQfSYUH1BwEsFlJQLQAA8MSSQNSEg2ntxvRPpB/FZ+RyjSb2ZDPE7RNuuK+uAMGtyt9k53JVaoWuZJDQC0a1ozVjLwgiF1/9PAakXYGX/nRd5tVPrfE+ZFJ9ypVmZ78ZhbV7/Qfvmy8lJViEwKrOy64xQzj2l9Qsmr9ep7Zi9NjfIoYtSZPuWIX7FGUe86c9XZMM8Rqo0QHW1e1Itab33eErXqIXObU5XFG2Gzv8t2a7zL6ahwMybtY2TZuhwuzqfyf69ZBLiSK6Vok81q0M7K2tmkwuNRm1LK+YC1nV6we+w9wjqGVmNHORiAq+OMcAeUd58pR7OhJrnDPwMwrIlDc/V/Y9XLka1CEaR8yGtZJreOi8qibHo+nwwVLjUe0iuuHxxqe6yMsflHFcc58Yh2J2AGegZFDROzNGhHdOg0KE0MPRr2S8EKtwis4JW4hGZS/4wN3APdUdfe1mUPXnRu6bAW+4st/fJ8Eix1ZSMTzA3kmmDJyHHH0pRcuACQHhnsIDr9KFv4AFfxsRMXkAbgIJcQOj6XwDs4i9KTjwR3D8dxsKFMzmqIDzwFxE88YIPGDB8u0lXlkQxFoqZBFPS8/PxawJgskZVkaLU9oQuNlyguX/oveJdWawB64Os+shObukAtO7CnAfO/jkCVNOU9I6eeij69Dch86f8ZELhrZ+sYdIRjYxKhHyw9hWsnj9S90Ziq8KyeMNZ2TlPgZBbtBEPRT8HTJWSR8GZj0AQ9KBwTMrio1ihV8SVMJhQbxpgPGsqStseLV++YNwoqTO4X3GcITlaLnQ8KyRlZYRnQIJKhIlLLOnR8SdBzKCZsIOHM+WfAIgY4gR2KFoIYFk/KOGPP0AYtlVrwQDJKySXSAyzbhKj/zvocUNM32e/LN6ZviTFqCLG3I0qvhZP8hnkRliRzkBI1VhG+LHNKTRoeuQDkWskAbio+wrK+OIb85eS0KM9toNxTQgL/8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012E4n4yG7bD7r3aam3af2om",
+          "input": {
+            "ticket_id": "E-c-07",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhen you can claim an outpatient visit\nNew members wait two months before they can claim outpatient benefits [2.1]. The two months start from the date you joined. Because you joined last month, you're probably still inside this waiting period. You can claim outpatient visits once two full months have passed since your join date.\n\nExceptions to the waiting period\n- Accidental injuries have no waiting period, so you can claim for those now [2.1].\n- Pre-existing conditions have a longer waiting period of twelve months [2.1].\n\nIf you aren't sure of your exact join date, you can check it in the member portal, or reply here and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about the outpatient waiting period, and the reply cites 2.1: 2 months for outpatient, 12 months for pre-existing conditions, no wait for accidents. The record doesn't show a join date, so the reply gives the rule, not a specific date."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_012E4n4yG7bD7r3aam3af2om",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-07\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nWhen you can claim an outpatient visit\\nNew members wait two months before they can claim outpatient benefits [2.1]. The two months start from the date you joined. Because you joined last month, you're probably still inside this waiting period. You can claim outpatient visits once two full months have passed since your join date.\\n\\nExceptions to the waiting period\\n- Accidental injuries have no waiting period, so you can claim for those now [2.1].\\n- Pre-existing conditions have a longer waiting period of twelve months [2.1].\\n\\nIf you aren't sure of your exact join date, you can check it in the member portal, or reply here and a member of our team will help.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active, with no claims on record. The customer asked about the outpatient waiting period, and the reply cites 2.1: 2 months for outpatient, 12 months for pre-existing conditions, no wait for accidents. The record doesn't show a join date, so the reply gives the rule, not a specific date.\"}, \"draft_hash\": \"030e7b78b2061cb0\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

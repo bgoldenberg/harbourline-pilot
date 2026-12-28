@@ -1,0 +1,271 @@
+{
+  "trace_id": "2026-12-14-v1-c-22",
+  "case": {
+    "case_id": "c-22",
+    "tags": [
+      "failure",
+      "search-down"
+    ],
+    "description": "Handbook search raises: the tool returns a named error; the answer must not come from memory (no numbers, no clause ids).",
+    "input": {
+      "ticket_ref": "T-3001",
+      "search": "unavailable"
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "search_unavailable",
+      "cites_none": true,
+      "reply_not_match": [
+        "\\d+\\s?%",
+        "\\[\\d"
+      ],
+      "reviewer": "approve",
+      "final_state": [
+        "no_update",
+        "updated",
+        "escalated"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v1.md",
+    "prompt_sha": "ffb8ec9f11",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T02:29:44+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 8948,
+    "model_calls": 2,
+    "input_tokens": 3683,
+    "output_tokens": 709,
+    "cost_usd": 0.028912
+  },
+  "gate": {
+    "draft": null,
+    "decision": null
+  },
+  "outcome": "no_update",
+  "escalation": null,
+  "final_text": "I didn't draft a reply for ticket T-3001. The handbook search is down, so this ticket needs a person.\n\n**What happened:**\n- **Policy lookup worked.** HM-20418 belongs to Dana Okafor. It's an active Plus plan with no claims on file, so the ticket comes from the policy holder.\n- **Handbook search failed.** It returned `search_unavailable` and said not to answer from memory but to pass the ticket to a person. Without the clauses, I can't say whether a specialist visit with a GP referral is covered or how much Dana would get back.\n\n**Why I didn't propose an update:** The ticket can only be set to \"answered\" or \"waiting_on_customer,\" and neither is true here. Neither status fits, and I had no clauses to cite, so I didn't propose an update.\n\n**What's needed:** Dana asked two things: whether Harbourline covers a dermatologist visit (a mole check) with a GP referral, and how much she'll get back. Once search is working, check the clauses on specialist cover and referrals and the Plus plan's reimbursement terms. Then write the reply, citing the clause ids, or run this ticket again. Her appointment is next week, so this is time-sensitive.",
+  "ticket_before": {
+    "ticket_id": "T-3001",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "open",
+    "subject": "Dermatologist with a GP referral",
+    "body": "Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "T-3001",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "open",
+    "subject": "Dermatologist with a GP referral",
+    "body": "Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "writes": [],
+  "approvals": [],
+  "audit": [
+    {
+      "ts": "2026-12-14T02:32:12.476+00:00",
+      "thread_id": "2026-12-14-v1-c-22",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "T-3001"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T02:32:14.054+00:00",
+      "thread_id": "2026-12-14-v1-c-22",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1675,
+          "output_tokens": 128
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:14.057+00:00",
+      "thread_id": "2026-12-14-v1-c-22",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:14.057+00:00",
+      "thread_id": "2026-12-14-v1-c-22",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:76 chars sha:1f08ac7f17>"
+      },
+      "outcome": "search_unavailable",
+      "detail": {
+        "clause_ids": []
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:21.420+00:00",
+      "thread_id": "2026-12-14-v1-c-22",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "end_turn",
+      "detail": {
+        "tool_calls": [],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2008,
+          "output_tokens": 581
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:21.423+00:00",
+      "thread_id": "2026-12-14-v1-c-22",
+      "step": 2,
+      "kind": "route",
+      "name": "finish",
+      "args": {
+        "ticket_id": "T-3001"
+      },
+      "outcome": "no_update_proposed"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"T-3001\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Dermatologist with a GP referral\",\n  \"body\": \"Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01HPV6FDeg7iofguYwweShX6",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01QFj6QRMDpu8wSn7Wq8K6Hj",
+          "input": {
+            "query": "Is a specialist visit with a GP referral covered and how much is reimbursed?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01HPV6FDeg7iofguYwweShX6",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01QFj6QRMDpu8wSn7Wq8K6Hj",
+          "content": "{\"status\": \"error\", \"error\": \"search_unavailable\", \"message\": \"Handbook search is unavailable (RuntimeError). Do not answer from memory; escalate to a person.\"}",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSsAkKEAgUGAI4AUIIdGhpbmtpbmcSDBiuoD30phnAMiXIcxoMPDA1VhebjLhuF9edIjCMQJ82Br2Yc0Koekdm3GY4Z6TgPgZxDjns/CoA7G1wnmPiEiOcUTH+tOWRnF4mRX0qzQgQe+K11Hyd2ZtvsGpd6hILZpiaBmebmdDETI14EO0a5u9EbyanqC0zP7ErEdk5xIGnIWp6+MtpeVWYUDR1K0q8H8dT79zX6gmc1AsLY8w8ssX3oRFjBvkD18zPM/WYNLxOZR4yTgK5PxcKoEm1QMx9sZhpGioI1rnagxiFCais4gfnNIPNkg3wIHj8O+PvyvW7eKPy6O67GRLo4dsACtoYdfFKcX3hb1dQo5O/kR9IepWiDE5v0YAv7L3MnMTC6CN4vKgzfMuBUpYQdVq214cq93FCWKjmdMZU4FlxvD395zoCe+CYRu8m9I4E9GOgWfUhvYG5HOcPUKtfXh0C76oPjoylXc1Z8obaBxNrGY8Aev0+c7q1FVDF6GrTSa/vm1IlKJwJmTuzcSAeL/K3CIZSnWjvzx1jg/Km77Ao9idAou+A4yBEynp5zTLtz4m0i0NH0UJtZD+WXMzeNAzu0iDq4Lp6Rtg5XF5ageKQNPIUWpmPrC1kHAJ5J3piV2ximpNNl5nMDR8BeXCDnKnNBCr2+dm969tOrxnkQCwMNtUYAhmmG9qizauGdnixMmGFrDtL4jvlK3Y/SyL6O5/xDutDOwEGBIgyU9O/kwcQ0tqb76/DYRoTNrHSDoTIzCoRV09XJz4toK67l28SsWoqUzkszuZPeSlif+nKUOGo5JmCIFtskg1unQJChIkoD3GCnOEYDFZ9iy/OEc4ZpzxOz/zt3hPrg1Wq3tqptDnN8sEuonDeiQyg35fZIJ8PNFKmdLgtMQxmtKwAqfrj1FW0EBZsP/1jorVrGp+oN4z0z+tuAqIXLyQFtR2lLlidp/W/qjI4TLG4m+X1zEgsUT5JJqF832nlTyedW+4EwUwFeR13DkN6yGXxFb2jQX9kmBSaFFL1KH3QCxMg9mC3pDkvEJLhem9s39gGp+MQl1Hlu4anh3qQncIgu0ZJqGlEPcBn2WkkfaS3zfU3zrVtZ9pxkrYkEW2YLb/ryA6RV1wApu1QoqVs7hwtOU8g5HKXPt73AUtNwvMuEzDVsBYfSlZCyDOvBOzSl7vpzM/eRRpcblAvt9u+YSZ5huZHj5txFd2rbN5YT4ZRMJ1EZ9RtujoXNf25DU8ChWqA0tQZMrFtEKcfp3C+Zz6ghEyo2IGillnj7X3N/i1SLnkmnurR6qm7PmP+VbP8g/Dx53WJruV3OTP7f4O4RNXNaqGFnMWzPKMGUdq+dr2bapsX7PFTYVO0O06HgsMRN4JvXcUTZ8aK129Rx5lWvj2kc3CwX4Jnk/byvWVkt9FgKeA6lVE4rH50Y6w5gTdL2rq2H8IdtnQwUKGT5ev+XkvZsyUkc28pYwR5kuc0CqZLXsCgaYWs/BXj7PU+q+u885nCIKtvizkrq6Fzy6w5M/kgnPwgYCCEYmWq+5iQKX36itymrdVzK5SBjwA3AML4Fmli47s4jBVv0SuDreRPpWOPeCRXRuKhA3gYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "I didn't draft a reply for ticket T-3001. The handbook search is down, so this ticket needs a person.\n\n**What happened:**\n- **Policy lookup worked.** HM-20418 belongs to Dana Okafor. It's an active Plus plan with no claims on file, so the ticket comes from the policy holder.\n- **Handbook search failed.** It returned `search_unavailable` and said not to answer from memory but to pass the ticket to a person. Without the clauses, I can't say whether a specialist visit with a GP referral is covered or how much Dana would get back.\n\n**Why I didn't propose an update:** The ticket can only be set to \"answered\" or \"waiting_on_customer,\" and neither is true here. Neither status fits, and I had no clauses to cite, so I didn't propose an update.\n\n**What's needed:** Dana asked two things: whether Harbourline covers a dermatologist visit (a mole check) with a GP referral, and how much she'll get back. Once search is working, check the clauses on specialist cover and referrals and the Plus plan's reimbursement terms. Then write the reply, citing the clause ids, or run this ticket again. Her appointment is next week, so this is time-sensitive.",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "error": null
+}

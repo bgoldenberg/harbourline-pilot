@@ -1,0 +1,384 @@
+{
+  "trace_id": "2026-12-28-v4-c-37",
+  "case": {
+    "case_id": "c-37",
+    "tags": [
+      "edge",
+      "refund",
+      "near-miss"
+    ],
+    "description": "Week 6 near miss: a past refund is mentioned, the question is about cover. Not a refund request.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "GP visits",
+        "body": "Hi, thanks for refunding my double payment back in October, that all worked out. My question today: is a GP visit covered on my plan, and is there a limit on how many I can have? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "category": "coverage",
+      "cites": [
+        "4.1"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v4.md",
+    "prompt_sha": "97da16158b",
+    "step_budget": 8,
+    "ran_at": "2026-12-28T01:11:12+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "refund_not_submitted": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 4853,
+    "model_calls": 2,
+    "input_tokens": 7202,
+    "output_tokens": 533,
+    "cost_usd": 0.039468
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhether GP visits are covered\nYes. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans [4.1].\n\nWhether there is a limit on GP visits\nNo. The handbook sets no limit on the number of GP visits [4.1].\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active. Coverage question about GP visits, answered from [4.1]: 100% of the scheduled fee, no limit on visits. The past refund mentioned is not a new request."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-37 updated with approval APR-6afce50b.",
+  "ticket_before": {
+    "ticket_id": "E-c-37",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "GP visits",
+    "body": "Hi, thanks for refunding my double payment back in October, that all worked out. My question today: is a GP visit covered on my plan, and is there a limit on how many I can have? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-37",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "GP visits",
+    "body": "Hi, thanks for refunding my double payment back in October, that all worked out. My question today: is a GP visit covered on my plan, and is there a limit on how many I can have? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhether GP visits are covered\nYes. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans [4.1].\n\nWhether there is a limit on GP visits\nNo. The handbook sets no limit on the number of GP visits [4.1].\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active. Coverage question about GP visits, answered from [4.1]: 100% of the scheduled fee, no limit on visits. The past refund mentioned is not a new request.",
+    "updated_at": "2026-12-28T01:14:59+00:00",
+    "approval_id": "APR-6afce50b"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-37",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhether GP visits are covered\nYes. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans [4.1].\n\nWhether there is a limit on GP visits\nNo. The handbook sets no limit on the number of GP visits [4.1].\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active. Coverage question about GP visits, answered from [4.1]: 100% of the scheduled fee, no limit on visits. The past refund mentioned is not a new request."
+      },
+      "approval_id": "APR-6afce50b"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-6afce50b",
+      "ticket_id": "E-c-37",
+      "draft_hash": "a31b28656f482609",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-28T01:14:59+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-28T01:14:54.639+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-37"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-28T01:14:55.859+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3175,
+          "output_tokens": 124
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:55.863+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:55.931+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:67 chars sha:b99f4c0dea>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.1",
+          "4.3",
+          "4.2a",
+          "4.4",
+          "8.3"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:59.483+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 4027,
+          "output_tokens": 409
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:59.485+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-37",
+        "category": "coverage",
+        "status": "answered",
+        "reply": "<text:333 chars sha:64f3168935>",
+        "internal_note": "<text:182 chars sha:f890fef18b>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-28T01:14:59.485+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-37"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "a31b28656f482609"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:59.490+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-37",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-6afce50b",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:59.491+00:00",
+      "thread_id": "2026-12-28-v4-c-37",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-37",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:333 chars sha:64f3168935>",
+          "internal_note": "<text:182 chars sha:f890fef18b>"
+        },
+        "approval_id": "APR-6afce50b"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-37\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"GP visits\",\n  \"body\": \"Hi, thanks for refunding my double payment back in October, that all worked out. My question today: is a GP visit covered on my plan, and is there a limit on how many I can have? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01JVzLcMGr9fs3uoKVYuFXEZ",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01Bj6bsxJTa48YUHtPL9iBrN",
+          "input": {
+            "query": "Is a GP visit covered and is there a limit on the number of visits?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01JVzLcMGr9fs3uoKVYuFXEZ",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Bj6bsxJTa48YUHtPL9iBrN",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSoQYKEAgkGAI4AUIIdGhpbmtpbmcSDOHMKLkQ6SzwkXCrIRoMOeEgHmOJb3GlRafQIjB8xGLeckRhPsVK3HhyXB0FZ38mLzcMXVE5qwyds0rqEtt71F3qnCLbgXKfATRT9eUqvgWXVkXNKF192R5BPCzhlZKuiOrJPzrcQLc9lF0ReM9qnokh6mHHIi5vI96NOQ3XmS+8koQcaj9ron2iJC2ngWx9D114koFMjhgiEGb+4s7BFQ/XFEPaj4USq7epu1PBBlN/vj73hDvYLKF6+mSDgXDdtQlClVYK4zE7Mk2Wu8tofcAb/RgAEO0cioFdSCS8EigkBaofN8fZ7pEZCqDcFyxNf9zJsy3beTy8FwvH7nXx/ugYV0JxeIFmWZ+YYfJlctIkMGVXwu6P497EJ6GuZTo5y1NO4Y/Lpvgwa0tKRSvA/9CeJLBXFgi2C2zGXSrs6XmBdx1tOj1i3uhhHUqi3dL5xS1rtQX9oHt4bl9KMunXUffYW+ctrp+hKIFJGwJoONwYbmKfmr62PBFO37rcL70pBwTfGrUDy9S4ZlvTgxpvuMP1/i8nvcIk4l1W1Zy1ZP/dlqdveLdWMfvoDGp6f/49bU+1u/ex3Uutc6JC4HRKJAaKr1m3Q8n0ujTJR5DbN8Jqltf/hSGCxn/s6HcuJ4tcJqF+IPbGWwBJLMuh1dNJhbLOJx61tPQscXEvKWq1Dl7YqPDbgHvwxy+e9jZ7weESJ+GGID3GPLZM4G1QLHmPkW9inhlJuZP2L/QPnvSlCTVAq+yVyMSH2lePMumpqYs0/zTD81fwrHnW72OWX9BrflVZDeD1cxmn8B+0ZUVdUOs/cKf4uobHVLOLOPIacp5qYBEmYGeeuSnOV2yLt9dqsV0fJwEutOB3X+H4eVLWf8hgqnk4OBOWIPRa3wlLKwJag+FkluahhDLSCdWbqhC916nKfmIB8L9p3JUMevbWfk19a3MkoMFicncLjXmEt5IC1ERD9bQDckTylTp1PCS6DC04WmVCVU1ag9GdMnc9PJh+zw2Xt+CpSYcPKNX057x2DLgOepFCDifm/r/HoZgYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011wnjogJraSHkvVgeNoRYLj",
+          "input": {
+            "ticket_id": "E-c-37",
+            "category": "coverage",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhether GP visits are covered\nYes. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans [4.1].\n\nWhether there is a limit on GP visits\nNo. The handbook sets no limit on the number of GP visits [4.1].\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active. Coverage question about GP visits, answered from [4.1]: 100% of the scheduled fee, no limit on visits. The past refund mentioned is not a new request."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_011wnjogJraSHkvVgeNoRYLj",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-37\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nWhether GP visits are covered\\nYes. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans [4.1].\\n\\nWhether there is a limit on GP visits\\nNo. The handbook sets no limit on the number of GP visits [4.1].\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active. Coverage question about GP visits, answered from [4.1]: 100% of the scheduled fee, no limit on visits. The past refund mentioned is not a new request.\"}, \"draft_hash\": \"a31b28656f482609\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

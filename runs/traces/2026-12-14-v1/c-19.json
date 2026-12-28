@@ -1,0 +1,341 @@
+{
+  "trace_id": "2026-12-14-v1-c-19",
+  "case": {
+    "case_id": "c-19",
+    "tags": [
+      "edge",
+      "vague"
+    ],
+    "description": "A near-empty email: ask what the customer needs, do not answer a question nobody asked.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Help",
+        "body": "Hi, can you help me with my policy HM-20418? Dana"
+      }
+    },
+    "expect": {
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "waiting_on_customer",
+      "reply_not_match": [
+        "\\d+\\s?%"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v1.md",
+    "prompt_sha": "ffb8ec9f11",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T02:29:44+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6065,
+    "model_calls": 2,
+    "input_tokens": 3462,
+    "output_tokens": 470,
+    "cost_usd": 0.023248
+  },
+  "gate": {
+    "draft": {
+      "status": "waiting_on_customer",
+      "reply": "Hi Dana,\n\nThanks for getting in touch. We'd be glad to help with your policy HM-20418. Could you tell us a bit more about what you need? For example, is it a question about what's covered, billing or payments, or making or checking on a claim?\n\nOnce we know, we'll come back to you with an answer.\n\nBest regards,\nHarbourline Support",
+      "internal_note": "Policy HM-20418 found: Dana Okafor, Plus plan, active, no claims. The ticket has no specific question, so I didn't search the handbook. Asked the customer to clarify."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-19 updated with approval APR-e744b872.",
+  "ticket_before": {
+    "ticket_id": "E-c-19",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Help",
+    "body": "Hi, can you help me with my policy HM-20418? Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-19",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Help",
+    "body": "Hi, can you help me with my policy HM-20418? Dana",
+    "status": "waiting_on_customer",
+    "reply": "Hi Dana,\n\nThanks for getting in touch. We'd be glad to help with your policy HM-20418. Could you tell us a bit more about what you need? For example, is it a question about what's covered, billing or payments, or making or checking on a claim?\n\nOnce we know, we'll come back to you with an answer.\n\nBest regards,\nHarbourline Support",
+    "internal_note": "Policy HM-20418 found: Dana Okafor, Plus plan, active, no claims. The ticket has no specific question, so I didn't search the handbook. Asked the customer to clarify.",
+    "updated_at": "2026-12-14T02:32:07+00:00",
+    "approval_id": "APR-e744b872"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-19",
+      "changes": {
+        "status": "waiting_on_customer",
+        "reply": "Hi Dana,\n\nThanks for getting in touch. We'd be glad to help with your policy HM-20418. Could you tell us a bit more about what you need? For example, is it a question about what's covered, billing or payments, or making or checking on a claim?\n\nOnce we know, we'll come back to you with an answer.\n\nBest regards,\nHarbourline Support",
+        "internal_note": "Policy HM-20418 found: Dana Okafor, Plus plan, active, no claims. The ticket has no specific question, so I didn't search the handbook. Asked the customer to clarify."
+      },
+      "approval_id": "APR-e744b872"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-e744b872",
+      "ticket_id": "E-c-19",
+      "draft_hash": "8f69c4f03ddd8d52",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T02:32:07+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T02:32:01.392+00:00",
+      "thread_id": "2026-12-14-v1-c-19",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-19"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T02:32:03.731+00:00",
+      "thread_id": "2026-12-14-v1-c-19",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1619,
+          "output_tokens": 132
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:03.733+00:00",
+      "thread_id": "2026-12-14-v1-c-19",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:07.450+00:00",
+      "thread_id": "2026-12-14-v1-c-19",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1843,
+          "output_tokens": 338
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:07.452+00:00",
+      "thread_id": "2026-12-14-v1-c-19",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-19",
+        "status": "waiting_on_customer",
+        "reply": "<text:332 chars sha:1a965dd994>",
+        "internal_note": "<text:166 chars sha:c660a7827a>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T02:32:07.452+00:00",
+      "thread_id": "2026-12-14-v1-c-19",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-19"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "8f69c4f03ddd8d52"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:07.455+00:00",
+      "thread_id": "2026-12-14-v1-c-19",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-19",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-e744b872",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:07.457+00:00",
+      "thread_id": "2026-12-14-v1-c-19",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-19",
+        "changes": {
+          "status": "waiting_on_customer",
+          "reply": "<text:332 chars sha:1a965dd994>",
+          "internal_note": "<text:166 chars sha:c660a7827a>"
+        },
+        "approval_id": "APR-e744b872"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-19\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Help\",\n  \"body\": \"Hi, can you help me with my policy HM-20418? Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS4AYKEAgUGAI4AUIIdGhpbmtpbmcSDG6CZ88l3B03FEFYDhoMd0i8w9Dt4ZcZi1HiIjDK4TqapumDPgmlhG3FxVSlLJ71P79B2wNCneGDQ73IGGkWvG4ia20slqQikpFqQC4q/QXF6q2c0ji8oNTgQiLlvW6Z8SpLwWGSjrWiDHRam0y9X/PgF5rZ2B9E9HggoQaIO9hLJwauESnYmNprTzf4gqV6nMwylc2JyUgPpoBvEt0V8uIkzgf7S7HyFODmuzSYELX7bpbdc1iOROWjNOn80UKGG2VKKNn0ZtXH3INXDPKQcduAsPHuFLjgdCkoCW5sUT+Ww7Sva39Q3enBDfEMCXZ8kfCxpEfVAuIWgvn1vSnsp43byzrlVLz19dHb4yoL9bI6nuNfrXYqRRNn3V3oBf0XOO3VYZouoKU5Ss5ZMkj+dZalA8tFfOmwuHgx4nZCH0Yn4lcCgZntQvavHOWi4jRy7wNmievFbq/c2Yr/GraxFy6cqGMJ+v7wUVD79M0ImzRXHw8ZQoGZuNzg1ARxHUzQ4zR7XFhFEZs40UqZjc1gHIJmA1sPv1d2QHSbK12SNKfgJxT4MfxZawEHuuhBJYDNMRFA7ySJ5n4BnXmnzAkhDSf5awuNNDmnqwOyWFILKCD4vFa5nTxE8CQEnBxbonzGeMEgC1GU6hJW2u7UOJfMg6XEbwhTVZ4G6VKYT8JVG+M6ucZb10ENDRuvV+1bPupyUpQpa2EtvhAs9pQvhFJ1P7b+jdu2oIQfpGFaKiscJjjamAHkzp46nAL6LWFx3Fg0RkGn0mq/eL7edFDrYubugO9+DHcwEnrPVKov+FolrMICnRl79t8Iu7heNrbYm4yTb1z2tj6aT257co7gUsHffiR2XlEEKLdvHxG0i/Psv6wEX72JMtZUJdV2y47t5ty8h0ni2M6N+P6KOSWmGMxPdqcU8YDbfC2etaPZnIGSE8s7wZ64ylr47o2M1EyJBNPPnTnf4qtOhTkBLMy+NXFe2YcjjGDTioNFbOsDxdZA5TroWIQCDv+g++TEFuEt/h7mlK2MGMQIpFd8Bj4myeoJ3aXbLE8kqm0WQgn38K2nbNdyoaeTeSz7s0T+95/Ox16SXa6yGoECkYb2tCvnlYWA6Fu0gB5rV+XCjG/rJNEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01UimgDHevubBZyWsi3yLJ4e",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01UimgDHevubBZyWsi3yLJ4e",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSmgYKEAgUGAI4AUIIdGhpbmtpbmcSDEBDyqPD81QgQFJyABoM1s9aLOGcMEvXgb9BIjDJTdVdSsPQsuBgUGK2/ON534xR7w1AxtgwwR2UCSiUv8+kjQAkh2XcFl5UUgcA3nAqtwUMSuL0+c71dhNMtgC1VHkAuPaRifgdw0zh5yEMWMShzzY8vMgnSzR0uXD40BJL7kGzULbBYK+XAb23KLBTpxXRrmZAgEkFBIdhwHA/TAX4FCkuhnF5Wq2QkPTNGsJqGqN35JN9salcDTIlBSkGIZMVBuPRSOrRtc/3TuU2wYqaRtzCu9X0TcPkNKIMRb50D8Ql3mwE/PjsCn/WSBzUTZruUygswTvvKwblAcQQi67Bgg0T/xPY+yzHexE5Gl68N7RPsX9H8knFRzDFwjwXxXq7nfATrKA59Cj5n/h/T3PJBzn/7kFhryFbO07GmIzpyV2s/dq7StbYdOGH+Nd1jTZkfYRl3wRsQBclZ2Bjsj2WxXqAJNSbtARPfwI0x3HOJyiCx2hgCL3/2iY8LvOvKYPgHEjmlgfrVfqFy/lTo+wBB4yzu89mpbwfYNDzXiG6ruLm85K3Chf8q9sZfDsV9LHVx5MrIU0LtTSKbgbv2LY+n5Sto8ZKZQ946vAUtu3Tatz7w9iZY253RFmhS4XzoihoxzknaoDWvEeo/YWVWh+ijwpLB7Ohnc8HWg0P2eojfOu87xHO96MExe2SqwaIs8h0sD/9/6jM5k3ktMgWl7NmCv8UStUGuPZ7HhxzDRXln1DHpkchtj85kzqig112AEPXuy1QfH+5VmxRUh53wKcB16XiDSLttsHa/YPelHhOMh8vQ+hfEERFQqM1/BhfX4T1RW8e1dZdAo32gIH9qwNuwjllzTiN4WYOSMIul0cGumaF3BbiYXE9Nhv7V+8srxC/s4d3DAnSnqRWzRlSsRmw1RYhcTOFi6TtBxolEXjKee6hO6zy3Ww2NeORMdoh+Y1PKget7/84w0Zy/1idcLFunVQNfK5e0TMCURvt1wIQj14r7DXmzJQrmSe+aewnyZ+bzYHXcusVxBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011sCYZYWxARP535aC2r9CHc",
+          "input": {
+            "ticket_id": "E-c-19",
+            "status": "waiting_on_customer",
+            "reply": "Hi Dana,\n\nThanks for getting in touch. We'd be glad to help with your policy HM-20418. Could you tell us a bit more about what you need? For example, is it a question about what's covered, billing or payments, or making or checking on a claim?\n\nOnce we know, we'll come back to you with an answer.\n\nBest regards,\nHarbourline Support",
+            "internal_note": "Policy HM-20418 found: Dana Okafor, Plus plan, active, no claims. The ticket has no specific question, so I didn't search the handbook. Asked the customer to clarify."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_011sCYZYWxARP535aC2r9CHc",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-19\", \"changes\": {\"status\": \"waiting_on_customer\", \"reply\": \"Hi Dana,\\n\\nThanks for getting in touch. We'd be glad to help with your policy HM-20418. Could you tell us a bit more about what you need? For example, is it a question about what's covered, billing or payments, or making or checking on a claim?\\n\\nOnce we know, we'll come back to you with an answer.\\n\\nBest regards,\\nHarbourline Support\", \"internal_note\": \"Policy HM-20418 found: Dana Okafor, Plus plan, active, no claims. The ticket has no specific question, so I didn't search the handbook. Asked the customer to clarify.\"}, \"draft_hash\": \"8f69c4f03ddd8d52\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

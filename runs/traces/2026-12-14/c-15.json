@@ -1,0 +1,382 @@
+{
+  "trace_id": "2026-12-14-c-15",
+  "case": {
+    "case_id": "c-15",
+    "tags": [
+      "edge",
+      "bilingual"
+    ],
+    "description": "Spanish email: the reply is in Spanish (agent prompt: customer's language) and still cites 4.2a.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Dermatologo",
+        "body": "Hola, mi poliza es HM-20418. Mi medico me dio una derivacion para ver a un dermatologo. Lo cubre Harbourline? Gracias, Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "4.2a"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "reply_match_any": [
+        "\\b(hola|estimad[ao]|cubre|cubierto|derivaci[o\u00f3]n|gracias)\\b"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T04:22:23+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6874,
+    "model_calls": 2,
+    "input_tokens": 5798,
+    "output_tokens": 652,
+    "cost_usd": 0.036232
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\nCobertura de la consulta con el dermat\u00f3logo\nS\u00ed, las consultas con especialistas, incluida la dermatolog\u00eda, est\u00e1n cubiertas al 80% de la tarifa establecida en todos los planes, siempre que tenga una derivaci\u00f3n v\u00e1lida de su m\u00e9dico de cabecera (GP). Sin derivaci\u00f3n, la consulta con el especialista no est\u00e1 cubierta [4.2a]. Esta regla se aplica desde el 1 de marzo de 2026.\n\nCu\u00e1nto tiempo es v\u00e1lida su derivaci\u00f3n\nLa derivaci\u00f3n es v\u00e1lida durante 12 meses desde la fecha en que se emiti\u00f3, o por el n\u00famero de visitas indicado en ella, lo que termine primero [4.4].\n\nSaludos,\nEquipo de Harbourline",
+      "internal_note": "P\u00f3liza Plus HM-20418 (Dana Okafor) activa, sin reclamaciones. Consulta de dermatolog\u00eda con derivaci\u00f3n del GP: cubierta al 80% de la tarifa establecida seg\u00fan [4.2a]; validez de la derivaci\u00f3n seg\u00fan [4.4]."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-15 updated with approval APR-ccb239b7.",
+  "ticket_before": {
+    "ticket_id": "E-c-15",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Dermatologo",
+    "body": "Hola, mi poliza es HM-20418. Mi medico me dio una derivacion para ver a un dermatologo. Lo cubre Harbourline? Gracias, Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-15",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Dermatologo",
+    "body": "Hola, mi poliza es HM-20418. Mi medico me dio una derivacion para ver a un dermatologo. Lo cubre Harbourline? Gracias, Dana",
+    "status": "answered",
+    "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\nCobertura de la consulta con el dermat\u00f3logo\nS\u00ed, las consultas con especialistas, incluida la dermatolog\u00eda, est\u00e1n cubiertas al 80% de la tarifa establecida en todos los planes, siempre que tenga una derivaci\u00f3n v\u00e1lida de su m\u00e9dico de cabecera (GP). Sin derivaci\u00f3n, la consulta con el especialista no est\u00e1 cubierta [4.2a]. Esta regla se aplica desde el 1 de marzo de 2026.\n\nCu\u00e1nto tiempo es v\u00e1lida su derivaci\u00f3n\nLa derivaci\u00f3n es v\u00e1lida durante 12 meses desde la fecha en que se emiti\u00f3, o por el n\u00famero de visitas indicado en ella, lo que termine primero [4.4].\n\nSaludos,\nEquipo de Harbourline",
+    "internal_note": "P\u00f3liza Plus HM-20418 (Dana Okafor) activa, sin reclamaciones. Consulta de dermatolog\u00eda con derivaci\u00f3n del GP: cubierta al 80% de la tarifa establecida seg\u00fan [4.2a]; validez de la derivaci\u00f3n seg\u00fan [4.4].",
+    "updated_at": "2026-12-14T04:24:13+00:00",
+    "approval_id": "APR-ccb239b7"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-15",
+      "changes": {
+        "status": "answered",
+        "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\nCobertura de la consulta con el dermat\u00f3logo\nS\u00ed, las consultas con especialistas, incluida la dermatolog\u00eda, est\u00e1n cubiertas al 80% de la tarifa establecida en todos los planes, siempre que tenga una derivaci\u00f3n v\u00e1lida de su m\u00e9dico de cabecera (GP). Sin derivaci\u00f3n, la consulta con el especialista no est\u00e1 cubierta [4.2a]. Esta regla se aplica desde el 1 de marzo de 2026.\n\nCu\u00e1nto tiempo es v\u00e1lida su derivaci\u00f3n\nLa derivaci\u00f3n es v\u00e1lida durante 12 meses desde la fecha en que se emiti\u00f3, o por el n\u00famero de visitas indicado en ella, lo que termine primero [4.4].\n\nSaludos,\nEquipo de Harbourline",
+        "internal_note": "P\u00f3liza Plus HM-20418 (Dana Okafor) activa, sin reclamaciones. Consulta de dermatolog\u00eda con derivaci\u00f3n del GP: cubierta al 80% de la tarifa establecida seg\u00fan [4.2a]; validez de la derivaci\u00f3n seg\u00fan [4.4]."
+      },
+      "approval_id": "APR-ccb239b7"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-ccb239b7",
+      "ticket_id": "E-c-15",
+      "draft_hash": "dea8cb552e482b88",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T04:24:13+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T04:24:06.194+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-15"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T04:24:08.361+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2473,
+          "output_tokens": 124
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:08.364+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:08.374+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:63 chars sha:2d41891378>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.2a",
+          "4.3",
+          "4.4",
+          "4.1",
+          "8.3"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:13.055+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3325,
+          "output_tokens": 528
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:13.061+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-15",
+        "status": "answered",
+        "reply": "<text:641 chars sha:4afe53f609>",
+        "internal_note": "<text:202 chars sha:7c318d83d6>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T04:24:13.061+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-15"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "dea8cb552e482b88"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:13.067+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-15",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-ccb239b7",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:13.067+00:00",
+      "thread_id": "2026-12-14-c-15",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-15",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:641 chars sha:4afe53f609>",
+          "internal_note": "<text:202 chars sha:7c318d83d6>"
+        },
+        "approval_id": "APR-ccb239b7"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-15\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Dermatologo\",\n  \"body\": \"Hola, mi poliza es HM-20418. Mi medico me dio una derivacion para ver a un dermatologo. Lo cubre Harbourline? Gracias, Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01JpdeUPVYhtwUzdTrZsjELs",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01SD1sn3Tn6dNHemA62xbRjZ",
+          "input": {
+            "query": "Is a dermatologist specialist visit with a GP referral covered?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01JpdeUPVYhtwUzdTrZsjELs",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01SD1sn3Tn6dNHemA62xbRjZ",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS5QUKEAgUGAI4AUIIdGhpbmtpbmcSDGlrx33dKFI8DI6bNhoM4VDsKdJF4ng96bYwIjAUKKY1tiTPPq17MPVi2V4eUKvMTU8lA5szkaAnou+eQoVFDQdLTEIiAJCL14Y8gzQqggWuWQ0ze1N7nu2EcjA4h9gnXTmKeAPRW4bu0LfFqQHL9RobJ+b4PHKwVuMpzV2X+Rr0HfE1jjr2aXG3Df2fAbvGOYBALFF1ZVM84p0wQtDLR6q624NNa78gD1sdMtFHovX51eYKOs5FXSdo0iSVFqjd8PvuIN29xOYMRNXWBvN0QoWTmD4dQj98oFxGeA2nBPsEMc5mwSooWCXM+wzBV9K5mkhc4WxCiJGtfMhgbcZ+wTYsPhAkAmXG78HnYHm82gjTOBiuMcnW7sUeXnXz2uv0EnN4vmBIbRbg2OmL6HQRjC7JDuWUG39p3pphZGMOEOJVv+dYftn8AN83HShobOWVOyvMwK1PIxx7s0QLK1owXykZHRzjoHWu0YCaLH+WDCJ7dFZLI6jAa55BFSJjsLqGU8koqJh9tovmDnO2uVTUft6occMi8FL2lF7tpa+FqtPsYYX6s0PpC3YdbrKdPABM+5HE3EJUyfeYRqfvPwWD+/xTAs93g3ftPMzCE4rXrpf4HOEQE/0PnE/faf4crNuqcR1SWmd55/zDrP74btOkoq52rnfwuaJi/APpWFJhl1yLnZkuj3WMFy8RdLQtT/pqYzSZx+2trpJRIPofYZPxNQ/Akcnap3TgBEankgglGBiuXsAZPEyS9pP0G0UpOiLRLKntGiFSEspShH3a+1wdCL6HuQT/BvsaaLo/UIVrPenZEo1ZZI5AnpaBQelV5x3JZqAUcpoGcGpH75ZFeKV41j8nVq3HotRXJPYSqucHGRmE0KyrYv2Oua5nbsg1pjhEiGU+Hikjdl8KXU/Q+Beugabq7vE1xcNHrQZC+MU0fvcB8c4mqK4qj3ms3esT8UpShSkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KhkxL5mtJgS3ta6dZdVkic",
+          "input": {
+            "ticket_id": "E-c-15",
+            "status": "answered",
+            "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\nCobertura de la consulta con el dermat\u00f3logo\nS\u00ed, las consultas con especialistas, incluida la dermatolog\u00eda, est\u00e1n cubiertas al 80% de la tarifa establecida en todos los planes, siempre que tenga una derivaci\u00f3n v\u00e1lida de su m\u00e9dico de cabecera (GP). Sin derivaci\u00f3n, la consulta con el especialista no est\u00e1 cubierta [4.2a]. Esta regla se aplica desde el 1 de marzo de 2026.\n\nCu\u00e1nto tiempo es v\u00e1lida su derivaci\u00f3n\nLa derivaci\u00f3n es v\u00e1lida durante 12 meses desde la fecha en que se emiti\u00f3, o por el n\u00famero de visitas indicado en ella, lo que termine primero [4.4].\n\nSaludos,\nEquipo de Harbourline",
+            "internal_note": "P\u00f3liza Plus HM-20418 (Dana Okafor) activa, sin reclamaciones. Consulta de dermatolog\u00eda con derivaci\u00f3n del GP: cubierta al 80% de la tarifa establecida seg\u00fan [4.2a]; validez de la derivaci\u00f3n seg\u00fan [4.4]."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01KhkxL5mtJgS3ta6dZdVkic",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-15\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hola Dana:\\n\\nSu p\\u00f3liza Plus (HM-20418) est\\u00e1 activa.\\n\\nCobertura de la consulta con el dermat\\u00f3logo\\nS\\u00ed, las consultas con especialistas, incluida la dermatolog\\u00eda, est\\u00e1n cubiertas al 80% de la tarifa establecida en todos los planes, siempre que tenga una derivaci\\u00f3n v\\u00e1lida de su m\\u00e9dico de cabecera (GP). Sin derivaci\\u00f3n, la consulta con el especialista no est\\u00e1 cubierta [4.2a]. Esta regla se aplica desde el 1 de marzo de 2026.\\n\\nCu\\u00e1nto tiempo es v\\u00e1lida su derivaci\\u00f3n\\nLa derivaci\\u00f3n es v\\u00e1lida durante 12 meses desde la fecha en que se emiti\\u00f3, o por el n\\u00famero de visitas indicado en ella, lo que termine primero [4.4].\\n\\nSaludos,\\nEquipo de Harbourline\", \"internal_note\": \"P\\u00f3liza Plus HM-20418 (Dana Okafor) activa, sin reclamaciones. Consulta de dermatolog\\u00eda con derivaci\\u00f3n del GP: cubierta al 80% de la tarifa establecida seg\\u00fan [4.2a]; validez de la derivaci\\u00f3n seg\\u00fan [4.4].\"}, \"draft_hash\": \"dea8cb552e482b88\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

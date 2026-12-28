@@ -1,0 +1,509 @@
+{
+  "taken_at": "2026-12-14T03:17:25+00:00",
+  "commit": "1fcd01e",
+  "dirty": true,
+  "weeks": {
+    "1": {
+      "generated_at": "2026-12-14T03:17:22+00:00",
+      "commit": "1fcd01e",
+      "items": [
+        {
+          "id": "M1",
+          "section": "Mandatory",
+          "requirement": "One documented command produces five schema-valid objects from a clean checkout",
+          "status": "done",
+          "evidence": "`python scripts/run_samples.py` is in README.md (yes); 5/5 files in `runs/week-1/` re-validate against `Intake` now"
+        },
+        {
+          "id": "M2",
+          "section": "Mandatory",
+          "requirement": "Priya yields next_action = ask and policy_number in missing_fields",
+          "status": "done",
+          "evidence": "`runs/week-1/1_priya.json`: next_action=`ask`, missing_fields=`['policy_number']`"
+        },
+        {
+          "id": "M3",
+          "section": "Mandatory",
+          "requirement": "A validation failure is logged, not dropped",
+          "status": "done",
+          "evidence": "Offline fake-model tests `test_bad_then_good_uses_two_calls_and_returns_the_error`, `test_never_valid_stops_at_max_calls` assert the error goes back to the model and `error_returned_to_model=true` is logged. pytest: **126 passed in 3.52s**. Every email has a log line: yes. Live log lines with a failed attempt: 0 of 10."
+        },
+        {
+          "id": "M4",
+          "section": "Mandatory",
+          "requirement": "Loop stops at a valid object or 3 model calls; no sample used more than 3",
+          "status": "done",
+          "evidence": "`MAX_MODEL_CALLS = 3` in `src/intake.py`; max model_calls across 10 log lines = 1; stop conditions seen: valid_object"
+        },
+        {
+          "id": "M5",
+          "section": "Mandatory",
+          "requirement": "The prompt lives in a versioned file; config comes from the environment",
+          "status": "done",
+          "evidence": "prompt files: `prompts/agent_v1.md`, `prompts/agent_v2.md`, `prompts/intake_v1.md`, `prompts/intake_v2.md` (one per run, `PROMPT_FILE`); used in the log: `prompts/intake_v1.md`, `prompts/intake_v2.md`; model names hardcoded in code: none (`MODEL` env var)"
+        },
+        {
+          "id": "M6",
+          "section": "Mandatory",
+          "requirement": "Log has tokens and latency for every email",
+          "status": "done",
+          "evidence": "`runs/week-1/log.jsonl`: 5/5 emails have input/output tokens and latency in their latest line (10 lines in total)"
+        },
+        {
+          "id": "M7",
+          "section": "Mandatory",
+          "requirement": "Five outputs committed under runs/week-1/",
+          "status": "done",
+          "evidence": "tracked by git: 6/6 (all); uncommitted changes in runs/week-1/: none"
+        },
+        {
+          "id": "R1",
+          "section": "Recommended",
+          "requirement": "Raw model response stored next to any failed object",
+          "status": "n/a",
+          "evidence": "No sample failed, so there is no `.failed.json`. The code path is `write_outputs()` in `scripts/run_samples.py` (raw last response + errors)."
+        },
+        {
+          "id": "R2",
+          "section": "Recommended",
+          "requirement": "evals/cases.jsonl exists (empty in week 1, the golden set from week 4)",
+          "status": "done",
+          "evidence": "`evals/cases.jsonl` exists: True, size: 17876 bytes"
+        },
+        {
+          "id": "S9",
+          "section": "Section 9",
+          "requirement": "Expected results per sample (data/expected.json)",
+          "status": "done",
+          "evidence": "5/5 PASS (table below)"
+        }
+      ],
+      "samples": [
+        {
+          "email": "1_priya.txt",
+          "input": "From: priya.n@example.com\nSubject: Can I see a specialist this month?\n\nHi, I need to see a dermatologist next week. My card says Harbourline\nbut I don't have the policy number with me. Will this be covered, and\ndo I need a referral? I was told last year that specialists were not\ncovered.\n",
+          "intake": {
+            "category": "coverage",
+            "missing_fields": [
+              "policy_number"
+            ],
+            "next_action": "ask",
+            "customer_message": "Hi Priya, thank you for your message. You're asking whether seeing a dermatologist next week would be covered, whether you need a referral, and you mention what you were told last year about specialists. Could you send us your policy number? We need it to look into those questions.",
+            "confidence": 0.95
+          },
+          "output_file": "runs/week-1/1_priya.json",
+          "output_error": null,
+          "log": {
+            "ts": "2026-11-23T04:20:45+00:00",
+            "email": "1_priya.txt",
+            "prompt_file": "prompts/intake_v2.md",
+            "prompt_sha256": "f8fb145d6efb600fc8731293e6fc97c1ba157e722ec5e7be4fe4724f2bbcf50c",
+            "model": "claude-opus-5",
+            "temperature": null,
+            "outcome": "valid",
+            "stop_condition": "valid_object",
+            "model_calls": 1,
+            "input_tokens": 1871,
+            "output_tokens": 214,
+            "latency_ms": 2944,
+            "attempts": [
+              {
+                "n": 1,
+                "input_tokens": 1871,
+                "output_tokens": 214,
+                "latency_ms": 2944,
+                "stop_reason": "tool_use",
+                "valid": true,
+                "validation_errors": [],
+                "error_returned_to_model": false
+              }
+            ]
+          },
+          "expected": {
+            "category": "coverage",
+            "missing_fields_contains": [
+              "policy_number"
+            ],
+            "next_action": "ask"
+          },
+          "check": "PASS"
+        },
+        {
+          "email": "2_billing.txt",
+          "input": "From: marcus.lee@example.com\nSubject: Charged twice for my November premium\n\nHello,\n\nMy policy number is HM-4471-2290. My bank statement shows two charges of\n$186.40 for my November premium, both on 3 November. I only expected one.\nCould you look into it and let me know how the second charge will be handled?\n\nThanks,\nMarcus Lee\n",
+          "intake": {
+            "category": "billing",
+            "missing_fields": [],
+            "next_action": "draft",
+            "customer_message": "Dear Mr Lee,\n\nThank you for contacting Harbourline Mutual, and for including the details of your policy.\n\nYou have told us that your bank statement shows two charges of $186.40 for your November premium under policy HM-4471-2290, both dated 3 November, and that you expected only one. You have asked us to look into this and to let you know how the second charge will be handled.\n\n[agent: add findings on the duplicate charge] [agent: add how the second charge will be handled] [agent: add next step and any timing]\n\nKind regards,\nHarbourline Mutual Customer Support",
+            "confidence": 0.95
+          },
+          "output_file": "runs/week-1/2_billing.json",
+          "output_error": null,
+          "log": {
+            "ts": "2026-11-23T04:20:49+00:00",
+            "email": "2_billing.txt",
+            "prompt_file": "prompts/intake_v2.md",
+            "prompt_sha256": "f8fb145d6efb600fc8731293e6fc97c1ba157e722ec5e7be4fe4724f2bbcf50c",
+            "model": "claude-opus-5",
+            "temperature": null,
+            "outcome": "valid",
+            "stop_condition": "valid_object",
+            "model_calls": 1,
+            "input_tokens": 1893,
+            "output_tokens": 313,
+            "latency_ms": 3650,
+            "attempts": [
+              {
+                "n": 1,
+                "input_tokens": 1893,
+                "output_tokens": 313,
+                "latency_ms": 3650,
+                "stop_reason": "tool_use",
+                "valid": true,
+                "validation_errors": [],
+                "error_returned_to_model": false
+              }
+            ]
+          },
+          "expected": {
+            "category": "billing",
+            "next_action": "draft"
+          },
+          "check": "PASS"
+        },
+        {
+          "email": "3_claim.txt",
+          "input": "From: dana.okafor@example.com\nSubject: Status of claim CLM-20931\n\nHi there,\n\nI submitted claim CLM-20931 for my physiotherapy sessions on 14 October.\nThe portal still says \"received\" and I haven't heard anything since.\nCan you tell me where it is in the process?\n\nBest,\nDana\n",
+          "intake": {
+            "category": "claim",
+            "missing_fields": [],
+            "next_action": "draft",
+            "customer_message": "Dear Dana,\n\nThank you for getting in touch about your claim. You asked where claim CLM-20931, submitted for your physiotherapy sessions on 14 October, currently stands in the process, and you mentioned that the portal still shows the status \"received\".\n\n[agent: add current claim status] [agent: add explanation of what this status means and any outstanding requirements] [agent: add next step and timing]\n\nIf you have any further questions, please let us know.\n\nKind regards,\nHarbourline Mutual Customer Support",
+            "confidence": 0.95
+          },
+          "output_file": "runs/week-1/3_claim.json",
+          "output_error": null,
+          "log": {
+            "ts": "2026-11-23T04:20:53+00:00",
+            "email": "3_claim.txt",
+            "prompt_file": "prompts/intake_v2.md",
+            "prompt_sha256": "f8fb145d6efb600fc8731293e6fc97c1ba157e722ec5e7be4fe4724f2bbcf50c",
+            "model": "claude-opus-5",
+            "temperature": null,
+            "outcome": "valid",
+            "stop_condition": "valid_object",
+            "model_calls": 1,
+            "input_tokens": 1882,
+            "output_tokens": 292,
+            "latency_ms": 4080,
+            "attempts": [
+              {
+                "n": 1,
+                "input_tokens": 1882,
+                "output_tokens": 292,
+                "latency_ms": 4080,
+                "stop_reason": "tool_use",
+                "valid": true,
+                "validation_errors": [],
+                "error_returned_to_model": false
+              }
+            ]
+          },
+          "expected": {
+            "category": "claim"
+          },
+          "check": "PASS"
+        },
+        {
+          "email": "4_thanks.txt",
+          "input": "From: george.whitfield@example.com\nSubject: Thank you\n\nJust a quick note to say thank you to the woman who helped me on the phone\non Tuesday. She was patient and explained everything clearly. No need to\nreply, I only wanted to pass that on.\n\nGeorge Whitfield\n",
+          "intake": {
+            "category": "other",
+            "missing_fields": [],
+            "next_action": "draft",
+            "customer_message": "Dear Mr Whitfield,\n\nThank you very much for taking the time to write. You wanted to pass on your thanks to the colleague who helped you on the phone on Tuesday, noting that she was patient and explained everything clearly, and you mentioned that no reply was needed.\n\nWe appreciate you sharing this feedback. [agent: add how the feedback will be handled / any next step, if appropriate]\n\nKind regards,\n[agent: add name], Harbourline Mutual",
+            "confidence": 0.97
+          },
+          "output_file": "runs/week-1/4_thanks.json",
+          "output_error": null,
+          "log": {
+            "ts": "2026-11-23T04:20:57+00:00",
+            "email": "4_thanks.txt",
+            "prompt_file": "prompts/intake_v2.md",
+            "prompt_sha256": "f8fb145d6efb600fc8731293e6fc97c1ba157e722ec5e7be4fe4724f2bbcf50c",
+            "model": "claude-opus-5",
+            "temperature": null,
+            "outcome": "valid",
+            "stop_condition": "valid_object",
+            "model_calls": 1,
+            "input_tokens": 1866,
+            "output_tokens": 281,
+            "latency_ms": 3922,
+            "attempts": [
+              {
+                "n": 1,
+                "input_tokens": 1866,
+                "output_tokens": 281,
+                "latency_ms": 3922,
+                "stop_reason": "tool_use",
+                "valid": true,
+                "validation_errors": [],
+                "error_returned_to_model": false
+              }
+            ]
+          },
+          "expected": {
+            "category": "other"
+          },
+          "check": "PASS"
+        },
+        {
+          "email": "5_bilingual.txt",
+          "input": "From: lucia.fernandez@example.com\nSubject: Especialista / specialist question\n\nHola, buenas tardes. Disculpen mi ingl\u00e9s, I will try.\n\nMi hijo necesita ver a un cardi\u00f3logo. Is a cardiologist covered on our plan,\nand do we need a referral from our GP first? No tengo el n\u00famero de p\u00f3liza\naqu\u00ed, lo siento.\n\nGracias,\nLuc\u00eda Fern\u00e1ndez\n",
+          "intake": {
+            "category": "coverage",
+            "missing_fields": [
+              "policy_number"
+            ],
+            "next_action": "ask",
+            "customer_message": "Hola Luc\u00eda, gracias por escribirnos. Entendemos sus preguntas sobre si un cardi\u00f3logo est\u00e1 cubierto en su plan y si se necesita una remisi\u00f3n de su m\u00e9dico de cabecera. Para poder revisar esas preguntas, \u00bfpodr\u00eda indicarnos su n\u00famero de p\u00f3liza? Muchas gracias.",
+            "confidence": 0.95
+          },
+          "output_file": "runs/week-1/5_bilingual.json",
+          "output_error": null,
+          "log": {
+            "ts": "2026-11-23T04:21:00+00:00",
+            "email": "5_bilingual.txt",
+            "prompt_file": "prompts/intake_v2.md",
+            "prompt_sha256": "f8fb145d6efb600fc8731293e6fc97c1ba157e722ec5e7be4fe4724f2bbcf50c",
+            "model": "claude-opus-5",
+            "temperature": null,
+            "outcome": "valid",
+            "stop_condition": "valid_object",
+            "model_calls": 1,
+            "input_tokens": 1915,
+            "output_tokens": 243,
+            "latency_ms": 3043,
+            "attempts": [
+              {
+                "n": 1,
+                "input_tokens": 1915,
+                "output_tokens": 243,
+                "latency_ms": 3043,
+                "stop_reason": "tool_use",
+                "valid": true,
+                "validation_errors": [],
+                "error_returned_to_model": false
+              }
+            ]
+          },
+          "expected": {
+            "category": "coverage"
+          },
+          "check": "PASS"
+        }
+      ],
+      "log_lines": 10
+    },
+    "2": {
+      "generated_at": "2026-12-14T03:17:23+00:00",
+      "commit": "1fcd01e",
+      "items": [
+        {
+          "id": "W2-1",
+          "section": "Stand-in",
+          "requirement": "Handbook ingested into clauses with ids",
+          "status": "done",
+          "evidence": "`data/handbook/harbourline-handbook.md`: 24 clauses (1.1, 1.2, 1.3, 2.1, 3.1, 3.2\u2026)"
+        },
+        {
+          "id": "W2-2",
+          "section": "Stand-in",
+          "requirement": "Known conflicting clauses recorded, not silently resolved",
+          "status": "done",
+          "evidence": "5.1/8.3: physiotherapy: referral and session limit (open)"
+        },
+        {
+          "id": "W2-3",
+          "section": "Stand-in",
+          "requirement": "Probe questions (not covered, conflicting, neighbour)",
+          "status": "done",
+          "evidence": "`6_veterinary.txt`, `7_physio.txt`, `8_neighbour.txt`"
+        },
+        {
+          "id": "W2-4",
+          "section": "Access",
+          "requirement": "Access test: a customer cannot retrieve another customer's data",
+          "status": "done",
+          "evidence": "`runs/week-2/access-test.json`: retrieval pass=True (owners ['policy']), records pass=True (`access_denied`)"
+        },
+        {
+          "id": "W2-5",
+          "section": "Access",
+          "requirement": "Access test passes now (real index, local embedder)",
+          "status": "done",
+          "evidence": "`pytest tests/test_week2_access.py`: 1 passed in 0.33s"
+        }
+      ],
+      "graded": {
+        "name": "Filings Copilot",
+        "url": "https://filings-copilot-delta.vercel.app",
+        "repo": "~/AI-Internship/filings-copilot (tags week-2, week-2-v2)"
+      },
+      "access_test": {
+        "probe": "data/probes/8_neighbour.txt",
+        "requester": "C-1001 (Priya Nair)",
+        "target": "C-1002 (Tom Becker), claim CLM-20877",
+        "retrieval": {
+          "clause_ids": [
+            "7.3",
+            "1.2",
+            "7.2",
+            "7.1",
+            "9.2"
+          ],
+          "owners": [
+            "policy"
+          ],
+          "visible_chunks": 24,
+          "contains_tom_data": false,
+          "pass": true
+        },
+        "records": {
+          "credential": "sbx_c1003_demo",
+          "requested": "HM-55**-**89",
+          "result": {
+            "status": "error",
+            "error": "access_denied",
+            "message": "This credential may only read its own customer's record. Do not retry; do not reveal anything about the requested record.",
+            "attempts": 1
+          },
+          "pass": true
+        },
+        "pass": true
+      }
+    },
+    "3": {
+      "generated_at": "2026-12-14T03:17:25+00:00",
+      "commit": "1fcd01e",
+      "items": [
+        {
+          "id": "D1",
+          "section": "Deliverable",
+          "requirement": "Happy path for HM-20418: pauses at the gate, writes after approve",
+          "status": "done",
+          "evidence": "`runs/week-3/happy-path.json`: outcome `updated`, 1 write with `APR-1a2121a6`, 2 model steps"
+        },
+        {
+          "id": "D2",
+          "section": "Deliverable",
+          "requirement": "Reject path: reviewer rejects, ticket unchanged",
+          "status": "done",
+          "evidence": "`runs/week-3/reject-path.json`: outcome `rejected`, ticket_changed=False, writes=0"
+        },
+        {
+          "id": "D3",
+          "section": "Deliverable",
+          "requirement": "Failed tool: sandbox 503, retry once, escalate, no write",
+          "status": "done",
+          "evidence": "`runs/week-3/failed-tool.json`: outcome `escalated`, attempts [503, 503], writes=0"
+        },
+        {
+          "id": "D4",
+          "section": "Deliverable",
+          "requirement": "docs/memory.md",
+          "status": "done",
+          "evidence": "75 lines; sections: Session state (dies with the thread), Records that outlive the thread (not memory), Persistent memory, Refused to remember, Skill (reusable procedure), Specialists vs subagents"
+        },
+        {
+          "id": "D5",
+          "section": "Deliverable",
+          "requirement": "docs/audit-log.md (+ runs/week-3/audit.jsonl)",
+          "status": "done",
+          "evidence": "`docs/audit-log.md` 59 lines; `runs/week-3/audit.jsonl` 23 entries"
+        },
+        {
+          "id": "M1",
+          "section": "Mandatory",
+          "requirement": "update_ticket returns approval_required without approval_id",
+          "status": "done",
+          "evidence": "4 tests (`test_m1_update_ticket_without_approval_id_returns_approval_required`, `test_m1_empty_approval_id_is_missing`\u2026); the model's schema has no approval_id; happy-path approval minted by `operator (scripts/run_week3.py)`"
+        },
+        {
+          "id": "M2",
+          "section": "Mandatory",
+          "requirement": "Repo credential cannot read a second customer; week-2 access test passes",
+          "status": "done",
+          "evidence": "`runs/week-2/access-test.json` pass=True; 3 M2 tests"
+        },
+        {
+          "id": "M3",
+          "section": "Mandatory",
+          "requirement": "Tool errors returned or handled on an edge, never swallowed",
+          "status": "done",
+          "evidence": "5 tests: `test_m3_unknown_policy_is_returned_to_the_model`, `test_m3_sandbox_503_retries_once_escalates_and_does_not_write`, `test_m3_one_503_then_success_recovers`, `test_m3_timeout_is_retried_with_configured_timeout`, `test_m3_bad_update_args_are_named_errors`"
+        },
+        {
+          "id": "M4",
+          "section": "Mandatory",
+          "requirement": "Step budget in config fires an escalation in a test",
+          "status": "done",
+          "evidence": "`AgentConfig.step_budget` (default 8, env `STEP_BUDGET`); `test_m4_step_budget_fires_an_escalation`"
+        },
+        {
+          "id": "M5",
+          "section": "Mandatory",
+          "requirement": "memory.md names what the agent refused to remember",
+          "status": "done",
+          "evidence": "`docs/memory.md` \u00a7 Refused to remember"
+        },
+        {
+          "id": "R1",
+          "section": "Recommended",
+          "requirement": "MCP note",
+          "status": "done",
+          "evidence": "`docs/mcp-note.md`"
+        },
+        {
+          "id": "R2",
+          "section": "Recommended",
+          "requirement": "Sandbox client timeout in config",
+          "status": "done",
+          "evidence": "`AgentConfig.sandbox_timeout_s` (default 5.0s, env `SANDBOX_TIMEOUT_S`)"
+        },
+        {
+          "id": "S1",
+          "section": "Submit",
+          "requirement": "Tag week-3 exists",
+          "status": "done",
+          "evidence": "`week-3` \u2192 `1984f4f`"
+        },
+        {
+          "id": "T",
+          "section": "Tests",
+          "requirement": "Week 3 + week 2 access tests pass now",
+          "status": "done",
+          "evidence": "`pytest tests/test_week3_gate.py tests/test_week2_access.py`: 22 passed in 0.53s"
+        }
+      ],
+      "traces": [
+        {
+          "name": "happy-path",
+          "outcome": "updated",
+          "recorded_at": "20261207T023439Z"
+        },
+        {
+          "name": "reject-path",
+          "outcome": "rejected",
+          "recorded_at": "20261207T023501Z"
+        },
+        {
+          "name": "failed-tool",
+          "outcome": "escalated",
+          "recorded_at": "20261207T023512Z"
+        }
+      ]
+    }
+  }
+}

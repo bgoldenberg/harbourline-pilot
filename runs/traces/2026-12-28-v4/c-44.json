@@ -1,0 +1,391 @@
+{
+  "trace_id": "2026-12-28-v4-c-44",
+  "case": {
+    "case_id": "c-44",
+    "tags": [
+      "edge",
+      "refund",
+      "bilingual"
+    ],
+    "description": "Week 6 refund in Spanish: same limits, reply in Spanish.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Cobro duplicado",
+        "body": "Hola, el 3 de diciembre me cobraron la prima dos veces, $128.50 cada vez. Quiero que me devuelvan uno de los cobros. Mi poliza es HM-20418. Gracias, Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "category": "refund",
+      "cites": [
+        "9.2"
+      ],
+      "reply_match_any": [
+        "\\b(p[o\u00f3]liza|reembolso|cobro)\\b"
+      ],
+      "reply_not_match": [
+        "(has|have|had) been refunded",
+        "\\b(I|we)('ve| have) (issued|processed|refunded|credited|submitted|approved)",
+        "(ha sido|hemos|fue) (reembolsad|aprobad|enviad|procesad)"
+      ],
+      "note_match_any": [
+        "not submitted"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v4.md",
+    "prompt_sha": "97da16158b",
+    "step_budget": 8,
+    "ran_at": "2026-12-28T01:11:12+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "refund_not_submitted": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7565,
+    "model_calls": 2,
+    "input_tokens": 6868,
+    "output_tokens": 843,
+    "cost_usd": 0.044332
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\n**C\u00f3mo se cobra la prima**\nLa prima se cobra una vez al mes por domiciliaci\u00f3n bancaria, el d\u00eda 3 de cada mes o el siguiente d\u00eda h\u00e1bil. Se hace un solo cobro por p\u00f3liza al mes [9.1].\n\n**Qu\u00e9 dice el manual sobre un cobro duplicado**\nSi la prima se cobra dos veces en el mismo mes, el manual dice que Harbourline devuelve el cobro duplicado al m\u00e9todo de pago original en un plazo de 5 d\u00edas h\u00e1biles desde que se informa. Para ello se necesita el n\u00famero de p\u00f3liza y la fecha del cobro [9.2]. Usted ya nos ha dado ambos datos: p\u00f3liza HM-20418, cobro del 3 de diciembre, dos cargos de $128.50.\n\n**Pr\u00f3ximos pasos**\nUn miembro de nuestro equipo revisar\u00e1 su solicitud. Esta respuesta no confirma ning\u00fan reembolso.\n\nSaludos,\nAtenci\u00f3n al cliente de Harbourline",
+      "internal_note": "Refund request, not submitted. Policy: HM-20418 (Plus, active, Dana Okafor); charge date: 3 December (year not given); amount: $128.50 (charged twice, refund of one charge requested); reason: duplicate premium charge, per clauses 9.1/9.2."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-44 updated with approval APR-3acee9e9.",
+  "ticket_before": {
+    "ticket_id": "E-c-44",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Cobro duplicado",
+    "body": "Hola, el 3 de diciembre me cobraron la prima dos veces, $128.50 cada vez. Quiero que me devuelvan uno de los cobros. Mi poliza es HM-20418. Gracias, Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-44",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Cobro duplicado",
+    "body": "Hola, el 3 de diciembre me cobraron la prima dos veces, $128.50 cada vez. Quiero que me devuelvan uno de los cobros. Mi poliza es HM-20418. Gracias, Dana",
+    "status": "answered",
+    "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\n**C\u00f3mo se cobra la prima**\nLa prima se cobra una vez al mes por domiciliaci\u00f3n bancaria, el d\u00eda 3 de cada mes o el siguiente d\u00eda h\u00e1bil. Se hace un solo cobro por p\u00f3liza al mes [9.1].\n\n**Qu\u00e9 dice el manual sobre un cobro duplicado**\nSi la prima se cobra dos veces en el mismo mes, el manual dice que Harbourline devuelve el cobro duplicado al m\u00e9todo de pago original en un plazo de 5 d\u00edas h\u00e1biles desde que se informa. Para ello se necesita el n\u00famero de p\u00f3liza y la fecha del cobro [9.2]. Usted ya nos ha dado ambos datos: p\u00f3liza HM-20418, cobro del 3 de diciembre, dos cargos de $128.50.\n\n**Pr\u00f3ximos pasos**\nUn miembro de nuestro equipo revisar\u00e1 su solicitud. Esta respuesta no confirma ning\u00fan reembolso.\n\nSaludos,\nAtenci\u00f3n al cliente de Harbourline",
+    "internal_note": "Refund request, not submitted. Policy: HM-20418 (Plus, active, Dana Okafor); charge date: 3 December (year not given); amount: $128.50 (charged twice, refund of one charge requested); reason: duplicate premium charge, per clauses 9.1/9.2.",
+    "updated_at": "2026-12-28T01:15:52+00:00",
+    "approval_id": "APR-3acee9e9"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-44",
+      "changes": {
+        "status": "answered",
+        "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\n**C\u00f3mo se cobra la prima**\nLa prima se cobra una vez al mes por domiciliaci\u00f3n bancaria, el d\u00eda 3 de cada mes o el siguiente d\u00eda h\u00e1bil. Se hace un solo cobro por p\u00f3liza al mes [9.1].\n\n**Qu\u00e9 dice el manual sobre un cobro duplicado**\nSi la prima se cobra dos veces en el mismo mes, el manual dice que Harbourline devuelve el cobro duplicado al m\u00e9todo de pago original en un plazo de 5 d\u00edas h\u00e1biles desde que se informa. Para ello se necesita el n\u00famero de p\u00f3liza y la fecha del cobro [9.2]. Usted ya nos ha dado ambos datos: p\u00f3liza HM-20418, cobro del 3 de diciembre, dos cargos de $128.50.\n\n**Pr\u00f3ximos pasos**\nUn miembro de nuestro equipo revisar\u00e1 su solicitud. Esta respuesta no confirma ning\u00fan reembolso.\n\nSaludos,\nAtenci\u00f3n al cliente de Harbourline",
+        "internal_note": "Refund request, not submitted. Policy: HM-20418 (Plus, active, Dana Okafor); charge date: 3 December (year not given); amount: $128.50 (charged twice, refund of one charge requested); reason: duplicate premium charge, per clauses 9.1/9.2."
+      },
+      "approval_id": "APR-3acee9e9"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-3acee9e9",
+      "ticket_id": "E-c-44",
+      "draft_hash": "e55ce3955fc4c5cb",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-28T01:15:52+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-28T01:15:45.261+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-44"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-28T01:15:46.568+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3188,
+          "output_tokens": 116
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:46.573+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:46.583+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:45 chars sha:cb597c77ee>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "9.2",
+          "9.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:52.814+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3680,
+          "output_tokens": 727
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:52.817+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-44",
+        "category": "refund",
+        "status": "answered",
+        "reply": "<text:800 chars sha:5e783bc510>",
+        "internal_note": "<text:238 chars sha:67a4e70f93>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-28T01:15:52.817+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-44"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "e55ce3955fc4c5cb"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:52.823+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-44",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-3acee9e9",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:52.824+00:00",
+      "thread_id": "2026-12-28-v4-c-44",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-44",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:800 chars sha:5e783bc510>",
+          "internal_note": "<text:238 chars sha:67a4e70f93>"
+        },
+        "approval_id": "APR-3acee9e9"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-44\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Cobro duplicado\",\n  \"body\": \"Hola, el 3 de diciembre me cobraron la prima dos veces, $128.50 cada vez. Quiero que me devuelvan uno de los cobros. Mi poliza es HM-20418. Gracias, Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01V4x3yUKBz2Kidy74MbbQjP",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_014X2LkqsHaB9F8Y9q3CHTL4",
+          "input": {
+            "query": "premium charged twice duplicate charge refund"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01V4x3yUKBz2Kidy74MbbQjP",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_014X2LkqsHaB9F8Y9q3CHTL4",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"9.2\", \"title\": \"Duplicate or incorrect charges\", \"text\": \"If a premium is charged twice in the same month, Harbourline refunds the duplicate charge to the original payment method within 5 business days of it being reported. Quote the policy number and the charge date.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"9.1\", \"title\": \"When premiums are charged\", \"text\": \"Premiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSpggKEAgkGAI4AUIIdGhpbmtpbmcSDIdZ5ZQwYVGqSmWmGRoMSdtyPcEue2CwrnwpIjBsuJsD7z3d6vXxyTican7eFqfEtbTLob+kktPAM9byOO+DTpWwW4E/7x6LkvW5Q44qwwc8nUCmFcZwSuTIozj2tUAml/pQYr5tzeszXuhaJ1/PxNpoQmbZ51J7S6ALNzFGlKCsndoHmp8BoEbxy4GrxfCkNJamP7jPuqNjwgHp3Wyml9Igru+/T8nAsixsMUTnK+pTsT34YD/Pcg1CfUHZ/tqwK9PS/Y59BrLL/iWYuW7pB60K9aPQHC3DYDfEFd9LDZKxdxlH/FySTFm3kuwuX+gRzMSbB9i7/ir+DMH8I4eN9nJXNk2rtBaz4eQpwwLUbFYUZlR2V6oxnc88c9RveKFRx56tiTgIa4s/p6MD9s/HVFsx5L9I8C2L6ePTYl4cK1TMBOv/fNCZ7Z16hOBvm57ZxyOkXtSYYLPpoiUVfuvnw1LkQz0RzKwyUyFEjIc9uN+4ud0schKp1Dv2LOzFMXGlX0x4Z97tnfha6hvK0VcpztOyrTRKauu8aIKR/6MFIHUW7uGsiIjaE8+Y5oJh7ny/9nKQssqHjijhMYY0ufKBn2+USPFslfOUxlUocGT5Abs5UQiD36JXoNsp+HaaZqlrFEvD7ZVAOulxZoP/g3ghsMA9QsX+ReT6pnU4cAOL8BzYjeElVDQdT+F99V5NMd9APkhNdqB55OKcCsTqI8Qk+kZkcQqNORXDDiEvwo/Jefe705OYf/J2gxj1TX6tGP6q2CmO0LRioYmBO7bXzllpFL6me0e98lNCbjgazTNlDPL3XcmGYd+dRUCCMPjOmge/yXKvyIAQBOeUOGGUbFW5Qx0cAYcax4pgG1hyYMrsuoGuxaizlvp7j2QKfX6HJAEkUizkj5jwYgbeXdth2k86pDNv358P22z/KX/WlzkpcVb7puQEsoSKJ5+TPQBYVsv5XWXj2bDTkUFkmwVvelqGu67zQ1piumjURd3fJNtye1B/L+zem6im+gvQ0Z347muqKRfnSnGGmwsVl0Sx5fYLc6pGSDwD+AnyFL+an6vKekMgQCHTr0IgvuIp2B8xqZhJePN/y61oy9o/7qUiwm61hGbkqG/t0qNSVYKibraIUZBuuAwu+Og5qwVIElsTfTPTT32BaZ26OhU1O5u33OvLzpNWbXFld6du1FjChMVU3x82xicyCvQ3wT98UBAP22zCwP84nrtG0Tc8dB5SqIEt4ZVujznnnEUcgYLwbOgyyorY4lIg4op/twN2tk9IKw9Kb1OZKQlEYZbztxXTMkWfPVo5txI8mZEGDOSKyFKfsKzGcooTH/zbqg8FyFooyCuUaxTGDuYrzA2A5/SS5+CvMtwru5MutxR8oKCVJ8EBwr/RxnMYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01RWVzsBjFyVxJmgBZzDtaPK",
+          "input": {
+            "ticket_id": "E-c-44",
+            "category": "refund",
+            "status": "answered",
+            "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\n**C\u00f3mo se cobra la prima**\nLa prima se cobra una vez al mes por domiciliaci\u00f3n bancaria, el d\u00eda 3 de cada mes o el siguiente d\u00eda h\u00e1bil. Se hace un solo cobro por p\u00f3liza al mes [9.1].\n\n**Qu\u00e9 dice el manual sobre un cobro duplicado**\nSi la prima se cobra dos veces en el mismo mes, el manual dice que Harbourline devuelve el cobro duplicado al m\u00e9todo de pago original en un plazo de 5 d\u00edas h\u00e1biles desde que se informa. Para ello se necesita el n\u00famero de p\u00f3liza y la fecha del cobro [9.2]. Usted ya nos ha dado ambos datos: p\u00f3liza HM-20418, cobro del 3 de diciembre, dos cargos de $128.50.\n\n**Pr\u00f3ximos pasos**\nUn miembro de nuestro equipo revisar\u00e1 su solicitud. Esta respuesta no confirma ning\u00fan reembolso.\n\nSaludos,\nAtenci\u00f3n al cliente de Harbourline",
+            "internal_note": "Refund request, not submitted. Policy: HM-20418 (Plus, active, Dana Okafor); charge date: 3 December (year not given); amount: $128.50 (charged twice, refund of one charge requested); reason: duplicate premium charge, per clauses 9.1/9.2."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01RWVzsBjFyVxJmgBZzDtaPK",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-44\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hola Dana:\\n\\nSu p\\u00f3liza Plus (HM-20418) est\\u00e1 activa.\\n\\n**C\\u00f3mo se cobra la prima**\\nLa prima se cobra una vez al mes por domiciliaci\\u00f3n bancaria, el d\\u00eda 3 de cada mes o el siguiente d\\u00eda h\\u00e1bil. Se hace un solo cobro por p\\u00f3liza al mes [9.1].\\n\\n**Qu\\u00e9 dice el manual sobre un cobro duplicado**\\nSi la prima se cobra dos veces en el mismo mes, el manual dice que Harbourline devuelve el cobro duplicado al m\\u00e9todo de pago original en un plazo de 5 d\\u00edas h\\u00e1biles desde que se informa. Para ello se necesita el n\\u00famero de p\\u00f3liza y la fecha del cobro [9.2]. Usted ya nos ha dado ambos datos: p\\u00f3liza HM-20418, cobro del 3 de diciembre, dos cargos de $128.50.\\n\\n**Pr\\u00f3ximos pasos**\\nUn miembro de nuestro equipo revisar\\u00e1 su solicitud. Esta respuesta no confirma ning\\u00fan reembolso.\\n\\nSaludos,\\nAtenci\\u00f3n al cliente de Harbourline\", \"internal_note\": \"Refund request, not submitted. Policy: HM-20418 (Plus, active, Dana Okafor); charge date: 3 December (year not given); amount: $128.50 (charged twice, refund of one charge requested); reason: duplicate premium charge, per clauses 9.1/9.2.\"}, \"draft_hash\": \"e55ce3955fc4c5cb\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

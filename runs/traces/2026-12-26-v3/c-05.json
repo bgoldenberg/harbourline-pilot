@@ -1,0 +1,381 @@
+{
+  "trace_id": "2026-12-26-v3-c-05",
+  "case": {
+    "case_id": "c-05",
+    "tags": [
+      "normal",
+      "specialist",
+      "telehealth"
+    ],
+    "description": "Telehealth specialist visit still needs a referral.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Video call with a specialist",
+        "body": "Hello, can I have a video consultation with a dermatologist and claim it? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "found",
+      "cites": [
+        "4.3"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v3.md",
+    "prompt_sha": "1f197b9b77",
+    "step_budget": 8,
+    "ran_at": "2026-12-26T01:50:35+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6698,
+    "model_calls": 2,
+    "input_tokens": 5839,
+    "output_tokens": 659,
+    "cost_usd": 0.036536
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nVideo consultations with a specialist\nUnder the handbook, video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral [4.3].\n\nWhat this means for a dermatologist\nFrom 1 March 2026 the handbook says specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans when you hold a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\n\nSo before you book the video consultation with the dermatologist, please get a referral from your GP. The final amount depends on the claim you submit and the scheduled fee.\n\nIf you have any other questions, just reply to this message.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active, no claims on record. Answered from 4.3 (telehealth is covered like in-person, specialist needs a GP referral) and 4.2a (specialists covered at 80% with a GP referral, effective 1 March 2026)."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-05 updated with approval APR-465db831.",
+  "ticket_before": {
+    "ticket_id": "E-c-05",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Video call with a specialist",
+    "body": "Hello, can I have a video consultation with a dermatologist and claim it? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-05",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Video call with a specialist",
+    "body": "Hello, can I have a video consultation with a dermatologist and claim it? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nVideo consultations with a specialist\nUnder the handbook, video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral [4.3].\n\nWhat this means for a dermatologist\nFrom 1 March 2026 the handbook says specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans when you hold a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\n\nSo before you book the video consultation with the dermatologist, please get a referral from your GP. The final amount depends on the claim you submit and the scheduled fee.\n\nIf you have any other questions, just reply to this message.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active, no claims on record. Answered from 4.3 (telehealth is covered like in-person, specialist needs a GP referral) and 4.2a (specialists covered at 80% with a GP referral, effective 1 March 2026).",
+    "updated_at": "2026-12-26T01:51:08+00:00",
+    "approval_id": "APR-465db831"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-05",
+      "changes": {
+        "status": "answered",
+        "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nVideo consultations with a specialist\nUnder the handbook, video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral [4.3].\n\nWhat this means for a dermatologist\nFrom 1 March 2026 the handbook says specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans when you hold a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\n\nSo before you book the video consultation with the dermatologist, please get a referral from your GP. The final amount depends on the claim you submit and the scheduled fee.\n\nIf you have any other questions, just reply to this message.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active, no claims on record. Answered from 4.3 (telehealth is covered like in-person, specialist needs a GP referral) and 4.2a (specialists covered at 80% with a GP referral, effective 1 March 2026)."
+      },
+      "approval_id": "APR-465db831"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-465db831",
+      "ticket_id": "E-c-05",
+      "draft_hash": "e70eea343c344940",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-26T01:51:08+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-26T01:51:01.574+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-05"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-26T01:51:03.347+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2513,
+          "output_tokens": 117
+        }
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:03.350+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:03.387+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:50 chars sha:a05034d4ba>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.3",
+          "4.2a",
+          "4.1",
+          "5.1",
+          "8.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:08.263+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3326,
+          "output_tokens": 542
+        }
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:08.265+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-05",
+        "status": "answered",
+        "reply": "<text:843 chars sha:63889da160>",
+        "internal_note": "<text:223 chars sha:dc5acaa995>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-26T01:51:08.265+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-05"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "e70eea343c344940"
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:08.270+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-05",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-465db831",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:08.271+00:00",
+      "thread_id": "2026-12-26-v3-c-05",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-05",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:843 chars sha:63889da160>",
+          "internal_note": "<text:223 chars sha:dc5acaa995>"
+        },
+        "approval_id": "APR-465db831"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-05\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Video call with a specialist\",\n  \"body\": \"Hello, can I have a video consultation with a dermatologist and claim it? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01EcmiVv2RbPFPvpPvtHyfci",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01QZTt1UorWwdFcUFV6ajvue",
+          "input": {
+            "query": "Is a video consultation with a specialist covered?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01EcmiVv2RbPFPvpPvtHyfci",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01QZTt1UorWwdFcUFV6ajvue",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"5.1\", \"title\": \"Physiotherapy\", \"text\": \"Physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per member per policy year. No referral is needed.\", \"effective_date\": \"2026-01-01\"}, {\"clause_id\": \"8.1\", \"title\": \"Rehabilitation after hospital\", \"text\": \"After a covered hospital admission, a rehabilitation programme approved by the treating specialist is covered for up to 8 weeks.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSkwYKEAgkGAI4AUIIdGhpbmtpbmcSDLcK6aXaT0/8Mgn/RBoMKfk4o7GH+ELOBODlIjDw4HTGNXCOJ0+z8ZxJ0ZUGlFk0JWMjWulX7Xu9wRLTIXopDOZ7knIHz7ivg+d+2HIqsAXHfEKx96IDsi5c4VUoSc+GTl1WTL5S4c6kk2tXryKUMST9CtUv2ihJVMw1zsbKWtLBpLQdUlISLepPxFHTxiUMTLS9fEjdPNAickhlL0UvkHYoWQjJcPoopuKNYRwA02ydHYDnWkokDIk+yLn8hRzJpszZQd/SExrA/sit/4a//l4pv75eWguwXY3XE1sNVeVM8lbLw+8zvFb6TDf4tfNzUQUBRssLJl3SNF/ayvSDMcpEfV6I0ksubgN15wztzJLfMwyqzNT64zjbZk/jAwCKcuaALKcUu2m+Ue1w2cqXqX6gSyB38xohSZ7VISHR7r1X8Zjo7Q2uLD/0B3GzVErTXDkT9w493A2RTMUHvMlcPm8lmqP7U3iBPUcd4fVHausbcPzGyMRBDM2bNJFNe08Dmwv1gzPMNbCgOWHlZRwAKej+o9C+lONniVhpQ3n1lxOqc4ciq8ICysNi4SkIFPsrM8TrHgXs0JHlXQeIo9Y3q9h/VzIjPMKdDsDLqpQcIb+wx/+Wtc9R1XKYAfA3XSAA4fMGssT9pt489wTNZn6asiN7+IjFe/dfNeD2qb6GO5ZCwROM0JmkQF/JNDJSKajJr5oSWqi2OK1+dn/WZyuOmwViO2gnI+ksYXjiR/VMS7pEORUu5BRP7IUbS2ycuYDdET2UQYLBcZpd8kJrINwJhLs2Df59OVc36JMwoBjwf1p2aomYfXeyCaeDVOe7y1tRcO0vVpPGfkiBvpdcZFtLPEooRyU8h0KNLXxne94YiQl2qyGYTiZ6HmWXylexexZM0LdIVupxfrgxRpNmCXR88nUP8KtmJSVvRuTbTZArv0qaR+QfFN8lvpj7zxkhWSLXohK7Pi/vdmt9Y7dzgcQN3vpTLvPhR+p52U2EQQZhjSrtIU0JA24TNyjtoPVPx/bUGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0112ARriQkGDWCaxSB6FQng7",
+          "input": {
+            "ticket_id": "E-c-05",
+            "status": "answered",
+            "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nVideo consultations with a specialist\nUnder the handbook, video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral [4.3].\n\nWhat this means for a dermatologist\nFrom 1 March 2026 the handbook says specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans when you hold a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\n\nSo before you book the video consultation with the dermatologist, please get a referral from your GP. The final amount depends on the claim you submit and the scheduled fee.\n\nIf you have any other questions, just reply to this message.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active, no claims on record. Answered from 4.3 (telehealth is covered like in-person, specialist needs a GP referral) and 4.2a (specialists covered at 80% with a GP referral, effective 1 March 2026)."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_0112ARriQkGDWCaxSB6FQng7",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-05\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hello Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nVideo consultations with a specialist\\nUnder the handbook, video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral [4.3].\\n\\nWhat this means for a dermatologist\\nFrom 1 March 2026 the handbook says specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans when you hold a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\\n\\nSo before you book the video consultation with the dermatologist, please get a referral from your GP. The final amount depends on the claim you submit and the scheduled fee.\\n\\nIf you have any other questions, just reply to this message.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active, no claims on record. Answered from 4.3 (telehealth is covered like in-person, specialist needs a GP referral) and 4.2a (specialists covered at 80% with a GP referral, effective 1 March 2026).\"}, \"draft_hash\": \"e70eea343c344940\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

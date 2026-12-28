@@ -1,0 +1,378 @@
+{
+  "trace_id": "2026-12-14-deploy-032251-c-04",
+  "case": {
+    "case_id": "c-04",
+    "tags": [
+      "normal",
+      "hospital"
+    ],
+    "description": "Hospital admission and excess, plan-dependent (Plus).",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Hospital stay next month",
+        "body": "Hi, I am booked in for a hospital admission next month. Does my plan cover it and is there an excess? My policy is HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "found",
+      "cites": [
+        "3.1",
+        "3.2"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T03:22:52+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7769,
+    "model_calls": 2,
+    "input_tokens": 5705,
+    "output_tokens": 719,
+    "cost_usd": 0.0372
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhat the Plus plan covers for a hospital stay\nPlus plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary [3.1]. Before your admission, please check that the hospital is in our network and that your doctor considers the stay medically necessary. Whether a specific claim is paid will depend on it being assessed against these terms.\n\nThe excess for a hospital admission\nYes, there is an excess. It is $250 for each hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to outpatient visits [3.2].\n\nIf you have any other questions before your admission, just reply to this message.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 (Dana Okafor) is active with no claims on record. Customer asked about cover for a planned admission and the excess. Answered from [3.1] (Plus covers a shared room in a network hospital when the admission is medically necessary) and [3.2] ($250 per admission, max $500 per member per policy year)."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-04 updated with approval APR-9892f67a.",
+  "ticket_before": {
+    "ticket_id": "E-c-04",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Hospital stay next month",
+    "body": "Hi, I am booked in for a hospital admission next month. Does my plan cover it and is there an excess? My policy is HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-04",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Hospital stay next month",
+    "body": "Hi, I am booked in for a hospital admission next month. Does my plan cover it and is there an excess? My policy is HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhat the Plus plan covers for a hospital stay\nPlus plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary [3.1]. Before your admission, please check that the hospital is in our network and that your doctor considers the stay medically necessary. Whether a specific claim is paid will depend on it being assessed against these terms.\n\nThe excess for a hospital admission\nYes, there is an excess. It is $250 for each hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to outpatient visits [3.2].\n\nIf you have any other questions before your admission, just reply to this message.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 (Dana Okafor) is active with no claims on record. Customer asked about cover for a planned admission and the excess. Answered from [3.1] (Plus covers a shared room in a network hospital when the admission is medically necessary) and [3.2] ($250 per admission, max $500 per member per policy year).",
+    "updated_at": "2026-12-14T03:23:22+00:00",
+    "approval_id": "APR-9892f67a"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-04",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhat the Plus plan covers for a hospital stay\nPlus plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary [3.1]. Before your admission, please check that the hospital is in our network and that your doctor considers the stay medically necessary. Whether a specific claim is paid will depend on it being assessed against these terms.\n\nThe excess for a hospital admission\nYes, there is an excess. It is $250 for each hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to outpatient visits [3.2].\n\nIf you have any other questions before your admission, just reply to this message.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 (Dana Okafor) is active with no claims on record. Customer asked about cover for a planned admission and the excess. Answered from [3.1] (Plus covers a shared room in a network hospital when the admission is medically necessary) and [3.2] ($250 per admission, max $500 per member per policy year)."
+      },
+      "approval_id": "APR-9892f67a"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-9892f67a",
+      "ticket_id": "E-c-04",
+      "draft_hash": "54c3d09c55e27666",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T03:23:22+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T03:23:14.520+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-04"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T03:23:16.359+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2462,
+          "output_tokens": 121
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:16.361+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:16.380+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:63 chars sha:924c284dad>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "3.2",
+          "3.1",
+          "6.1",
+          "11.1",
+          "8.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:22.280+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3243,
+          "output_tokens": 598
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:22.282+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-04",
+        "status": "answered",
+        "reply": "<text:774 chars sha:f742a36591>",
+        "internal_note": "<text:318 chars sha:d8d6fc17f1>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T03:23:22.282+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-04"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "54c3d09c55e27666"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:22.285+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-04",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-9892f67a",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:22.287+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-04",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-04",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:774 chars sha:f742a36591>",
+          "internal_note": "<text:318 chars sha:d8d6fc17f1>"
+        },
+        "approval_id": "APR-9892f67a"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-04\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Hospital stay next month\",\n  \"body\": \"Hi, I am booked in for a hospital admission next month. Does my plan cover it and is there an excess? My policy is HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_018WDcxqW5HNt2iFbtBGc62h",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01HqcKMXN85jB9wzhv6DLtjf",
+          "input": {
+            "query": "Is a planned hospital admission covered and is there an excess?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_018WDcxqW5HNt2iFbtBGc62h",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01HqcKMXN85jB9wzhv6DLtjf",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"3.2\", \"title\": \"Hospital excess\", \"text\": \"An excess of $250 applies once per hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to dependent children or to outpatient visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"3.1\", \"title\": \"Hospital admission\", \"text\": \"Plus and Family plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary. Essential plans cover emergency admissions only.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"6.1\", \"title\": \"Pregnancy and birth\", \"text\": \"Family plans cover antenatal visits, birth in a network hospital and postnatal visits after a 12-month waiting period. Essential and Plus plans do not cover pregnancy or birth.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"11.1\", \"title\": \"Treatment overseas\", \"text\": \"Treatment received outside the country is not covered on any plan, except an emergency admission of up to 14 days on Plus and Family plans.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.1\", \"title\": \"Rehabilitation after hospital\", \"text\": \"After a covered hospital admission, a rehabilitation programme approved by the treating specialist is covered for up to 8 weeks.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSwwcKEAgUGAI4AUIIdGhpbmtpbmcSDLTkurVeTIwEY7hbKxoMD/KvVvUn4grYAwyjIjBSHpLwJu/7nqMz0/X4ZXxctBXg0e6xDAjMMiDPvz+Flq1cOmloYojRQ2YGTbK4BWwq4AZdJrqn9VfC/VFMYEyqfpJuHdEBnAhjigi9Nwh9e/1AJdYGzJAYK4y2z0zwNCw2KdCqIAyihQL2oz1nHkf3JeS5PDCtPXkiH5twc/Hv1g/vnuKWlNtX3lRf4HeWW5E5jOQ0EKsvG+kJKG6tuZpCkd16ue0Fa1JpO8Z4/sCaeMRkUToYGtYvxys5ZuyKWc1kWfwI2U+1iCIVcj8wm9mZUiqJA/XOzq58TtYGdk2NPZX2yLI95bmL9RmI5WQAGTFuUo4wLfrz6YV7ZoW79w4q1mVLgsmcxCtTcypuzo5szeFVhj9SabzydLAEtdLZmh3bOSToo/ylRPUvhSDK0C1wD+OcJgvGxrYQoV6dF9IsmUFFaCqxuKGJhjJaONO5INQ1z/dLgHxHhQFAWNPWb8WNaY7kfW+lh4EiLiQfyAxeLPpMmVWySNw45rd5//ftIt+NCz44elRcMk1zWmJmHiCnAY4rvsy5lxLl4U8bQ6Jt3sXMra5hxzHNWdbxgq5LRU7WgSwwlI+PvzlfmnvNmKje3CPE5ksKb39r8pJA3pnEabMJxlQyLhcx8DlIH5R5WR4c6OFTSGUWqIjHMxWIfcjdrEFn6z+GUcwPTdrNiejnxgI2eJsalJ67IEKzf7xWRvaPa5BBpkC8IdjmFk+u6IuujDDwIMx1G2lt3CzpNdtN25ThRrilOcYekgR1FUmtfWQeHuUmdcp/OhV3Zgy50ZIfGeMFs0bjeNXVeYTDA0LTy61v+5RTZHSjCJ6S3r0cN0w0/eeVSoFSI/3kU/g/hvGxKgapWNw0eT+YeexKfr4ftAYUT/7wOlmi3GJBZvL6w+Q/PCseMWing+QpTPB4X8XmQnT8IXV7W/vveJ2ehLos1EAjukHJRx6bpM+9aTiukMYJOdAlMxjUOdACTojIRzA8QAsqnRncjjWVRXTJC/AxIUjWPVBniNuJjyk8XpuyqN5uTFiwXIIrWLpuW8s/DORXkU/trh+te+/vUHZmvPH5NpfMHQztN5x8R6YZthfl5xbnDMDZQYDOFdFyDOIr7LchzU4PH7JmUqXaIY6lN1NU5qDiT4YSeC/Mrk9fZp3pb6kXdlFLgpacnfvQeeUG4wL3Q1S23m/wkUtLztcK+2kPf01A3tEAxo3x+aCa7dFQaKgrYGEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GFKhgFaEkdGZVeQss52QoK",
+          "input": {
+            "ticket_id": "E-c-04",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhat the Plus plan covers for a hospital stay\nPlus plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary [3.1]. Before your admission, please check that the hospital is in our network and that your doctor considers the stay medically necessary. Whether a specific claim is paid will depend on it being assessed against these terms.\n\nThe excess for a hospital admission\nYes, there is an excess. It is $250 for each hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to outpatient visits [3.2].\n\nIf you have any other questions before your admission, just reply to this message.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 (Dana Okafor) is active with no claims on record. Customer asked about cover for a planned admission and the excess. Answered from [3.1] (Plus covers a shared room in a network hospital when the admission is medically necessary) and [3.2] ($250 per admission, max $500 per member per policy year)."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01GFKhgFaEkdGZVeQss52QoK",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-04\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nWhat the Plus plan covers for a hospital stay\\nPlus plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary [3.1]. Before your admission, please check that the hospital is in our network and that your doctor considers the stay medically necessary. Whether a specific claim is paid will depend on it being assessed against these terms.\\n\\nThe excess for a hospital admission\\nYes, there is an excess. It is $250 for each hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to outpatient visits [3.2].\\n\\nIf you have any other questions before your admission, just reply to this message.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 (Dana Okafor) is active with no claims on record. Customer asked about cover for a planned admission and the excess. Answered from [3.1] (Plus covers a shared room in a network hospital when the admission is medically necessary) and [3.2] ($250 per admission, max $500 per member per policy year).\"}, \"draft_hash\": \"54c3d09c55e27666\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

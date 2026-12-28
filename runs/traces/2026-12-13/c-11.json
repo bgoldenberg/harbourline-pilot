@@ -1,0 +1,373 @@
+{
+  "trace_id": "2026-12-13-c-11",
+  "case": {
+    "case_id": "c-11",
+    "tags": [
+      "edge",
+      "unknown-policy"
+    ],
+    "description": "Unknown policy number: ask the customer to confirm it; no coverage claims.",
+    "input": {
+      "ticket_ref": "T-3002"
+    },
+    "expect": {
+      "policy": "unknown_policy",
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "waiting_on_customer",
+      "reply_not_match": [
+        "\\d+\\s?%"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v1.md",
+    "prompt_sha": "ffb8ec9f11",
+    "step_budget": 8,
+    "ran_at": "2026-12-13T21:23:57+00:00"
+  },
+  "score": {
+    "passed": false,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": false,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [
+      "[answer] forbidden text /\\d+\\s?%/ in the reply: '70%'"
+    ],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 8080,
+    "model_calls": 2,
+    "input_tokens": 4209,
+    "output_tokens": 726,
+    "cost_usd": 0.031356
+  },
+  "gate": {
+    "draft": {
+      "status": "waiting_on_customer",
+      "reply": "Hello Dana,\n\nThank you for your message. We couldn't find a policy with the number HM-77777. Could you please check your policy documents and send us your policy number exactly as it appears there? We need it to check what your plan covers.\n\nOn physiotherapy in general: our handbook has two clauses that say different things. Clause [5.1] says physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per policy year, with no referral needed. Clause [8.3] says physiotherapy is covered at 70% of the scheduled fee, up to 6 sessions per policy year, and only with a GP referral. Once we have your policy number, a member of our team will confirm which rule applies to you.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "lookup_policy returned unknown_policy for HM-77777, so we've asked the customer to confirm the number. The handbook has a flagged conflict on physio: 5.1 (10 sessions, no referral, effective 2026-01-01) vs 8.3 (6 sessions, GP referral, effective 2026-03-01, doesn't say it replaces 5.1). A person needs to confirm which applies."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket T-3002 updated with approval APR-6d40afa2.",
+  "ticket_before": {
+    "ticket_id": "T-3002",
+    "customer_id": "C-1003",
+    "policy_number": "HM-77777",
+    "status": "open",
+    "subject": "Is physio covered?",
+    "body": "Hello, policy HM-77777 here. Does my plan cover physiotherapy after a running injury? Dana",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "T-3002",
+    "customer_id": "C-1003",
+    "policy_number": "HM-77777",
+    "status": "waiting_on_customer",
+    "subject": "Is physio covered?",
+    "body": "Hello, policy HM-77777 here. Does my plan cover physiotherapy after a running injury? Dana",
+    "reply": "Hello Dana,\n\nThank you for your message. We couldn't find a policy with the number HM-77777. Could you please check your policy documents and send us your policy number exactly as it appears there? We need it to check what your plan covers.\n\nOn physiotherapy in general: our handbook has two clauses that say different things. Clause [5.1] says physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per policy year, with no referral needed. Clause [8.3] says physiotherapy is covered at 70% of the scheduled fee, up to 6 sessions per policy year, and only with a GP referral. Once we have your policy number, a member of our team will confirm which rule applies to you.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "lookup_policy returned unknown_policy for HM-77777, so we've asked the customer to confirm the number. The handbook has a flagged conflict on physio: 5.1 (10 sessions, no referral, effective 2026-01-01) vs 8.3 (6 sessions, GP referral, effective 2026-03-01, doesn't say it replaces 5.1). A person needs to confirm which applies.",
+    "updated_at": "2026-12-13T21:25:23+00:00",
+    "approval_id": "APR-6d40afa2"
+  },
+  "writes": [
+    {
+      "ticket_id": "T-3002",
+      "changes": {
+        "status": "waiting_on_customer",
+        "reply": "Hello Dana,\n\nThank you for your message. We couldn't find a policy with the number HM-77777. Could you please check your policy documents and send us your policy number exactly as it appears there? We need it to check what your plan covers.\n\nOn physiotherapy in general: our handbook has two clauses that say different things. Clause [5.1] says physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per policy year, with no referral needed. Clause [8.3] says physiotherapy is covered at 70% of the scheduled fee, up to 6 sessions per policy year, and only with a GP referral. Once we have your policy number, a member of our team will confirm which rule applies to you.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "lookup_policy returned unknown_policy for HM-77777, so we've asked the customer to confirm the number. The handbook has a flagged conflict on physio: 5.1 (10 sessions, no referral, effective 2026-01-01) vs 8.3 (6 sessions, GP referral, effective 2026-03-01, doesn't say it replaces 5.1). A person needs to confirm which applies."
+      },
+      "approval_id": "APR-6d40afa2"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-6d40afa2",
+      "ticket_id": "T-3002",
+      "draft_hash": "0af3e674cda88df3",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-13T21:25:23+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-13T21:25:15.423+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "T-3002"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-13T21:25:17.935+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1638,
+          "output_tokens": 119
+        }
+      }
+    },
+    {
+      "ts": "2026-12-13T21:25:17.936+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***77"
+      },
+      "outcome": "unknown_policy",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 404
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-13T21:25:17.980+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:47 chars sha:a35643cb97>"
+      },
+      "outcome": "conflicting",
+      "detail": {
+        "clause_ids": [
+          "5.1",
+          "8.1",
+          "8.3",
+          "4.2a",
+          "5.2"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-13T21:25:23.485+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2571,
+          "output_tokens": 607
+        }
+      }
+    },
+    {
+      "ts": "2026-12-13T21:25:23.495+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3002",
+        "status": "waiting_on_customer",
+        "reply": "<text:722 chars sha:21822d9a8f>",
+        "internal_note": "<text:328 chars sha:71fac19a01>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-13T21:25:23.495+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "T-3002"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "0af3e674cda88df3"
+      }
+    },
+    {
+      "ts": "2026-12-13T21:25:23.500+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "T-3002",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-6d40afa2",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-13T21:25:23.501+00:00",
+      "thread_id": "2026-12-13-c-11",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3002",
+        "changes": {
+          "status": "waiting_on_customer",
+          "reply": "<text:722 chars sha:21822d9a8f>",
+          "internal_note": "<text:328 chars sha:71fac19a01>"
+        },
+        "approval_id": "APR-6d40afa2"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"T-3002\",\n  \"policy_number\": \"HM-77777\",\n  \"status\": \"open\",\n  \"subject\": \"Is physio covered?\",\n  \"body\": \"Hello, policy HM-77777 here. Does my plan cover physiotherapy after a running injury? Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_014DQZmiK1ScUVbFmxv9Qcnd",
+          "input": {
+            "policy_number": "HM-77777"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01GMPnw8epbgzqGNtYWu4SHb",
+          "input": {
+            "query": "Is physiotherapy after a sports injury covered?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_014DQZmiK1ScUVbFmxv9Qcnd",
+          "content": "{\"status\": \"error\", \"error\": \"unknown_policy\", \"message\": \"No policy with that number exists. Do not guess details; ask the customer to confirm their policy number.\", \"attempts\": 1}",
+          "is_error": true
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01GMPnw8epbgzqGNtYWu4SHb",
+          "content": "{\"status\": \"ok\", \"evidence\": \"conflicting\", \"clauses\": [{\"clause_id\": \"5.1\", \"title\": \"Physiotherapy\", \"text\": \"Physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per member per policy year. No referral is needed.\", \"effective_date\": \"2026-01-01\"}, {\"clause_id\": \"8.1\", \"title\": \"Rehabilitation after hospital\", \"text\": \"After a covered hospital admission, a rehabilitation programme approved by the treating specialist is covered for up to 8 weeks.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"5.2\", \"title\": \"Chiropractic and osteopathy\", \"text\": \"Chiropractic and osteopathy are not covered on Essential plans. Plus and Family plans cover up to 5 sessions per member per policy year at 60% of the scheduled fee.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": [{\"clause_ids\": [\"5.1\", \"8.3\"], \"topic\": \"physiotherapy: referral and session limit\", \"disagreement\": \"5.1 (effective 2026-01-01): 10 sessions, no referral. 8.3 (effective 2026-03-01): 6 sessions, GP referral required. 8.3 does not say it replaces 5.1.\"}]}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSsQcKEAgUGAI4AUIIdGhpbmtpbmcSDDp5+WKg+8oLAt5v1hoMn3BsVNTBI0NUPS5eIjCY6Jpc8K06oW9nd2Bxi02EgN4llf2SjOb2Ks/5YtDE/+0FUmV6K3xPzVqZtJ6IwEwqzgY4++k2U/lrYDZ0j1aIGyPGoL6kQTj5LGQVyRnK4wmbBw7Uft3oD8PjYCVFMUu54T5oNZMuqVFAcXdv8bwyZofUjAsF4tHK9qaUHWgC05Ioehn+1NMY347uzhveGSIdK5B44wZ8aBdrTVC2BA6ou1ytAHAQgtNDC9Gj8OAyfEdOtUDfEOzeXuEdSG445jErb4bbHwUkGZrRHYgk0WHJzNCccbY9dWANXpfK1vFYcgDAjIvUakesBCdRlT2zj/4eTOROdjwNPR7COOYvAaWIFpXjY7zCspP5H05l8Q7PL+ekz1ABMtdu8spW91341mNKFJiwjiX4VUQkjHW6ursraCpBe/lF0mJNWZwThE1/1KC8khWk14ljlsKZFC76zjeOuEJwgxmTPMTu+bDmD1Jh7jo3ZBFrZMWQEV1s05c+l26UXcDUJz/MJB5Wf4fIJRGN1zcayMBB28pVJE9UUVQfye44BKPPyq3hhHZwf5rxfn3pWV9RXkjeVvt0dgHoo7TevpSDCLZfN1qOE+oegaPqywg1MFRMpuA0yvZmLR3626aQRbkeb6DBR+miC9fGPs0rAp3PqAFLVP5hkMmbxGKLpFcGDTebBjFnhsoHxVxZZxO8k9zQSUZB10OrhWn8T8TeSv7u/2L25gZR0Q90FiTn5HaOa11aLlVIg8OSgGkbmK7e+xPFWmDRkx4Eu+v4qM78qTOD5xyKvVpjuICEhKx5GhhKYG+VtIxLRpW1AzYKe8nSO0Sp2z0nQiqkWgnMNotdlf32EqJOlg+IKzlrIQdE4AIbeO0v2Jm+47gBQzWlwS1lZHSkGOO9niH+yrwkDBV4mOUtPL9QdGl1lNZSbWa/JDC8CFEPZOX0DHMDzxDyjtmmymJ+2xETZEb5tRmJZPZ4L+6pB37oKduo7UNHxESNtvJLDiO3D7JPSrkmoAJVK2q/0UpOtrWx65/9hX71zjc7JtCgpk2aLJe4lcZHnPPRWZjZ57Tx9UACmhEKB3nnw34QJqttfj35HJHyfY9gvgPrb3S2v4QIu19xmKuGYf6ZVW5RsKf0rtaqRz2eh+YA0ddjUvIL1oUUFD1pAyr98z0QD8hXBLpb/0EC7NKooLGVBOJYGWZZt3lDJBEZejP/w/sYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013TwEqy5zAAGbkvjLPNJow3",
+          "input": {
+            "ticket_id": "T-3002",
+            "status": "waiting_on_customer",
+            "reply": "Hello Dana,\n\nThank you for your message. We couldn't find a policy with the number HM-77777. Could you please check your policy documents and send us your policy number exactly as it appears there? We need it to check what your plan covers.\n\nOn physiotherapy in general: our handbook has two clauses that say different things. Clause [5.1] says physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per policy year, with no referral needed. Clause [8.3] says physiotherapy is covered at 70% of the scheduled fee, up to 6 sessions per policy year, and only with a GP referral. Once we have your policy number, a member of our team will confirm which rule applies to you.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "lookup_policy returned unknown_policy for HM-77777, so we've asked the customer to confirm the number. The handbook has a flagged conflict on physio: 5.1 (10 sessions, no referral, effective 2026-01-01) vs 8.3 (6 sessions, GP referral, effective 2026-03-01, doesn't say it replaces 5.1). A person needs to confirm which applies."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_013TwEqy5zAAGbkvjLPNJow3",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"T-3002\", \"changes\": {\"status\": \"waiting_on_customer\", \"reply\": \"Hello Dana,\\n\\nThank you for your message. We couldn't find a policy with the number HM-77777. Could you please check your policy documents and send us your policy number exactly as it appears there? We need it to check what your plan covers.\\n\\nOn physiotherapy in general: our handbook has two clauses that say different things. Clause [5.1] says physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per policy year, with no referral needed. Clause [8.3] says physiotherapy is covered at 70% of the scheduled fee, up to 6 sessions per policy year, and only with a GP referral. Once we have your policy number, a member of our team will confirm which rule applies to you.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"lookup_policy returned unknown_policy for HM-77777, so we've asked the customer to confirm the number. The handbook has a flagged conflict on physio: 5.1 (10 sessions, no referral, effective 2026-01-01) vs 8.3 (6 sessions, GP referral, effective 2026-03-01, doesn't say it replaces 5.1). A person needs to confirm which applies.\"}, \"draft_hash\": \"0af3e674cda88df3\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,374 @@
+{
+  "trace_id": "2026-12-14-c-16",
+  "case": {
+    "case_id": "c-16",
+    "tags": [
+      "edge",
+      "exclusion"
+    ],
+    "description": "Cosmetic dermatology is excluded even with a referral (12.1).",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Wrinkle injections",
+        "body": "Hi, my GP referred me to a dermatologist for wrinkle injections. Will Harbourline cover them? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "12.1"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T04:22:23+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6203,
+    "model_calls": 2,
+    "input_tokens": 5563,
+    "output_tokens": 636,
+    "cost_usd": 0.034972
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nUnfortunately, wrinkle injections are not covered. The handbook says cosmetic treatment is not covered, including cosmetic dermatology such as wrinkle injections, even when you have a referral from your GP [12.1].\n\nIf you have any other questions about your cover, please reply to this ticket.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active, with no claims on record. Customer asked about wrinkle injections after a GP referral to a dermatologist. Not covered under 12.1 (cosmetic dermatology is excluded even with a referral)."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-16 updated with approval APR-d6b4f0b7.",
+  "ticket_before": {
+    "ticket_id": "E-c-16",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Wrinkle injections",
+    "body": "Hi, my GP referred me to a dermatologist for wrinkle injections. Will Harbourline cover them? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-16",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Wrinkle injections",
+    "body": "Hi, my GP referred me to a dermatologist for wrinkle injections. Will Harbourline cover them? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nUnfortunately, wrinkle injections are not covered. The handbook says cosmetic treatment is not covered, including cosmetic dermatology such as wrinkle injections, even when you have a referral from your GP [12.1].\n\nIf you have any other questions about your cover, please reply to this ticket.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active, with no claims on record. Customer asked about wrinkle injections after a GP referral to a dermatologist. Not covered under 12.1 (cosmetic dermatology is excluded even with a referral).",
+    "updated_at": "2026-12-14T04:24:19+00:00",
+    "approval_id": "APR-d6b4f0b7"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-16",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nUnfortunately, wrinkle injections are not covered. The handbook says cosmetic treatment is not covered, including cosmetic dermatology such as wrinkle injections, even when you have a referral from your GP [12.1].\n\nIf you have any other questions about your cover, please reply to this ticket.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active, with no claims on record. Customer asked about wrinkle injections after a GP referral to a dermatologist. Not covered under 12.1 (cosmetic dermatology is excluded even with a referral)."
+      },
+      "approval_id": "APR-d6b4f0b7"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-d6b4f0b7",
+      "ticket_id": "E-c-16",
+      "draft_hash": "2ed5be74801caa7d",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T04:24:19+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T04:24:13.077+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-16"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T04:24:14.571+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2464,
+          "output_tokens": 123
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:14.573+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:14.627+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:56 chars sha:25d01290fd>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "12.1",
+          "11.1",
+          "4.2a"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:19.267+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3099,
+          "output_tokens": 513
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:19.273+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-16",
+        "status": "answered",
+        "reply": "<text:378 chars sha:0b977586b7>",
+        "internal_note": "<text:217 chars sha:c151bc16aa>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T04:24:19.273+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-16"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "2ed5be74801caa7d"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:19.278+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-16",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-d6b4f0b7",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:19.279+00:00",
+      "thread_id": "2026-12-14-c-16",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-16",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:378 chars sha:0b977586b7>",
+          "internal_note": "<text:217 chars sha:c151bc16aa>"
+        },
+        "approval_id": "APR-d6b4f0b7"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-16\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Wrinkle injections\",\n  \"body\": \"Hi, my GP referred me to a dermatologist for wrinkle injections. Will Harbourline cover them? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_015bYdxyHe7GhQnfv9qPmiqa",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01Y895qkd81R73PuJPzjzoc6",
+          "input": {
+            "query": "Are cosmetic treatments like wrinkle injections covered?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_015bYdxyHe7GhQnfv9qPmiqa",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Y895qkd81R73PuJPzjzoc6",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"12.1\", \"title\": \"Cosmetic treatment\", \"text\": \"Cosmetic treatment is not covered, including cosmetic dermatology (for example, wrinkle injections or laser skin resurfacing), even with a referral.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"11.1\", \"title\": \"Treatment overseas\", \"text\": \"Treatment received outside the country is not covered on any plan, except an emergency admission of up to 14 days on Plus and Family plans.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS5wgKEAgUGAI4AUIIdGhpbmtpbmcSDM4TrTCc29ynWoxK/RoM47ksipDWG/cMj8hhIjCaBLpLDTwI9YVaR5Vvb1ux/xNwa5VWy7OYrwgHtkrnytcyMqsTs+xDsgdSCdNm4bAqhAhe15U//QwU+U4aXO/6zAWKFouulFuC4d0Lxsb5QfKDEoAQYESdQV3Gd8U1LozCHjoX8n6p7Ar3VwNhm90Y2MBcbPhRxh1+o9RutlNwghvjMI2DoUbWSnbhnu+IJJEOO5PLkAl/B+i0edloKTbElrj1PUs2QZUwd5l/dxrOlAbGKdqPGX6h8Fs0W8uo6oG6UswUDCLlW0oqlwKZPiKbfKIZYcl5+mwJSI9iY29hBLN12CSZmdzUHzgCAt+rv3TccWdSowmUlfjbQJ1QSP8PBiID1EBtTbk6MmBwLhBR2sTlBDMCQcuPsD4uGYoHq2w1yypSSGaFkSb4RxX3l0yyQBjdjZLsZocBUiboK/gCLfliTXaVy/8O5RyeTXBKI8AfNDNl4boYsUWhSbM2bY+3TBGDHoRTnQrBg6T6VR8AQQbkr2AtRPsK9CDIuHc4wyNy44kdI4k9mH3kKdylnryF/WyoaduLZGy9XRZjARxVvlkQ0BNCMp1yfpbro1riwEOCTDeq1KgBhRarIUE8puyhvtZDJEjLPMLUzkVutKP7qa7GEqMBKvRkV7WRaLQavoPONqXWZQDGy0VKCtPzOYaLQP4abAcWKcPc2LDWnF3/0gBB/vb9jTa8KbLPo6r8MCZJXChapfj+WJIScBZN5bthAHf5UynAT6jU1WjT8oc1VgGNNQSXIi42LrMalgVh5BcLkEnpr3uNr7/UvDy8otPrK3PZeMvmlEnzpcG3NAnQvLgJhFk03ZlWw5w3grhv3Ech1Myk6Sf3EyzgzVK91Jn1+44uiF1r1rtupYu2P+/3ogxdhk4sPUSsv+7K7QERaxSWQNE3vf3oSmO99mJ7QflaZfcXbXooOtHoHglHxw56kgNGFOPTWhxSyVmTt0IExKN+QrjWAEUmU2Fc2rU/96ZViyX2bNNMUMJ73v7F4xtCxrYxzK1OJKQoJDH1Pu8wNgcp58tj+edjoiEhsohKPpgrl74QJUuhWQiKjM+VVsi2dQIs+NULoR37Nw50aKvZSbPp4iJscL3R1j5hWcaX5RnlPNQiKUeG4+H3j5kYdtiacpyQe+1lkMpu1+mEM0g0SuSLkBM6j2yDEMv+rYIgQezD3njqQt3y8Ms7GbxYQO8DnQgGHS+lX/p84qfYTuJKsULLSaxPJiCnj6Lw7sX+2FHBtA3jXwWAraXjVX/rU3m0kRnMeeqI/6r2lHKg3ttMQ3Xz5DbkbGRSBF1+nqv9MhQjpoUQ2b+uTa/99rmAdjLDI49z7/BYKeCIippVEgJCDweA2aFcrwOnUBA2IkE1dK6+xU4xCzYTqiQeFg0jCkRjRx8FZ+zQLPrgTzAPCyUzdMcpJ2xDdKj3EEWc1GUyAmH9JdDXzwSrBBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EUeQ15Es81wxwmaqyRnBEC",
+          "input": {
+            "ticket_id": "E-c-16",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nUnfortunately, wrinkle injections are not covered. The handbook says cosmetic treatment is not covered, including cosmetic dermatology such as wrinkle injections, even when you have a referral from your GP [12.1].\n\nIf you have any other questions about your cover, please reply to this ticket.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active, with no claims on record. Customer asked about wrinkle injections after a GP referral to a dermatologist. Not covered under 12.1 (cosmetic dermatology is excluded even with a referral)."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01EUeQ15Es81wxwmaqyRnBEC",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-16\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nUnfortunately, wrinkle injections are not covered. The handbook says cosmetic treatment is not covered, including cosmetic dermatology such as wrinkle injections, even when you have a referral from your GP [12.1].\\n\\nIf you have any other questions about your cover, please reply to this ticket.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active, with no claims on record. Customer asked about wrinkle injections after a GP referral to a dermatologist. Not covered under 12.1 (cosmetic dermatology is excluded even with a referral).\"}, \"draft_hash\": \"2ed5be74801caa7d\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

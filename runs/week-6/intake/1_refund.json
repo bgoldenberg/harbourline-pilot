@@ -1,0 +1,7 @@
+{
+  "category": "refund",
+  "missing_fields": [],
+  "next_action": "draft",
+  "customer_message": "Dear Dana Okafor,\n\nThank you for writing to us. You let us know that on 3 December you were charged $182.50 for your premium, while you expected the amount to be $128.50, and you are asking for the $54 difference to be refunded. You gave your policy number as HM-20418.\n\n[agent: add review of the 3 December charge and the premium amount on record]\n[agent: add outcome of the refund request]\n[agent: add next step and any further details needed from the customer]\n\nKind regards,\nHarbourline Mutual Customer Support",
+  "confidence": 0.92
+}

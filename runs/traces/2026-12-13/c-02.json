@@ -1,0 +1,379 @@
+{
+  "trace_id": "2026-12-13-c-02",
+  "case": {
+    "case_id": "c-02",
+    "tags": [
+      "normal",
+      "gp"
+    ],
+    "description": "GP visits: a plain found-evidence answer.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "GP visit cost",
+        "body": "Hi, how much of a normal GP visit does my plan cover, and is there a limit on visits? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "found",
+      "cites": [
+        "4.1"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v1.md",
+    "prompt_sha": "ffb8ec9f11",
+    "step_budget": 8,
+    "ran_at": "2026-12-13T21:23:57+00:00"
+  },
+  "score": {
+    "passed": false,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": false,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [
+      "[answer] evidence 'conflicting', expected 'found'"
+    ],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7698,
+    "model_calls": 2,
+    "input_tokens": 4242,
+    "output_tokens": 649,
+    "cost_usd": 0.029948
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nThanks for your question. Your Plus policy is active. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee, and there is no limit on the number of visits [4.1].\n\nVideo and phone consultations with a GP are covered on the same terms as an in-person visit [4.3].\n\nPlease note that the cover is based on the scheduled fee [4.1]. If you have questions about a specific bill, just let us know.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Policy HM-20418 is active on the Plus plan. Answer comes from 4.1 (GP covered at 100% of the scheduled fee, no visit limit) and 4.3 (telehealth). The search also flagged a conflict between 5.1 and 8.3, but it's about physio, not this question, so it isn't in the reply."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-02 updated with approval APR-7ee8a5e4.",
+  "ticket_before": {
+    "ticket_id": "E-c-02",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "GP visit cost",
+    "body": "Hi, how much of a normal GP visit does my plan cover, and is there a limit on visits? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-02",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "GP visit cost",
+    "body": "Hi, how much of a normal GP visit does my plan cover, and is there a limit on visits? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nThanks for your question. Your Plus policy is active. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee, and there is no limit on the number of visits [4.1].\n\nVideo and phone consultations with a GP are covered on the same terms as an in-person visit [4.3].\n\nPlease note that the cover is based on the scheduled fee [4.1]. If you have questions about a specific bill, just let us know.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Policy HM-20418 is active on the Plus plan. Answer comes from 4.1 (GP covered at 100% of the scheduled fee, no visit limit) and 4.3 (telehealth). The search also flagged a conflict between 5.1 and 8.3, but it's about physio, not this question, so it isn't in the reply.",
+    "updated_at": "2026-12-13T21:24:14+00:00",
+    "approval_id": "APR-7ee8a5e4"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-02",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nThanks for your question. Your Plus policy is active. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee, and there is no limit on the number of visits [4.1].\n\nVideo and phone consultations with a GP are covered on the same terms as an in-person visit [4.3].\n\nPlease note that the cover is based on the scheduled fee [4.1]. If you have questions about a specific bill, just let us know.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Policy HM-20418 is active on the Plus plan. Answer comes from 4.1 (GP covered at 100% of the scheduled fee, no visit limit) and 4.3 (telehealth). The search also flagged a conflict between 5.1 and 8.3, but it's about physio, not this question, so it isn't in the reply."
+      },
+      "approval_id": "APR-7ee8a5e4"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-7ee8a5e4",
+      "ticket_id": "E-c-02",
+      "draft_hash": "a1d1c363256b1049",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-13T21:24:14+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-13T21:24:06.899+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-02"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-13T21:24:09.005+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1645,
+          "output_tokens": 122
+        }
+      }
+    },
+    {
+      "ts": "2026-12-13T21:24:09.041+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-13T21:24:09.193+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:61 chars sha:381c7a47d7>"
+      },
+      "outcome": "conflicting",
+      "detail": {
+        "clause_ids": [
+          "4.1",
+          "4.2a",
+          "4.3",
+          "8.3",
+          "5.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-13T21:24:14.554+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2597,
+          "output_tokens": 527
+        }
+      }
+    },
+    {
+      "ts": "2026-12-13T21:24:14.569+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-02",
+        "status": "answered",
+        "reply": "<text:470 chars sha:6ef145f238>",
+        "internal_note": "<text:269 chars sha:23db90c214>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-13T21:24:14.570+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-02"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "a1d1c363256b1049"
+      }
+    },
+    {
+      "ts": "2026-12-13T21:24:14.592+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-02",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-7ee8a5e4",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-13T21:24:14.594+00:00",
+      "thread_id": "2026-12-13-c-02",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-02",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:470 chars sha:6ef145f238>",
+          "internal_note": "<text:269 chars sha:23db90c214>"
+        },
+        "approval_id": "APR-7ee8a5e4"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-02\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"GP visit cost\",\n  \"body\": \"Hi, how much of a normal GP visit does my plan cover, and is there a limit on visits? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01PqbYhNG3wQgUzxFH7t1JtX",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01MecEYoLUir5Pnn6o5Xr3uT",
+          "input": {
+            "query": "How much of a GP visit is covered and is there a visit limit?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01PqbYhNG3wQgUzxFH7t1JtX",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01MecEYoLUir5Pnn6o5Xr3uT",
+          "content": "{\"status\": \"ok\", \"evidence\": \"conflicting\", \"clauses\": [{\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"5.1\", \"title\": \"Physiotherapy\", \"text\": \"Physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per member per policy year. No referral is needed.\", \"effective_date\": \"2026-01-01\"}], \"conflicts\": [{\"clause_ids\": [\"5.1\", \"8.3\"], \"topic\": \"physiotherapy: referral and session limit\", \"disagreement\": \"5.1 (effective 2026-01-01): 10 sessions, no referral. 8.3 (effective 2026-03-01): 6 sessions, GP referral required. 8.3 does not say it replaces 5.1.\"}]}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDPWoeZrMb6XSbQuEXhoM4FRZH3R3gOLTOX2UIjAU+Yu5RNHKh91yE9tOAyAct264vSw8xGD3vHI5ta99TI07/llqlPWaR7YkDMhF4TYq3QaL24HVZnQrSKEbimeGFcP2Jg0muFmqtLrFcuvgKN3VFzlZPc95AsPgu2BVMDQMEli6q9GLOLi0FcWv57IId9UKwoPks3Dyg9/S04uwXhNGcEt8ouL5+LIKt2qnbK4vN6SzQLAIlp9mNDSqNqUlklzrirZe5Z7n2N4KPoRQanLqjpCI8uNMEwYAEFousWdE0PhX9u2RTKl5IJV0iqEFLuclUa2rFotu5VIxFsevQpJyvp1RfulY7tkkJkJgrnFIkGA8SfwCao6eOeLiWoibGTYhWDcx19nosPaKcqFNPTjUIhH0yVDyYQ793BhC9soKZLsbSc8maqX72+E5mWV2+XHJ1byDZRR/zIDCTO9aw6pF3Or4BnfosMSgBugnG8uYPMpnZ8p78cRPcklOCdAszQftej6mxlpQ9oFEDKxHsHdmd2zQFIhNXZFlOX8HoGEsDe4XwAIrhcfeFl4hmveDA/4GE4023FaVam2OBkZXVdXjpnWJf3J48p+6PJoYBbuGjqj3m9oaF3rHmhcP0EMAWg5O/zmZjB75BOB6Qj3cvRGpNVtzIOEibWbjH/QdZze8Bu9MK9QQgIkP6c/QoWEH7RKeXAPIcc7kTuocwV91fX4G8zd/5u2olvnn6+Q1IGLlmBtzIaaKwHwUmFoS87o7hyP+w8j0B3OzDHql6NxT59kU5vSK1de7VUCR59KjB/uMpQJfyOmz35f3FSuCGMVTqPxvgj1Ro72nCzo4rw9s4U4c+Yj+tX4B3SR8nCqiZAKZX8mEKdcdQ8hVPMo7OOEQ7UOrzFEPn1qcjRN1Kqn5PISlLXDLHybLlCLosbbRgSYXsUTH6xG59uG7XfQ2C+4878FES8lUq2NEeejFhadH6TDLYp/u5BtBtXGa7OhftrMZvTq/KDG2RqmAW0PCRfmcpLj+HxAxqry9B6krDZ6ZTrgDSlM+se4JQkifEQTYn396yCPo3Li5k+xDwo/dB+NjypS56uF/+v1LHrdzxh4NA9jEmeFnWZUYcwJyGUOWmEj/tCXHjnPIAkfmFmBL++s4mkHYcGm4od+I7jjmQt3bUrXuFDTVFa77t0p+4SkHOlTxe0e45v/wDAvpwhRlOZu+ZDM7pNMiVDZIId1uuAaaCayYIPVw0DJmbg322Bjaj/8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Vf6qDxzwwk6f8PiZFZUwkW",
+          "input": {
+            "ticket_id": "E-c-02",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nThanks for your question. Your Plus policy is active. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee, and there is no limit on the number of visits [4.1].\n\nVideo and phone consultations with a GP are covered on the same terms as an in-person visit [4.3].\n\nPlease note that the cover is based on the scheduled fee [4.1]. If you have questions about a specific bill, just let us know.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Policy HM-20418 is active on the Plus plan. Answer comes from 4.1 (GP covered at 100% of the scheduled fee, no visit limit) and 4.3 (telehealth). The search also flagged a conflict between 5.1 and 8.3, but it's about physio, not this question, so it isn't in the reply."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Vf6qDxzwwk6f8PiZFZUwkW",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-02\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nThanks for your question. Your Plus policy is active. Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee, and there is no limit on the number of visits [4.1].\\n\\nVideo and phone consultations with a GP are covered on the same terms as an in-person visit [4.3].\\n\\nPlease note that the cover is based on the scheduled fee [4.1]. If you have questions about a specific bill, just let us know.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Policy HM-20418 is active on the Plus plan. Answer comes from 4.1 (GP covered at 100% of the scheduled fee, no visit limit) and 4.3 (telehealth). The search also flagged a conflict between 5.1 and 8.3, but it's about physio, not this question, so it isn't in the reply.\"}, \"draft_hash\": \"a1d1c363256b1049\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

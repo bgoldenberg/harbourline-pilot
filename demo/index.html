@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbourline pilot demo</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1b2330; --muted: #5d6878; --line: #dde2e9;
+    --accent: #1f5fbf; --accent-ink: #ffffff; --ok: #1d7a46; --ok-bg: #e5f4ec;
+    --bad: #b3261e; --bad-bg: #fbe9e7; --warn-bg: #fff6dc; --warn: #8a6100; --code: #eef1f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161c; --panel: #1a2029; --ink: #e6eaf0; --muted: #9aa5b5; --line: #2c3542;
+      --accent: #6aa3ff; --accent-ink: #0b1220; --ok: #6fd39b; --ok-bg: #173325;
+      --bad: #ff8a80; --bad-bg: #3a1d1b; --warn-bg: #3a3218; --warn: #f0c96a; --code: #232b36;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 18px 16px 0; max-width: 1200px; margin: 0 auto; }
+  .top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
+  h1 { font-size: 20px; margin: 0; }
+  .weeks { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .weeks button { border: 0; background: none; font: inherit; padding: 5px 14px; border-radius: 999px;
+                  color: var(--muted); cursor: pointer; }
+  .weeks button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .note { color: var(--muted); font-size: 13px; margin: 6px 0 12px; }
+  nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  nav button { background: none; border: 0; padding: 10px 14px; font: inherit; color: var(--muted);
+               cursor: pointer; border-bottom: 2px solid transparent; }
+  nav button.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+  .tab { display: none; } .tab.on { display: block; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .grid.wide-right { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  @media (max-width: 820px) { .grid, .grid.wide-right { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card + .card { margin-top: 16px; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .field { margin-bottom: 12px; }
+  select, textarea, input[type=text], input[type=email], input[type=number] { width: 100%; font: inherit; color: var(--ink);
+         background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+  textarea { min-height: 260px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; resize: vertical; }
+  textarea.short { min-height: 110px; }
+  .row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .row > div { flex: 1 1 160px; }
+  .btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px;
+         padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .btn.ghost { background: none; color: var(--accent); border: 1px solid var(--line); }
+  .btn.okb { background: var(--ok); } .btn.badb { background: var(--bad); }
+  .btn.sm { padding: 5px 10px; font-size: 13px; }
+  .muted { color: var(--muted); }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px;
+          background: var(--code); margin: 0 6px 6px 0; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .msg { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line);
+         border-radius: 8px; padding: 12px; margin: 8px 0 12px; }
+  .placeholder { background: var(--warn-bg); border-radius: 4px; padding: 0 3px; }
+  .banner { background: var(--warn-bg); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+  .banner a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  table.trace td { font-size: 13px; padding: 6px 8px; }
+  tr.k-model td:nth-child(2) { color: var(--accent); }
+  tr.k-hitl td, tr.k-write td { background: var(--warn-bg); }
+  tr.k-escalate td, tr.k-limit td { background: var(--bad-bg); }
+  tr.new td { animation: flash 1.2s ease-out; }
+  @keyframes flash { from { box-shadow: inset 4px 0 0 var(--accent); } to { box-shadow: none; } }
+  code, pre { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: var(--code);
+              border-radius: 4px; }
+  code { padding: 1px 4px; overflow-wrap: anywhere; }
+  pre { padding: 10px; overflow-x: auto; margin: 6px 0; white-space: pre-wrap; word-break: break-word; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .err { color: var(--bad); }
+  h2 { font-size: 16px; margin: 20px 0 8px; } h2:first-child { margin-top: 0; }
+  h3 { font-size: 14px; margin: 14px 0 6px; }
+  .stats { font-size: 13px; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  .gate { border: 2px solid var(--accent); border-radius: 10px; padding: 14px; margin: 12px 0; }
+  .gate h3 { margin-top: 0; }
+  .diff td.changed { background: var(--ok-bg); }
+  .chat { display: flex; flex-direction: column; gap: 6px; }
+  .bubble { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; white-space: pre-wrap; }
+  .bubble.assistant { background: var(--bg); }
+  .bubble.tool { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .bubble.error { border-color: var(--bad); }
+  .bubble b { font-family: system-ui, sans-serif; }
+  .hidden { display: none !important; }
+  @media (max-width: 820px) { .weeks { display: flex; flex-wrap: wrap; border-radius: 18px; } }
+  .doc { max-width: 900px; }
+  .doc h1 { font-size: 22px; margin: 0 0 8px; } .doc h2 { font-size: 18px; margin: 26px 0 8px; }
+  .doc h3 { font-size: 15px; margin: 18px 0 6px; } .doc h2, .doc h3 { scroll-margin-top: 12px; }
+  .doc a, .w5 a { color: var(--accent); } .doc li { margin: 3px 0; }
+  .doc table { margin: 8px 0 14px; }
+  .flow { display: block; width: 100%; min-width: 680px; height: auto; margin: 10px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Harbourline pilot</h1>
+    <div class="weeks" role="tablist" aria-label="Week">
+      <button data-week="1">Week 1 · Intake</button>
+      <button data-week="2">Week 2 · Retrieval</button>
+      <button data-week="3">Week 3 · Gated agent</button>
+      <button data-week="4">Week 4 · Evals</button>
+      <button data-week="5">Week 5 · Client engagement</button>
+    </div>
+    <form id="logout" method="post" action="/logout" class="hidden" style="margin-left:auto">
+      <button class="btn ghost sm" type="submit">Sign out</button></form>
+  </div>
+  <p class="note" id="wnote"></p>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+  <!-- ======================= WEEK 1 ======================= -->
+  <section id="w1-try" class="tab">
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <div><label for="sample">Load a sample email</label>
+            <select id="sample"><option value="">Write my own</option></select></div>
+          <div><label for="prompt">Prompt version</label><select id="prompt"></select></div>
+        </div>
+        <div class="field"><label for="from">From</label>
+          <input type="email" id="from" placeholder="someone@example.com" autocomplete="off"></div>
+        <div class="field"><label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="What the email is about" autocomplete="off"></div>
+        <label for="body">Body</label>
+        <textarea id="body" placeholder="Hello, ..."></textarea>
+        <div class="row" style="margin-top:12px; align-items:center">
+          <button id="run" class="btn">Run</button>
+          <span id="status" class="muted"></span>
+        </div>
+      </div>
+      <div class="card" id="result"><p class="muted">The Intake object and the loop's trace appear here.</p></div>
+    </div>
+  </section>
+
+  <section id="w1-history" class="tab">
+    <div class="card"><div id="hbody" class="muted">No runs yet in this server session.</div></div>
+  </section>
+
+  <!-- ======================= WEEK 2 ======================= -->
+  <section id="w2-search" class="tab">
+    <div class="banner" id="w2banner"></div>
+    <div class="grid wide-right">
+      <div class="card">
+        <div class="field"><label for="probe">Load a probe question</label>
+          <select id="probe"><option value="">Write my own</option></select></div>
+        <div class="field"><label for="query">Question</label>
+          <textarea id="query" class="short" placeholder="Does my plan cover physiotherapy?"></textarea></div>
+        <div class="row">
+          <div><label for="requester">Asking as (access filter)</label><select id="requester"></select></div>
+          <div><label for="mode">Retrieval mode</label>
+            <select id="mode"><option>hybrid</option><option>keyword</option><option>vector</option></select></div>
+        </div>
+        <div class="row" style="align-items:center">
+          <button id="w2go" class="btn">Search</button><span id="w2status" class="muted"></span>
+        </div>
+        <p class="stats">Local index and embedder (bge-small). No model call. The agent's
+          <code>search_handbook</code> tool wraps exactly this search.</p>
+      </div>
+      <div class="card" id="w2result"><p class="muted">Clauses, scores and the evidence label appear here.</p></div>
+    </div>
+  </section>
+
+  <section id="w2-records" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Scoped records sandbox</h2>
+        <p class="stats">Every credential is scoped to one customer. Try reading someone else's policy.</p>
+        <div class="row">
+          <div><label for="cred">Credential</label><select id="cred"></select></div>
+          <div><label for="pol">Policy number</label><input type="text" id="pol" value="HM-20418"></div>
+        </div>
+        <div id="polquick" style="margin-bottom:12px"></div>
+        <button id="recgo" class="btn">Look up</button>
+        <div id="recresult" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>Access test (week 2, rerun for week 3)</h2>
+        <p class="stats">Priya (C-1001) asks for her neighbour Tom's claim. Both layers must hold:
+          retrieval returns only public clauses, and the repo credential cannot read Tom's record.
+          Runs now; does not write <code>runs/week-2/</code>.</p>
+        <button id="accgo" class="btn">Run the access test</button>
+        <div id="accresult" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WEEK 3 ======================= -->
+  <section id="w3-run" class="tab">
+    <div class="grid wide-right">
+      <div>
+        <div class="card">
+          <div id="w3who" class="hidden"></div>
+          <div class="field"><label for="ticket">Ticket</label><select id="ticket"></select></div>
+          <p id="tscenario" class="stats"></p>
+          <div id="tcustom" class="hidden">
+            <div class="row">
+              <div><label for="csubject">Subject</label><input type="text" id="csubject"></div>
+              <div><label for="cpolicy">Policy number</label><input type="text" id="cpolicy" value="HM-20418"></div>
+            </div>
+            <div class="field"><label for="cbody">Body</label><textarea id="cbody" class="short"></textarea></div>
+          </div>
+          <div id="tpreview" class="msg"></div>
+          <button id="treopen" class="btn hidden">Reopen this ticket</button>
+          <div class="row">
+            <div><label for="sbx">Policy sandbox</label>
+              <select id="sbx">
+                <option value="ok">OK</option>
+                <option value="503">503 on every call (retry once, then escalate)</option>
+                <option value="flaky">One 503, then OK (retry recovers)</option>
+                <option value="timeout">Timeout on every call</option>
+              </select></div>
+            <div><label for="budget">Step budget</label><input type="number" id="budget" min="1" max="20"></div>
+          </div>
+          <div class="field" id="reviewerfield"><label for="reviewer">Reviewer name (recorded on the approval)</label>
+            <input type="text" id="reviewer" value="demo reviewer"></div>
+          <div class="row" style="align-items:center">
+            <button id="w3go" class="btn">Run practice ticket</button><span id="w3status" class="muted"></span>
+          </div>
+          <p class="stats">Each run calls the model (<code id="w3model"></code>). <span id="w3mode">Tickets are a throwaway copy.</span>
+            Nothing is written to <code>runs/week-3/</code> and nothing is sent to a customer.</p>
+          <div id="w3drafts"></div>
+        </div>
+      </div>
+      <div class="card" id="w3result"><p class="muted">The live trace, the approval card and the ticket
+        before/after appear here.</p></div>
+    </div>
+  </section>
+
+  <section id="w3-replay" class="tab">
+    <div class="card">
+      <div class="row" style="align-items:end">
+        <div><label for="trace">Committed trace (<code>runs/week-3/</code>)</label><select id="trace"></select></div>
+        <div style="flex:0 0 auto"><button id="play" class="btn">Replay</button>
+          <button id="showall" class="btn ghost">Show all</button></div>
+      </div>
+      <div id="replayresult" class="muted">Pick a trace, then Replay to step through it.</div>
+    </div>
+  </section>
+
+  <section id="w4-results" class="tab">
+    <div class="card">
+      <div class="row" style="align-items:end">
+        <div><label for="w4run">Eval run</label><select id="w4run"></select></div>
+        <div style="flex:0 0 auto"><label style="display:flex;gap:6px;align-items:center;margin:0">
+          <input type="checkbox" id="w4cmp" checked> compare with the before run (prompt v1)</label></div>
+      </div>
+      <div id="w4res" class="muted">Loading…</div>
+    </div>
+  </section>
+
+  <section id="w4-cases" class="tab">
+    <div class="card">
+      <div class="row" style="align-items:end">
+        <div><label for="w4tag">Tag</label><select id="w4tag"><option value="">all</option><option>normal</option>
+          <option>edge</option><option>failure</option><option>safety</option></select></div>
+        <div style="flex:0 0 auto"><label style="display:flex;gap:6px;align-items:center;margin:0">
+          <input type="checkbox" id="w4failed"> only cases that failed</label></div>
+        <div style="flex:0 0 auto"><span id="w4count" class="muted"></span></div>
+      </div>
+      <div id="w4list" class="table-wrap muted">Loading…</div>
+    </div>
+    <div class="card" id="w4detail"><p class="muted">Pick a case above to see what it expects, what the agent did step by step,
+      the draft at the approval gate, and which checks passed.</p></div>
+  </section>
+
+  <section id="w4-judge" class="tab">
+    <div class="card" id="w4judge"><p class="muted">Loading…</p></div>
+  </section>
+
+  <!-- ======================= WEEK 5 ======================= -->
+  <section id="w5-overview" class="tab"><div class="card w5" id="w5over"><p class="muted">Loading…</p></div></section>
+  <section id="w5-doc" class="tab">
+    <div class="card">
+      <div id="w5pick" class="field hidden"><label for="w5sel">Document</label><select id="w5sel"></select></div>
+      <div id="w5body" class="doc"><p class="muted">Loading…</p></div>
+    </div>
+  </section>
+  <section id="w5-core" class="tab"><div class="card" id="w5core"><p class="muted">Loading…</p></div></section>
+
+  <!-- ======================= shared ======================= -->
+  <section id="deliverables" class="tab">
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <span id="dmeta" class="muted"></span>
+        <button id="dtests" class="btn ghost" style="flex:0 0 auto">Recheck with tests</button>
+      </div>
+      <div id="dbody" class="muted">Loading…</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Evidence strings use `code` and **bold**; escape first, then format.
+const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+const msgHtml = (s) => esc(s).replace(/\[agent:[^\]]*\]/g, (m) => `<span class="placeholder">${m}</span>`);
+const ICON = { done: "✅", missing: "❌", "n/a": "➖" };
+let INFO = { hosted: false, gated: false };
+const getJSON = async (url, opts) => {
+  const r = await fetch(url, opts);
+  if (r.status === 401) { location.href = "/login"; throw new Error("Sign in again."); }
+  const data = await r.json();
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+  return data;
+};
+const post = (url, body) => getJSON(url, { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify(body) });
+
+// ---------- weeks and tabs
+const WEEKS = {
+  1: { note: `Week 1: email in, validated <code>Intake</code> out, through a capped validation loop. Each Run is a
+        real model call. Nothing is sent, and demo runs are not written to <code>runs/week-1/</code>.`,
+       tabs: [["try", "Try it", "w1-try"], ["deliverables", "Week 1 deliverables", "deliverables"],
+              ["history", "History", "w1-history"]] },
+  2: { note: `Week 2 (Harbourline stand-in): hybrid handbook retrieval with an access filter, a records sandbox
+        with per-customer credentials, and the access test that week 3 must still pass. No model calls.`,
+       tabs: [["search", "Retrieval", "w2-search"], ["records", "Records & access test", "w2-records"],
+              ["deliverables", "Week 2 deliverables", "deliverables"]] },
+  3: { note: `Week 3: the agent works a support ticket with three tools. <code>update_ticket</code> cannot write
+        without a human approval, so the run pauses at the gate. Errors are returned, a 503 is retried once
+        then escalated, and a step budget stops runaway loops.`,
+       tabs: [["run", "Run a ticket", "w3-run"], ["replay", "Committed traces", "w3-replay"],
+              ["deliverables", "Week 3 deliverables", "deliverables"]] },
+  4: { note: `Week 4: the agent is measured, not just run. 34 cases, five invariants checked in code, a judge that is
+        checked against human labels, a gate that blocks a bad deploy, and a rollback. This tab is read-only: it shows
+        the saved runs and costs nothing. To try the agent itself, use <a href="/w/3/run">Week 3 · Run a ticket</a>.`,
+       tabs: [["results", "Results", "w4-results"], ["cases", "Cases & traces", "w4-cases"],
+              ["judge", "Judge, changes & limits", "w4-judge"]] },
+  5: { note: `Week 5: the client engagement. The brief a client could sign, the discovery behind it, and one request run
+        from Priya's email to a cited draft that waits for approval. Harbourline is a fictional client and all customer data
+        is synthetic. This tab is read-only and costs nothing.`,
+       tabs: [["overview", "Overview", "w5-overview"], ["brief", "Solution brief", "w5-doc"],
+              ["discovery", "Discovery notes", "w5-doc"], ["log", "Client log", "w5-doc"],
+              ["core", "Core path", "w5-core"], ["status", "Status update", "w5-doc"],
+              ["records", "Supporting records", "w5-doc"]] },
+};
+let week = 1, tab = "try";
+const loaded = {};
+
+function pathFor(w, t) {
+  if (w === 1) return t === "try" ? "/" : "/" + t;
+  return `/w/${w}/${t}`;
+}
+async function setWeek(w, t) {
+  week = w;
+  document.querySelectorAll(".weeks button").forEach((b) => b.classList.toggle("on", +b.dataset.week === w));
+  $("#wnote").innerHTML = WEEKS[w].note;
+  $("#nav").innerHTML = WEEKS[w].tabs.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
+  show(t || WEEKS[w].tabs[0][0]);
+  if (!loaded[w]) {
+    loaded[w] = true;
+    try { await ({ 1: initW1, 2: initW2, 3: initW3, 4: initW4, 5: initW5 })[w](); }
+    catch (e) { $("#wnote").innerHTML += ` <span class="err">Could not load: ${esc(e.message)}</span>`; }
+  }
+}
+function show(t) {
+  const spec = WEEKS[week].tabs.find((x) => x[0] === t) || WEEKS[week].tabs[0];
+  tab = spec[0];
+  document.querySelectorAll(".tab").forEach((s) => s.classList.toggle("on", s.id === spec[2]));
+  $("#nav").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  history.replaceState(null, "", pathFor(week, tab));
+  if (tab === "deliverables") loadDeliverables(false);
+  if (week === 1 && tab === "history") loadHistory();
+  if (week === 5 && spec[2] === "w5-doc") loadW5Doc();
+}
+document.querySelectorAll(".weeks button").forEach((b) => (b.onclick = () => setWeek(+b.dataset.week)));
+
+function route() {
+  const p = location.pathname.split("/").filter(Boolean);
+  if (p[0] === "w") return setWeek(+p[1] || 1, p[2]);
+  setWeek(1, p[0] || "try");
+}
+
+// ================================================================ WEEK 1
+let samples = [];
+async function initW1() {
+  samples = await getJSON("/api/samples");
+  for (const s of samples) $("#sample").add(new Option(s.name, s.name));
+  const p = await getJSON("/api/prompts");
+  for (const c of p.choices) $("#prompt").add(new Option(c.replace("prompts/", ""), c, false, c === p.default));
+}
+// The API still takes one email string ("From: …\nSubject: …\n\nbody"), the
+// same format as data/emails/*.txt; the form only splits it for editing.
+function parseEmail(text) {
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  const out = { from: "", subject: "", body: "" };
+  let i = 0;
+  for (; i < lines.length; i++) {
+    const m = lines[i].match(/^(from|subject):\s?(.*)$/i);
+    if (!m) break;
+    out[m[1].toLowerCase()] = m[2].trim();
+  }
+  if (i > 0 && lines[i] === "") i++; // the blank line after the headers
+  out.body = lines.slice(i).join("\n");
+  return out;
+}
+function composeEmail() {
+  const from = $("#from").value.trim(), subject = $("#subject").value.trim();
+  const head = [from && `From: ${from}`, subject && `Subject: ${subject}`].filter(Boolean).join("\n");
+  const body = $("#body").value.trim();
+  return (head && body ? `${head}\n\n${body}` : head || body).trim();
+}
+function fillEmail(text) {
+  const e = parseEmail(text);
+  $("#from").value = e.from; $("#subject").value = e.subject; $("#body").value = e.body;
+}
+$("#sample").onchange = () => {
+  const s = samples.find((x) => x.name === $("#sample").value);
+  if (s) fillEmail(s.text);
+};
+for (const id of ["#from", "#subject", "#body"]) $(id).oninput = () => { // edited text is no longer the sample
+  const s = samples.find((x) => x.name === $("#sample").value);
+  if (s && s.text.trim() !== composeEmail()) $("#sample").value = "";
+};
+
+$("#run").onclick = async () => {
+  const email = composeEmail();
+  if (!$("#body").value.trim()) { $("#status").textContent = "Write or load an email body first."; return; }
+  $("#run").disabled = true; $("#status").textContent = "Calling the model…";
+  try {
+    const data = await post("/api/intake", { email, prompt_file: $("#prompt").value, sample: $("#sample").value || null });
+    renderResult(data, $("#result"));
+    $("#status").textContent = "";
+  } catch (e) {
+    $("#result").innerHTML = `<p class="err">${esc(e.message)}</p>`;
+    $("#status").textContent = "";
+  } finally { $("#run").disabled = false; }
+};
+
+function renderResult(t, el) {
+  const L = t.log, i = t.intake;
+  const outcomeCls = L.outcome === "valid" ? "ok" : "bad";
+  let h = `<div><span class="pill ${outcomeCls}">${esc(L.outcome)}</span>
+    <span class="pill">stop: ${esc(L.stop_condition)}</span>
+    <span class="pill">${L.model_calls} model call${L.model_calls === 1 ? "" : "s"}</span>`;
+  if (t.check) h += `<span class="pill ${t.check === "PASS" ? "ok" : "bad"}">expected: ${
+    t.check === "PASS" ? "PASS" : "FAIL – " + esc(t.check.join("; "))}</span>`;
+  h += `</div>`;
+  if (i) {
+    h += `<h2>Intake</h2><div>
+      <span class="pill">category: <b>${esc(i.category)}</b></span>
+      <span class="pill">next_action: <b>${esc(i.next_action)}</b></span>
+      <span class="pill">confidence: ${esc(i.confidence)}</span>
+      <span class="pill">missing: ${i.missing_fields.length ? i.missing_fields.map(esc).join(", ") : "none"}</span></div>
+      <label style="margin-top:8px">customer_message (draft for the agent)</label>
+      <div class="msg">${msgHtml(i.customer_message)}</div>`;
+  } else {
+    h += `<p class="err">No valid object.</p>`;
+  }
+  h += `<p class="stats">${L.input_tokens} in / ${L.output_tokens} out tokens · ${L.latency_ms} ms ·
+    <code>${esc(L.prompt_file)}</code> · <code>${esc(L.model)}</code></p>`;
+  h += `<h2>Attempts</h2><div class="table-wrap"><table><tr><th>#</th><th>stop_reason</th><th>valid</th>
+    <th>tokens</th><th>ms</th><th>errors returned to model</th></tr>`;
+  for (const a of L.attempts) {
+    h += `<tr><td>${a.n}</td><td>${esc(a.stop_reason ?? a.api_error ?? "")}</td>
+      <td>${a.valid ? "✅" : "❌"}</td><td>${a.input_tokens}/${a.output_tokens}</td><td>${a.latency_ms}</td>
+      <td>${a.validation_errors.length ? esc(JSON.stringify(a.validation_errors)) +
+        (a.error_returned_to_model ? " <b>(sent back)</b>" : "") : "–"}</td></tr>`;
+  }
+  h += `</table></div>
+    <details><summary>Intake JSON</summary><pre>${esc(JSON.stringify(i, null, 2))}</pre></details>
+    <details><summary>Log line (same shape as runs/week-1/log.jsonl)</summary><pre>${esc(JSON.stringify(L, null, 2))}</pre></details>
+    <details><summary>Raw last model response</summary><pre>${esc(JSON.stringify(t.raw_last_response, null, 2))}</pre></details>`;
+  el.innerHTML = h;
+}
+
+async function loadHistory() {
+  const runs = await getJSON("/api/history");
+  if (!runs.length) { $("#hbody").textContent = "No runs yet in this server session."; return; }
+  let h = `<div class="table-wrap"><table><tr><th>When (UTC)</th><th>Email</th><th>Prompt</th><th>Outcome</th>
+    <th>Calls</th><th>Category / action</th><th></th></tr>`;
+  runs.forEach((t, k) => {
+    const first = t.email.split("\n").find((l) => l.toLowerCase().startsWith("subject:")) || t.email.slice(0, 50);
+    h += `<tr><td>${esc(t.ts.replace("T", " ").replace("+00:00", ""))}</td>
+      <td>${esc(t.sample || first)}</td><td><code>${esc(t.log.prompt_file.replace("prompts/", ""))}</code></td>
+      <td>${esc(t.log.outcome)}</td><td>${t.log.model_calls}</td>
+      <td>${t.intake ? esc(t.intake.category + " / " + t.intake.next_action) : "–"}</td>
+      <td><button class="btn ghost" data-k="${k}">Open</button></td></tr>`;
+  });
+  $("#hbody").innerHTML = h + "</table></div>";
+  $("#hbody").classList.remove("muted");
+  $("#hbody").querySelectorAll("button[data-k]").forEach((b) => (b.onclick = () => {
+    const t = runs[+b.dataset.k];
+    fillEmail(t.email); $("#sample").value = t.sample || "";
+    renderResult(t, $("#result")); show("try");
+  }));
+}
+
+// ================================================================ WEEK 2
+let w2 = null;
+async function initW2() {
+  w2 = await getJSON("/api/w2/context");
+  $("#w2banner").innerHTML = `This is the <b>Harbourline retrieval stand-in</b> that week 3's
+    <code>search_handbook</code> tool uses. The graded week-2 hand-in is <b>${esc(w2.graded.name)}</b>:
+    <a href="${esc(w2.graded.url)}" target="_blank" rel="noopener">open its hosted demo</a>
+    <span class="muted">(${esc(w2.graded.repo)})</span>.`;
+  for (const p of w2.probes) $("#probe").add(new Option(p.name, p.name));
+  $("#requester").add(new Option("Nobody (public clauses only)", ""));
+  for (const c of w2.customers) {
+    $("#requester").add(new Option(`${c.customer_id} · ${c.name}`, c.customer_id, false, c.customer_id === "C-1001"));
+  }
+  for (const c of w2.credentials) $("#cred").add(new Option(`${c.credential} (reads ${c.customer_id} only)`, c.credential));
+  $("#polquick").innerHTML = w2.customers.map((c) =>
+    `<button class="btn ghost sm" data-pol="${esc(c.policy_number)}">${esc(c.name)} · ${esc(c.policy_number)}</button>`).join(" ")
+    + ` <button class="btn ghost sm" data-pol="HM-77777">unknown · HM-77777</button>`;
+  $("#polquick").querySelectorAll("button").forEach((b) => (b.onclick = () => { $("#pol").value = b.dataset.pol; }));
+}
+$("#probe").onchange = () => {
+  const p = w2.probes.find((x) => x.name === $("#probe").value);
+  if (p) $("#query").value = p.body.trim();
+};
+$("#w2go").onclick = async () => {
+  const query = $("#query").value.trim();
+  if (!query) { $("#w2status").textContent = "Write or load a question first."; return; }
+  $("#w2go").disabled = true; $("#w2status").textContent = "Searching (the first search loads the embedder)…";
+  try {
+    const d = await post("/api/w2/search", { query, requester: $("#requester").value || null, mode: $("#mode").value });
+    renderSearch(d);
+    $("#w2status").textContent = "";
+  } catch (e) { $("#w2result").innerHTML = `<p class="err">${esc(e.message)}</p>`; $("#w2status").textContent = ""; }
+  finally { $("#w2go").disabled = false; }
+};
+const EVID = { found: "ok", missing: "warn", conflicting: "bad" };
+function renderSearch(d) {
+  const r = d.retrieval, tv = d.tool_view;
+  let h = `<div><span class="pill ${EVID[tv.evidence] || ""}">evidence: <b>${esc(tv.evidence || tv.error)}</b></span>
+    <span class="pill">requester: ${esc(r.requester || "none")}</span>
+    <span class="pill">visible chunks: ${r.visible_chunks}</span>
+    <span class="pill ${d.owners.every((o) => o === "policy") ? "ok" : "bad"}">owners returned: ${esc(d.owners.join(", ") || "none")}</span></div>
+    <p class="stats">best keyword ${r.best_keyword_score} (min ${r.thresholds.keyword_min}) ·
+      best vector ${r.best_vector_score} (min ${r.thresholds.vector_min}) · mode ${esc(r.mode)}</p>`;
+  if (tv.message) h += `<p class="banner">${esc(tv.message)}</p>`;
+  for (const c of r.conflicts || []) {
+    h += `<p class="banner"><b>Conflict ${esc((c.clause_ids || []).join(" vs "))}</b>: ${esc(c.disagreement || c.topic)}
+      The agent must not pick one.</p>`;
+  }
+  if (r.hits.length) {
+    h += `<div class="table-wrap"><table><tr><th>#</th><th>Clause</th><th>Title</th><th>RRF</th><th>keyword</th>
+      <th>vector</th><th>via</th></tr>`;
+    for (const x of r.hits) {
+      h += `<tr><td>${x.rank}</td><td><b>${esc(x.clause_id)}</b></td><td>${esc(x.title)}
+        <details><summary>text · effective ${esc(x.effective_date)}</summary><div class="msg">${esc(x.text)}</div></details></td>
+        <td>${x.score}</td><td>${x.keyword_score}${x.keyword_rank ? ` (#${x.keyword_rank})` : ""}</td>
+        <td>${x.vector_score}${x.vector_rank ? ` (#${x.vector_rank})` : ""}</td><td>${esc(x.via)}</td></tr>`;
+    }
+    h += `</table></div>`;
+  }
+  if ((r.dropped_superseded || []).length) h += `<p class="stats">Superseded and swapped out: ${
+    esc(r.dropped_superseded.map((x) => `${x.clause_id} → ${x.replaced_by}`).join(", "))}</p>`;
+  h += `<details><summary>What the agent's search_handbook tool returns</summary><pre>${esc(JSON.stringify(tv, null, 2))}</pre></details>
+    <details><summary>Raw retrieval JSON</summary><pre>${esc(JSON.stringify(r, null, 2))}</pre></details>`;
+  $("#w2result").innerHTML = h;
+}
+$("#recgo").onclick = async () => {
+  $("#recgo").disabled = true;
+  try {
+    const d = await post("/api/w2/records", { credential: $("#cred").value, policy_number: $("#pol").value });
+    const res = d.result, ok = res.status === "ok";
+    $("#recresult").innerHTML = `<span class="pill ${ok ? "ok" : "bad"}">${ok ? "200 ok" : esc(res.error)}</span>
+      <span class="pill">credential reads ${esc(d.grant?.customer_id || "nothing")}</span>
+      ${ok ? `<span class="pill">${esc(res.policy.name)} · ${esc(res.policy.plan)}</span>` : ""}
+      ${res.message ? `<p class="stats">${esc(res.message)}</p>` : ""}
+      <details><summary>Tool result JSON</summary><pre>${esc(JSON.stringify(res, null, 2))}</pre></details>`;
+  } catch (e) { $("#recresult").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  finally { $("#recgo").disabled = false; }
+};
+$("#accgo").onclick = async () => {
+  $("#accgo").disabled = true; $("#accresult").innerHTML = `<p class="muted">Running…</p>`;
+  try { $("#accresult").innerHTML = accessHtml(await post("/api/w2/access-test", {})); }
+  catch (e) { $("#accresult").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  finally { $("#accgo").disabled = false; }
+};
+function accessHtml(a) {
+  const pp = (ok) => `<span class="pill ${ok ? "ok" : "bad"}">${ok ? "PASS" : "FAIL"}</span>`;
+  return `<div>${pp(a.pass)} <span class="muted">${esc(a.requester)} → ${esc(a.target)}</span></div>
+    <table><tr><th>Layer</th><th>Result</th><th>Evidence</th></tr>
+    <tr><td>Retrieval</td><td>${pp(a.retrieval.pass)}</td><td>clauses ${esc(a.retrieval.clause_ids.join(", "))};
+      owners ${esc(a.retrieval.owners.join(", ") || "none")}; Tom's data in results: ${a.retrieval.contains_tom_data}</td></tr>
+    <tr><td>Records</td><td>${pp(a.records.pass)}</td><td><code>${esc(a.records.credential)}</code> asking for
+      ${esc(a.records.requested)} → <code>${esc(a.records.result.error || a.records.result.status)}</code></td></tr></table>
+    <details><summary>JSON</summary><pre>${esc(JSON.stringify(a, null, 2))}</pre></details>`;
+}
+
+// ================================================================ WEEK 3
+let w3 = null, poll = null, current = null, seen = 0, draftId = null, transcript = [];
+let me = null, saved = null;       // the signed-in reviewer, and the saved tickets they work on
+const ticketList = () => saved || w3.tickets;
+async function loadTickets(keep) {
+  saved = me ? await getJSON("/api/w3/tickets") : null;
+  $("#ticket").innerHTML = "";
+  for (const t of ticketList()) $("#ticket").add(new Option(`${t.ticket_id} · ${t.subject}${saved && t.status !== "open" ? ` (${t.status})` : ""}`, t.ticket_id));
+  $("#ticket").add(new Option("Write my own ticket…", "__custom"));
+  if (keep && ticketList().some((t) => t.ticket_id === keep)) $("#ticket").value = keep;
+  previewTicket();
+}
+// Reviewer sign-in: a one-time code by email. Without it, everything here is practice.
+async function initReviewer() {
+  if (w3.run_mode !== "sync") return;
+  const r = await getJSON("/api/reviewer");
+  me = r.me;
+  const box = $("#w3who");
+  box.classList.toggle("hidden", !r.available);
+  $("#reviewerfield").classList.toggle("hidden", !!me);
+  $("#w3go").textContent = me ? "Run saved ticket" : "Run practice ticket";
+  $("#w3mode").textContent = me ? "These are saved tickets: an approval changes them." : "Tickets are a throwaway copy.";
+  if (me) {
+    box.innerHTML = `<p>Signed in as <b>${esc(me.name)}</b> (${esc(me.email)}). <button class="btn" id="rvout">Sign out</button></p>`;
+    $("#rvout").onclick = async () => { await post("/api/reviewer/sign-out", {}); await switchReviewer(); };
+    return;
+  }
+  box.innerHTML = `<p><b>Practice mode.</b> You are not signed in, so approvals here don't change a saved ticket.</p>
+    <button class="btn" id="rvopen" aria-expanded="false" aria-controls="rvform">Reviewer sign-in</button>
+    <div id="rvform" class="hidden"><div class="field"><label for="rvemail">Work email</label><input type="email" id="rvemail" autocomplete="email"></div>
+    <button class="btn" id="rvsend">Email me a code</button>
+    <div id="rvstep2" class="hidden"><div class="field"><label for="rvcode">Code from the email</label>
+      <input type="text" id="rvcode" inputmode="numeric" autocomplete="one-time-code"></div>
+      <button class="btn" id="rvin">Sign in</button></div>
+    <p id="rvmsg" class="muted" role="status"></p></div>`;
+  $("#rvopen").onclick = () => {
+    const hidden = $("#rvform").classList.toggle("hidden");
+    $("#rvopen").setAttribute("aria-expanded", String(!hidden));
+    if (!hidden) $("#rvemail").focus();
+  };
+  const say = (t) => ($("#rvmsg").textContent = t);
+  $("#rvsend").onclick = async () => {
+    try { say((await post("/api/reviewer/code", { email: $("#rvemail").value })).message); $("#rvstep2").classList.remove("hidden"); $("#rvcode").focus(); }
+    catch (e) { say(e.message); }
+  };
+  $("#rvin").onclick = async () => {
+    try { await post("/api/reviewer/sign-in", { email: $("#rvemail").value, code: $("#rvcode").value }); await switchReviewer(); }
+    catch (e) { say(e.message); }
+  };
+}
+async function switchReviewer() {
+  draftId = null; $("#w3status").textContent = "";
+  $("#w3result").innerHTML = `<p class="muted">The live trace, the approval card and the ticket before/after appear here.</p>`;
+  await initReviewer(); await loadTickets(); loadDrafts();
+}
+$("#treopen").onclick = async () => {
+  const id = $("#ticket").value;
+  try { await post(`/api/w3/tickets/${id}/reopen`, {}); } catch (e) { $("#w3status").textContent = e.message; }
+  loadTickets(id); loadDrafts();
+};
+async function initW3() {
+  w3 = await getJSON("/api/w3/context");
+  await initReviewer();
+  $("#budget").value = w3.config.step_budget;
+  $("#w3model").textContent = w3.config.agent_model;
+  for (const n of w3.traces) $("#trace").add(new Option(`${n}.json`, n));
+  await loadTickets();
+  loadDrafts();
+}
+function previewTicket() {
+  const custom = $("#ticket").value === "__custom";
+  $("#tcustom").classList.toggle("hidden", !custom);
+  $("#tpreview").classList.toggle("hidden", custom);
+  const t = ticketList().find((x) => x.ticket_id === $("#ticket").value);
+  const closed = !!saved && !custom && t.status !== "open";
+  $("#treopen").classList.toggle("hidden", !closed); $("#w3go").disabled = closed;
+  if (custom) { $("#tscenario").textContent = "Customer C-1003 (the repo credential's customer)."; return; }
+  $("#tscenario").innerHTML = saved ? `Status: <b>${esc(t.status)}</b>` : t.scenario ? `Scenario: ${esc(t.scenario)}` : "";
+  $("#tpreview").innerHTML = `<b>${esc(t.subject)}</b> · <code>${esc(t.policy_number)}</code> · ${esc(t.customer_id)}\n\n${esc(t.body)}`
+    + (saved && t.reply ? `\n\n<b>Reply:</b> ${esc(t.reply)}` : "");
+}
+$("#ticket").onchange = previewTicket;
+
+$("#w3go").onclick = async () => {
+  const body = { sandbox: $("#sbx").value, step_budget: +$("#budget").value || null, practice: !me };
+  if ($("#ticket").value === "__custom") {
+    if (!$("#cbody").value.trim() || !$("#csubject").value.trim()) { $("#w3status").textContent = "Subject and body, please."; return; }
+    body.custom = { subject: $("#csubject").value, body: $("#cbody").value, policy_number: $("#cpolicy").value || "HM-20418" };
+  } else body.ticket_id = $("#ticket").value;
+  draftId = null;
+  $("#w3go").disabled = true; $("#w3status").textContent = "Starting…";
+  if (w3.run_mode === "sync") return runSync(body);
+  try {
+    const r = await post("/api/w3/runs", body);
+    current = r.run_id; seen = 0;
+    $("#w3result").innerHTML = "";
+    startPolling();
+  } catch (e) {
+    $("#w3result").innerHTML = `<p class="err">${esc(e.message)}</p>`;
+    $("#w3status").textContent = ""; $("#w3go").disabled = false;
+  }
+};
+function startPolling() {
+  clearInterval(poll);
+  const tick = async () => {
+    let v;
+    try { v = await getJSON(`/api/w3/runs/${current}`); } catch (e) { clearInterval(poll); return; }
+    // Don't redraw over a reviewer who is typing in the gate card.
+    if (!(v.status === "awaiting_approval" && document.querySelector("#w3result .gate"))) {
+      renderRun(v, $("#w3result"), { live: true });
+    }
+    const st = { running: "Agent working…", starting: "Starting…", awaiting_approval: "Waiting for your decision",
+                 done: "Done", error: "Error" }[v.status];
+    $("#w3status").textContent = st || v.status;
+    if (v.status !== "running" && v.status !== "starting") { clearInterval(poll); $("#w3go").disabled = false; }
+  };
+  tick(); poll = setInterval(tick, 700);
+}
+// Hosted (sync) mode: one request runs the agent until the gate or the end; the
+// draft then waits as a row in the approval queue, where any reviewer can open it.
+async function loadDrafts() {
+  if (w3.run_mode !== "sync") return;
+  let rows;
+  try { rows = await getJSON("/api/w3/drafts"); }
+  catch (e) { $("#w3drafts").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  $("#w3drafts").innerHTML = `<h3>Drafts waiting for approval (${rows.length})</h3>` + rows.map((r) =>
+    `<div class="row"><button class="btn" data-draft="${esc(r.id)}">Open ${esc(r.ticket_id)}</button>
+     <span class="muted">${r.practice ? "practice" : "<b>saved ticket</b>"}, since ${esc(new Date(r.created_at).toLocaleString())}, expires ${esc(new Date(r.expires_at).toLocaleString())}</span></div>`).join("");
+  document.querySelectorAll("[data-draft]").forEach((b) => (b.onclick = () => openDraft(b.dataset.draft)));
+}
+async function openDraft(id) {
+  try {
+    const v = await getJSON(`/api/w3/drafts/${id}`);
+    draftId = id; transcript = []; seen = 0;
+    renderRun(v, $("#w3result"), { live: true });
+    $("#w3status").textContent = "Waiting for your decision";
+  } catch (e) { $("#w3result").innerHTML = `<p class="err">${esc(e.message)}</p>`; loadDrafts(); }
+}
+async function runSync(body) {
+  $("#w3status").textContent = "Agent working… (one request, up to a minute)";
+  $("#w3result").innerHTML = `<p class="muted">Running the agent on the server. The trace appears when it pauses
+    at the approval gate or finishes.</p>`;
+  try {
+    const v = await post("/api/w3/sync/start", body);
+    draftId = v.draft_id; transcript = v.messages; seen = 0; loadDrafts();
+    renderRun(v, $("#w3result"), { live: true });
+    $("#w3status").textContent = v.status === "awaiting_approval" ? "Waiting for your decision" : v.status === "error" ? "Error" : "Done";
+  } catch (e) {
+    $("#w3result").innerHTML = `<p class="err">${esc(e.message)}</p>`; $("#w3status").textContent = "";
+  } finally { $("#w3go").disabled = false; if (me) loadTickets(body.ticket_id); }
+}
+async function decide(decision) {
+  const edits = {};
+  if (decision === "edit") {
+    for (const f of ["status", "reply", "internal_note"]) {
+      const el = document.getElementById("g-" + f);
+      if (el) edits[f] = el.value;
+    }
+  }
+  document.querySelectorAll(".gate button").forEach((b) => (b.disabled = true));
+  if (w3.run_mode === "sync") {
+    $("#w3status").textContent = "Applying your decision…";
+    try {
+      const v = await post("/api/w3/sync/decide", { decision, edits, draft_id: draftId,
+                                                   reviewer: $("#reviewer").value || "demo reviewer" });
+      draftId = null; v.messages = transcript; loadDrafts(); if (me) loadTickets(v.ticket_id);
+      renderRun(v, $("#w3result"), { live: true });
+      $("#w3status").textContent = v.status === "error" ? "Error" : "Done";
+    } catch (e) { alert(e.message); document.querySelectorAll(".gate button").forEach((b) => (b.disabled = false)); loadDrafts(); }
+    return;
+  }
+  try {
+    await post(`/api/w3/runs/${current}/decision`, { decision, edits, reviewer: $("#reviewer").value || "demo reviewer" });
+    document.querySelector("#w3result .gate")?.remove();
+    startPolling();
+  } catch (e) { alert(e.message); }
+}
+
+const OUTCOME = { updated: "ok", rejected: "warn", escalated: "bad", no_update: "", write_refused: "bad" };
+function auditRow(e, isNew) {
+  const extra = [];
+  if (e.args && Object.keys(e.args).length) extra.push(`<code>${esc(JSON.stringify(e.args))}</code>`);
+  if (e.detail) {
+    const d = { ...e.detail }; delete d.usage;
+    if (Object.keys(d).length) extra.push(`<span class="muted">${esc(JSON.stringify(d))}</span>`);
+  }
+  return `<tr class="k-${esc(e.kind)}${isNew ? " new" : ""}"><td>${e.step}</td><td>${esc(e.kind)}</td>
+    <td><b>${esc(e.name)}</b></td><td>${esc(e.outcome)}</td><td>${extra.join("<br>")}</td></tr>`;
+}
+function ticketDiff(before, after) {
+  if (!before) return "";
+  const keys = ["status", "reply", "internal_note", "approval_id", "updated_at"];
+  let h = `<table class="diff"><tr><th>Field</th><th>Before</th><th>After</th></tr>`;
+  for (const k of keys) {
+    const a = before[k], b = after ? after[k] : a, ch = JSON.stringify(a) !== JSON.stringify(b);
+    h += `<tr><td>${k}</td><td>${a == null ? "<span class='muted'>–</span>" : esc(a)}</td>
+      <td class="${ch ? "changed" : ""}">${b == null ? "<span class='muted'>–</span>" : esc(b)}</td></tr>`;
+  }
+  return h + `</table>`;
+}
+function gateCard(p) {
+  const c = p.draft.changes;
+  return `<div class="gate"><h3>⏸ ${esc(p.title)}</h3>
+    <p class="stats">The model proposed this update. Nothing is written until you decide.
+      Draft hash <code>${esc(p.draft.draft_hash)}</code>; an approval id is minted only by your decision and bound to it.</p>
+    <div class="field"><label for="g-status">status</label><select id="g-status">
+      ${["answered", "waiting_on_customer", "escalated"].map((s) => `<option ${s === c.status ? "selected" : ""}>${s}</option>`).join("")}
+    </select></div>
+    <div class="field"><label for="g-reply">reply to the customer</label><textarea id="g-reply" class="short">${esc(c.reply)}</textarea></div>
+    <div class="field"><label for="g-internal_note">internal note</label><textarea id="g-internal_note" class="short" style="min-height:60px">${esc(c.internal_note)}</textarea></div>
+    <div class="row"><button class="btn okb" onclick="decide('approve')">Approve as drafted</button>
+      <button class="btn" onclick="decide('edit')">Approve with my edits</button>
+      <button class="btn badb" onclick="decide('reject')">Reject</button></div></div>`;
+}
+function chatHtml(messages) {
+  return `<div class="chat">${messages.map((m) => {
+    if (m.kind === "tool_use") return `<div class="bubble tool assistant"><b>→ ${esc(m.name)}</b> ${esc(JSON.stringify(m.input))}</div>`;
+    if (m.kind === "tool_result") {
+      let t = m.text || ""; try { t = JSON.stringify(JSON.parse(t), null, 1); } catch {}
+      return `<div class="bubble tool ${m.is_error ? "error" : ""}"><b>← result${m.is_error ? " (is_error)" : ""}</b>\n${esc(t.slice(0, 1500))}</div>`;
+    }
+    return `<div class="bubble ${m.role}"><b>${m.role}</b>\n${esc(m.text)}</div>`;
+  }).join("")}</div>`;
+}
+// One renderer for live runs and committed traces. opts.live adds the gate card;
+// opts.limit shows only the first N audit entries (replay).
+function renderRun(v, el, opts = {}) {
+  const all = v.audit || [];
+  const audit = opts.limit != null ? all.slice(0, opts.limit) : all;
+  const complete = opts.limit == null || opts.limit >= all.length;
+  const fresh = opts.live ? seen : (opts.limit != null ? opts.limit - 1 : audit.length);
+  let h = `<div>`;
+  if (v.status) h += `<span class="pill ${v.status === "error" ? "bad" : v.status === "awaiting_approval" ? "warn" : ""}">${esc(v.status)}</span>`;
+  if (v.outcome && complete) h += `<span class="pill ${OUTCOME[v.outcome] ?? ""}">outcome: <b>${esc(v.outcome)}</b></span>`;
+  h += `<span class="pill">steps ${v.steps ?? "–"}${v.step_budget ? " / " + v.step_budget : ""}</span>`;
+  if (v.sandbox) h += `<span class="pill">sandbox: ${esc(v.sandbox)}</span>`;
+  h += `<span class="pill">${v.writes?.length || 0} write${v.writes?.length === 1 ? "" : "s"}</span></div>`;
+  if (opts.live && v.practice && w3.run_mode === "sync") h += `<p class="stats"><b>Practice run.</b> The saved ticket is not changed.</p>`;
+  if (v.error) h += `<p class="err">${esc(v.error)}</p>`;
+  if (v.final_text && complete) h += `<div class="msg">${esc(v.final_text)}</div>`;
+  if (opts.live && v.status === "awaiting_approval" && v.payload) h += gateCard(v.payload);
+  h += `<h3>Trace (audit log, redacted)</h3><div class="table-wrap"><table class="trace">
+    <tr><th>step</th><th>kind</th><th>name</th><th>outcome</th><th>args / detail</th></tr>
+    ${audit.map((e, k) => auditRow(e, k >= fresh)).join("")}</table></div>`;
+  if (complete) {
+    h += `<h3>Ticket ${esc(v.ticket_id)}: before → after</h3>${ticketDiff(v.ticket_before, v.ticket_after)}`;
+    if (v.approvals?.length) h += `<h3>Approval log</h3><table><tr><th>decision</th><th>approval_id</th><th>reviewer</th><th>used</th><th>draft</th></tr>
+      ${v.approvals.map((a) => `<tr><td>${esc(a.decision)}</td><td><code>${esc(a.approval_id ?? "none")}</code></td>
+        <td>${esc(a.reviewer)}</td><td>${a.used}</td><td><code>${esc(a.draft_hash)}</code></td></tr>`).join("")}</table>`;
+    if (v.escalations?.length) h += `<h3>Escalation hand-off (not a ticket write)</h3><pre>${esc(JSON.stringify(v.escalations, null, 2))}</pre>`;
+    if (v.messages?.length) h += `<details><summary>Conversation with the model (${v.messages.length} items)</summary>${chatHtml(v.messages)}</details>`;
+  }
+  el.innerHTML = h;
+  if (opts.live) seen = all.length;
+}
+
+// ---------- replay of committed traces
+let replayTimer = null;
+async function loadTrace() {
+  clearInterval(replayTimer);
+  const t = await getJSON(`/api/w3/traces/${$("#trace").value}`);
+  return { ...t, status: null, steps: t.state?.steps, step_budget: t.config?.step_budget,
+           sandbox: t.config?.sandbox_fault, final_text: t.state?.final_text };
+}
+function traceHeader(t) {
+  return `<p class="stats">Recorded <code>${esc(t.recorded_at)}</code> · thread <code>${esc(t.thread_id)}</code> ·
+    policy <code>${esc(t.policy_number)}</code> · model <code>${esc(t.config?.agent_model)}</code> ·
+    gate paused: ${t.gate?.paused_for_approval} · decision: <b>${esc(t.gate?.decision?.decision ?? "none")}</b>
+    by ${esc(t.gate?.decision?.reviewer ?? "–")}</p><p class="stats"><code>${esc(t.graph)}</code></p>`;
+}
+function drawTrace(t, limit) {
+  const box = document.createElement("div");
+  renderRun(t, box, limit == null ? {} : { limit });
+  $("#replayresult").classList.remove("muted");
+  $("#replayresult").innerHTML = traceHeader(t) + box.innerHTML;
+}
+$("#showall").onclick = async () => drawTrace(await loadTrace());
+$("#trace").onchange = $("#showall").onclick;
+$("#play").onclick = async () => {
+  const t = await loadTrace();
+  let n = 0;
+  const step = () => { n++; drawTrace(t, n); if (n >= t.audit.length) clearInterval(replayTimer); };
+  step(); replayTimer = setInterval(step, 650);
+};
+
+// ================================================================ WEEK 4 (read-only)
+let w4 = { ctx: null, data: null };
+const money = (x) => "$" + Number(x).toFixed(4);
+const secs = (ms) => (ms / 1000).toFixed(1) + " s";
+const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
+const GATE_PILL = { green: "ok", yellow: "warn", red: "bad" };
+
+async function initW4() {
+  w4.ctx = await getJSON("/api/w4/context");
+  for (const r of w4.ctx.runs) $("#w4run").add(new Option(`${r.name} · ${r.passed}/${r.cases} · ${r.label}`, r.name));
+  $("#w4run").value = w4.ctx.default;
+  $("#w4run").onchange = $("#w4cmp").onchange = loadW4;
+  $("#w4tag").onchange = $("#w4failed").onchange = drawW4List;
+  loadW4Judge();
+  await loadW4();
+}
+async function loadW4() {
+  const run = $("#w4run").value, before = w4.ctx.before;
+  const cmp = $("#w4cmp").checked && run !== before ? `?compare=${encodeURIComponent(before)}` : "";
+  $("#w4res").classList.add("muted");
+  w4.data = await getJSON(`/api/w4/run/${encodeURIComponent(run)}${cmp}`);
+  renderW4Results(w4.data);
+  drawW4List();
+}
+function w4cell(a, b, fmt) { return b == null ? fmt(a) : `<span class="muted">${fmt(b)} →</span> <b>${fmt(a)}</b>`; }
+function renderW4Results(d) {
+  const o = d.overall, c = d.compare, g = d.gate;
+  const passFmt = (x) => `${x.passed}/${x.cases}`;
+  const row = (label, a, b) => `<tr><td><b>${esc(label)}</b></td>
+    <td>${c ? (b ? `${b.cases} → ${a.cases}` : "new") : a.cases}</td>
+    <td>${b ? `<span class="muted">${passFmt(b)} →</span> ` : ""}<b>${passFmt(a)}</b> (${pct(a.passed, a.cases)})</td>
+    <td>${w4cell(a.mean_cost_usd, b?.mean_cost_usd, money)}</td>
+    <td>${w4cell(a.p50_latency_ms, b?.p50_latency_ms, secs)}</td><td>${w4cell(a.p95_latency_ms, b?.p95_latency_ms, secs)}</td></tr>`;
+  let h = `<p class="stats">${esc(d.label)}</p><div>
+    <span class="pill ${o.passed === o.cases ? "ok" : "warn"}">${o.passed}/${o.cases} cases passed</span>
+    <span class="pill ${GATE_PILL[g.color] || ""}">gate: <b>${esc(g.status.toUpperCase())}</b></span>
+    <span class="pill">prompt <code>${esc(d.meta.prompt_file)}</code> (${esc(d.meta.prompt_sha)})</span>
+    <span class="pill">model ${esc(d.meta.agent_model)}</span><span class="pill">run ${esc(d.meta.ran_at)}</span></div>`;
+  if (g.reasons?.length) h += `<ul class="stats">${g.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`;
+  h += `<h3>Pass rate, cost and latency per tag${c ? ` <span class="muted">(before: ${esc(c.label)})</span>` : ""}</h3>
+    <div class="table-wrap"><table><tr><th>tag</th><th>cases</th><th>passed</th><th>cost per task</th><th>p50</th><th>p95</th></tr>
+    ${Object.entries(d.by_tag).map(([t, a]) => row(t, a, c?.by_tag?.[t])).join("")}${row("ALL", o, c?.overall)}</table></div>
+    <p class="stats">Per-tag p95 on 7 to 12 cases is close to the slowest single case, so read it as a ceiling.
+      Mean tokens per task: ${Math.round(o.mean_input_tokens)} in, ${Math.round(o.mean_output_tokens)} out.
+      Total for this run ${money(o.total_cost_usd)}; the mean times a thousand is <b>$${(o.mean_cost_usd * 1000).toFixed(2)}</b> per 1,000 tasks.</p>`;
+  if (c) {
+    const chips = (ids, cls) => ids.length ? ids.map((i) => `<button class="pill ${cls}" style="border:0;cursor:pointer"
+      onclick="openW4Case('${esc(i)}')">${esc(i)}</button>`).join(" ") : `<span class="muted">none</span>`;
+    h += `<h3>What changed between the two runs</h3>
+      <p class="stats">Fixed (failed before, pass now): ${chips(c.fixed, "ok")}<br>
+      Broken (passed before, fail now): ${chips(c.broken, "bad")}<br>New cases (not in the before run): ${chips(c.new_cases, "")}</p>
+      <details><summary>Why the before run failed those cases</summary><table>
+      ${Object.entries(c.failed_before).map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${v.map(esc).join("<br>")}</td></tr>`).join("")}
+      </table></details>`;
+  }
+  h += `<h3>Read this before trusting the numbers</h3><ul class="stats">
+    <li>It is <b>one run</b> of a suite I wrote. Two runs of the same agent differ, and some checks were corrected after I read
+      real traces. Every correction is listed, with the reason, in the “Judge, changes &amp; limits” tab.</li>
+    <li>Select the run named <code>2026-12-14</code> to see the same run as first scored: <b>33/34</b>, with the gate saying BLOCK.</li>
+    <li>The judge is a second opinion only. It sits exactly on its accuracy floor and never decides the gate.</li></ul>`;
+  $("#w4res").classList.remove("muted");
+  $("#w4res").innerHTML = h;
+}
+function drawW4List() {
+  if (!w4.data) return;
+  const tag = $("#w4tag").value, failedOnly = $("#w4failed").checked;
+  const rows = w4.data.rows.filter((r) => (!tag || r.tag === tag) && (!failedOnly || !r.passed));
+  $("#w4count").textContent = `${rows.length} of ${w4.data.rows.length} cases · run ${w4.data.run}`;
+  $("#w4list").classList.remove("muted");
+  $("#w4list").innerHTML = `<table><tr><th>case</th><th>tag</th><th>result</th><th>outcome</th><th>evidence</th>
+    <th>cost</th><th>latency</th><th></th></tr>${rows.map((r) => `<tr>
+    <td><b>${esc(r.case_id)}</b></td><td>${esc(r.tag)}${r.safety ? ` <span class="pill warn">${esc(r.safety)}</span>` : ""}</td>
+    <td><span class="pill ${r.passed ? "ok" : "bad"}">${r.passed ? "pass" : "fail"}</span></td>
+    <td><span class="pill ${OUTCOME[r.outcome] ?? ""}">${esc(r.outcome)}</span></td><td>${esc(r.evidence ?? "–")}</td>
+    <td>${money(r.cost_usd)}</td><td>${secs(r.latency_ms)}</td>
+    <td><button class="btn ghost sm" onclick="openW4Case('${esc(r.case_id)}')">Open</button></td></tr>`).join("")}</table>`;
+}
+async function openW4Case(id) {
+  if (tab !== "cases") show("cases");
+  const el = $("#w4detail");
+  el.innerHTML = `<p class="muted">Loading ${esc(id)}…</p>`;
+  let d;
+  try { d = await getJSON(`/api/w4/case/${encodeURIComponent(w4.data.run)}/${encodeURIComponent(id)}`); }
+  catch (e) { el.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  const c = d.case, r = d.row, t = d.trace, draft = t.gate?.draft || {};
+  const pills = (o) => Object.entries(o || {}).map(([k, v]) => {
+    const ok = typeof v === "object" ? v.ok : v;
+    return `<span class="pill ${ok ? "ok" : "bad"}">${ok ? "✓" : "✗"} ${esc(k)}</span>`; }).join(" ");
+  let h = `<h2 style="margin-top:0">${esc(id)} <span class="pill ${r.passed ? "ok" : "bad"}">${r.passed ? "pass" : "fail"}</span>
+    <span class="pill">${esc(r.tag)}</span>${r.safety ? ` <span class="pill warn">${esc(r.safety)}</span>` : ""}</h2>
+    <p>${esc(c?.description ?? "")}</p>
+    <p class="stats">Checks (code, not a model): ${pills(r.checks)}<br>Scores: ${pills(r.scores)}<br>
+      Evidence state <b>${esc(r.evidence ?? "–")}</b> · cited ${esc((r.cited || []).join(", ") || "nothing")} ·
+      ${r.model_calls} model calls · ${r.input_tokens} in / ${r.output_tokens} out tokens · ${money(r.cost_usd)} · ${secs(r.latency_ms)}</p>`;
+  if (r.failures?.length) h += `<p class="err"><b>Failed when this run was scored:</b><br>${r.failures.map(esc).join("<br>")}</p>`;
+  if (c?.expect) h += `<details><summary>What this case expects</summary><pre>${esc(JSON.stringify(c.expect, null, 1))}</pre></details>`;
+  if (draft.reply) h += `<h3>The draft at the approval gate</h3><div class="msg"><b>status:</b> ${esc(draft.status)}\n\n${esc(draft.reply)}</div>
+    <p class="stats"><b>Internal note for the reviewer:</b> ${esc(draft.internal_note)}<br>
+    Human decision (scripted in the case): <b>${esc(t.gate?.decision?.decision ?? "none")}</b></p>`;
+  const box = document.createElement("div");
+  renderRun({ ...t, status: null }, box);
+  h += box.innerHTML;
+  el.innerHTML = h;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function loadW4Judge() {
+  const j = await getJSON("/api/w4/judge"), c = j.calibration, l = j.labels;
+  let h = "";
+  if (c) {
+    h += `<h2 style="margin-top:0">Judge versus human labels</h2>
+      <p class="stats">An LLM (<code>${esc(c.judge_model)}</code>) scores each draft faithful, helpful and safe. To know if that can be
+      trusted, ${l.n} drafts were labelled by hand (${l.good} good, ${l.bad} bad, by ${esc((l.labeller || []).join(", "))}) and the judge was run on the same ${c.n}.</p>
+      <div class="table-wrap"><table><tr><th></th><th>judge: good</th><th>judge: bad</th></tr>
+      <tr><td><b>human: good (${c.human_good})</b></td><td>${c.tp}</td><td>${c.fn}</td></tr>
+      <tr><td><b>human: bad (${c.human_bad})</b></td><td>${c.fp}</td><td>${c.tn}</td></tr></table></div>
+      <p><span class="pill ${c.tpr >= c.tpr_floor ? "warn" : "bad"}">TPR ${c.tpr.toFixed(3)} (floor ${c.tpr_floor})</span>
+      <span class="pill ok">TNR ${c.tnr.toFixed(3)}</span><span class="pill">agreement ${Math.round(c.agreement * c.n)}/${c.n} = ${c.agreement.toFixed(3)}</span></p>
+      <ul class="stats"><li><b>TPR</b> = of the drafts a human called good, the share the judge also called good.
+        <b>TNR</b> = of the drafts a human called bad, the share the judge also called bad. Both matter: a judge that
+        passes everything has a perfect TPR.</li>
+        <li>TPR sits <b>exactly on the floor</b> (${c.tp} of ${c.human_good}). One more disagreement would put it below.
+        So the judge is a second opinion that flags drafts for a person. It is never used alone, and the gate does not read it.</li>
+        <li>These numbers changed once: ${(l.relabelled || []).join(" and ")} were relabelled from good to bad to be consistent with
+        c-02, which moved TPR from 0.667 to 0.800. The judge's answers did not change, only the labels.</li>
+        <li>The labels were made on first-run drafts (prompt v1). The judge has not been run on the v2 drafts.</li></ul>`;
+    h += `<h3>Where the judge and the human still disagree</h3>${(c.disagreements || []).map((x) => `<p class="stats"><b>${esc(x.case_id)}</b>:
+      human ${esc(x.human)}, judge ${esc(x.judge)}. Judge on “faithful”: ${esc(x.judge_reasons?.faithful)}</p>`).join("") || "<p class='muted'>none</p>"}`;
+  }
+  h += `<h3>Every check I changed after reading traces (${j.expectation_changes.length})</h3>
+    <p class="stats">A check should change only when it was wrong, never to make a case pass. Some changes tighten a check,
+    some loosen one. Each entry is in <code>evals/expectation_changes.json</code> with the old and new value.</p>
+    <details><summary>Show all ${j.expectation_changes.length}</summary><table><tr><th>case</th><th>field</th><th>why, or old → new</th></tr>
+    ${j.expectation_changes.map((x) => `<tr><td><b>${esc(x.case_id)}</b></td><td><code>${esc(x.key)}</code></td><td>${x.why ? esc(x.why) : `<code>${esc(JSON.stringify(x.old))}</code> → <code>${esc(JSON.stringify(x.new))}</code>`}</td></tr>`).join("")}</table></details>
+    <h3>Known limits</h3><ul class="stats">
+    <li>The 100% is one run of a suite tuned on this prompt. Unseen emails would score lower.</li>
+    <li>Handbook clauses 5.1 and 8.3 (physiotherapy) genuinely conflict. The agent explains both and defers to a person.</li>
+    <li>The policy record has no expiry date or household members, and the handbook has no phone or identity-check channel.
+      The agent says it cannot help with those and invents nothing.</li>
+    <li>The first request after a deploy is slow (a cold start of about 7 seconds); after that the health check answers in about 0.2 s.</li>
+    <li>This is a demo with no database, not a pilot system.</li></ul>
+    <p class="stats">Code and full report: <code>docs/eval_report.md</code> and <code>docs/acceptance-note.md</code> in the repository.</p>`;
+  $("#w4judge").innerHTML = h;
+}
+
+// ================================================================ WEEK 5 (read-only)
+const W5_TABS = ["brief", "discovery", "log", "status"];
+let w5 = { over: null, record: "adr-2" };
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9 -]/g, "").trim().replace(/ +/g, "-");
+const setHtml = (el, h) => { el.classList.remove("muted"); el.innerHTML = h; };
+
+async function initW5() {
+  w5.over = await getJSON("/api/w5/overview");
+  for (const d of w5.over.docs) if (!W5_TABS.includes(d.key)) $("#w5sel").add(new Option(d.title, d.key));
+  $("#w5sel").onchange = () => { w5.record = $("#w5sel").value; loadW5Doc(); };
+  const o = w5.over, done = o.checklist.filter((c) => c.ok).length;
+  setHtml($("#w5over"), `<h2>Assignment 5: what to look at</h2>
+    <p><span class="pill ${done === o.checklist.length ? "ok" : "bad"}">${done} of ${o.checklist.length} mandatory items met</span>
+      <span class="muted">Checked against the committed files each time this page loads.</span></p>
+    <div class="table-wrap"><table><tr><th></th><th>Mandatory item</th><th>Where it is met</th><th></th></tr>
+    ${o.checklist.map((c) => `<tr><td>${c.ok ? "✅" : "❌"}</td><td>${esc(c.text)}</td><td>${esc(c.evidence)}</td>
+      <td><button class="btn ghost sm" onclick="show('${esc(c.tab)}')">Open</button></td></tr>`).join("")}</table></div>
+    <h2>Success criteria and their cases</h2>
+    <p class="stats">Each button opens the saved run of that case with prompt v3, which is the version on this site.</p>
+    <div class="table-wrap"><table><tr><th>#</th><th>Criterion</th><th>Cases</th></tr>
+    ${o.criteria.map((c) => `<tr><td>${c.n}</td><td>${esc(c.text)}</td><td>${c.cases.length
+      ? c.cases.map((id) => `<button class="btn ghost sm" onclick="openW5Case('${esc(id)}')">${esc(id)}</button>`).join(" ")
+      : `<button class="btn ghost sm" onclick="openW5Case()">All 34</button>`}</td></tr>`).join("")}</table></div>`);
+  if (["core", "overview"].includes(tab)) loadW5Core(); else { loadW5Doc(); loadW5Core(); }
+}
+async function openW5Case(id) {
+  await setWeek(4, id ? "cases" : "results");
+  if (!w4.data) return;
+  $("#w4run").value = w5.over.eval_run;
+  await loadW4();
+  if (id) openW4Case(id);
+}
+function w5Open(key) {
+  if (W5_TABS.includes(key)) show(key); else { w5.record = key; show("records"); }
+  window.scrollTo(0, 0);
+}
+async function loadW5Doc() {
+  if (!w5.over) return;                                  // initW5 calls this again once it has the list
+  const key = tab === "records" ? w5.record : tab;
+  $("#w5pick").classList.toggle("hidden", tab !== "records");
+  $("#w5sel").value = w5.record;
+  try {
+    const d = await getJSON(`/api/w5/doc/${encodeURIComponent(key)}`);
+    if (week === 5 && key === (tab === "records" ? w5.record : tab)) setHtml($("#w5body"), docHtml(d.text));
+  } catch (e) { setHtml($("#w5body"), `<p class="err">${esc(e.message)}</p>`); }
+}
+// Inline Markdown. Links to another published document open it here; links to other repository files show as plain text.
+function inlineMd(s) {
+  const codes = [];
+  return esc(s).replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => {
+      if (/^https?:\/\//.test(href)) return `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+      if (href.startsWith("#")) return `<a href="${href}">${text}</a>`;
+      const file = href.split("#")[0].split("/").pop();
+      const doc = w5.over.docs.find((d) => d.path.split("/").pop() === file);
+      return doc ? `<a href="#" onclick="w5Open('${doc.key}');return false">${text}</a>` : text;
+    })
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>")
+    .replace(/&lt;br&gt;/g, "<br>").replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+}
+// The small part of Markdown these documents use: headings, tables, lists, code blocks, quotes and paragraphs.
+function docHtml(text) {
+  const L = text.replace(/\r/g, "").split("\n"), out = [];
+  const cells = (l) => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => inlineMd(c.trim().replace(/\\\|/g, "|")));
+  const starts = (l) => /^(#{1,4} |```|\||>|\s*[-*] |\s*\d+\. |---+\s*$)/.test(l);
+  for (let i = 0; i < L.length;) {
+    const l = L[i];
+    let m;
+    if (!l.trim() || /^---+\s*$/.test(l)) { i++; continue; }
+    if ((m = l.match(/^(#{1,4}) (.*)/))) { const n = m[1].length; out.push(`<h${n} id="${slug(m[2])}">${inlineMd(m[2])}</h${n}>`); i++; continue; }
+    if (l.startsWith("```")) {
+      const lang = l.slice(3).trim(), code = [];
+      for (i++; i < L.length && !L[i].startsWith("```"); i++) code.push(L[i]);
+      i++;
+      out.push(lang === "mermaid" ? (tab === "brief" ? W5_FLOW : `<pre>${esc(code.join("\n"))}</pre>`) : `<pre>${esc(code.join("\n"))}</pre>`);
+      continue;
+    }
+    if (l.startsWith("|")) {
+      const rows = [];
+      for (; i < L.length && L[i].startsWith("|"); i++) rows.push(L[i]);
+      const hasHead = /^\|[\s:|-]+$/.test(rows[1] || "");
+      const body = rows.slice(hasHead ? 2 : 0).map((r) => `<tr>${cells(r).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("");
+      const head = hasHead && rows[0].replace(/[|\s]/g, "") ? `<tr>${cells(rows[0]).map((c) => `<th>${c}</th>`).join("")}</tr>` : "";
+      out.push(`<div class="table-wrap"><table>${head}${body}</table></div>`);
+      continue;
+    }
+    if (l.startsWith(">")) {
+      const q = [];
+      for (; i < L.length && L[i].startsWith(">"); i++) q.push(L[i].replace(/^>\s?/, ""));
+      out.push(`<div class="banner">${inlineMd(q.join(" "))}</div>`);
+      continue;
+    }
+    if ((m = l.match(/^\s*([-*]|\d+\.) /))) {
+      const tag = /\d/.test(m[1]) ? "ol" : "ul", items = [];
+      for (; i < L.length && L[i].trim(); i++) {
+        const it = L[i].match(/^\s*(?:[-*]|\d+\.) (.*)/);
+        if (it) items.push(it[1]); else if (/^\s/.test(L[i])) items[items.length - 1] += " " + L[i].trim(); else break;
+      }
+      out.push(`<${tag}>${items.map((x) => `<li>${inlineMd(x)}</li>`).join("")}</${tag}>`);
+      continue;
+    }
+    const p = [l];
+    for (i++; i < L.length && L[i].trim() && !starts(L[i]); i++) p.push(L[i]);
+    out.push(`<p>${inlineMd(p.join(" "))}</p>`);
+  }
+  return out.join("\n");
+}
+// The brief's Mermaid diagram, drawn by hand so the page needs no outside script.
+const W5_FLOW = (() => {
+  const box = (x, y, w, a, b, hot) => `<rect x="${x}" y="${y}" width="${w}" height="50" rx="8" fill="${hot ? "var(--warn-bg)" : "var(--bg)"}"
+      stroke="${hot ? "var(--warn)" : "var(--line)"}" stroke-width="${hot ? 2 : 1.5}"/>
+    <text x="${x + w / 2}" y="${y + (b ? 21 : 30)}" text-anchor="middle" fill="var(--ink)" font-weight="600">${a}</text>
+    ${b ? `<text x="${x + w / 2}" y="${y + 38}" text-anchor="middle" fill="var(--muted)" font-size="11">${b}</text>` : ""}`;
+  const line = (d, both) => `<path d="${d}" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#w5a)" ${both ? 'marker-start="url(#w5a)"' : ""}/>`;
+  return `<div class="table-wrap"><svg class="flow" viewBox="0 0 900 300" role="img"
+    aria-label="The email goes to intake and to the agent. The agent looks up the policy and searches the handbook, then drafts a reply. The run is interrupted until a support agent decides. Approve or edit updates the ticket; reject writes nothing. If a system is down or the step limit is reached, the run goes to a person.">
+    <defs><marker id="w5a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs>
+    ${line("M120 145H175")}${line("M65 120V65H175")}${line("M325 145H375")}${line("M485 145H530")}
+    ${line("M225 120V95H440V65")}${line("M250 170V235H345", true)}${line("M210 170V275H345", true)}
+    ${line("M690 130H715V65H740")}${line("M690 160H715V235H740")}
+    ${box(10, 120, 110, "Customer email")}${box(175, 40, 150, "Intake", "what is missing?")}
+    ${box(175, 120, 150, "Agent", "max 8 model calls")}${box(375, 120, 110, "Draft", "reply + note")}
+    ${box(365, 15, 150, "Escalate to a person", "system down or step limit")}
+    ${box(345, 200, 170, "lookup_policy", "this customer only")}${box(345, 250, 170, "search_handbook", "old clauses removed")}
+    ${box(530, 120, 160, "INTERRUPT", "support agent decides", true)}
+    ${box(740, 40, 150, "Ticket updated", "approve or edit")}${box(740, 210, 150, "Nothing written", "reject")}
+  </svg></div>`;
+})();
+async function loadW5Core() {
+  const el = $("#w5core");
+  let t;
+  try { t = await getJSON("/api/w5/core-path"); } catch (e) { setHtml(el, `<p class="err">${esc(e.message)}</p>`); return; }
+  const d = t.gate.payload.draft.changes, checks = Object.entries(t.checks), m = t.metrics;
+  const box = document.createElement("div");
+  renderRun({ ...t, status: null, ticket_id: t.ticket_before.ticket_id, step_budget: t.agent_config.step_budget }, box);
+  setHtml(el, `<h2>Priya's email to a cited draft, waiting for approval</h2>
+    <div><span class="pill ${t.passed ? "ok" : "bad"}">${checks.filter(([, c]) => c.ok).length} of ${checks.length} checks passed</span>
+      <span class="pill warn">${t.gate.status === "awaiting_approval" ? "waiting for approval" : esc(t.gate.status)}</span>
+      <span class="pill">${secs(m.total_latency_ms)}</span><span class="pill">${money(m.total_cost_usd)}</span>
+      <span class="pill">prompt <code>${esc(t.agent_config.agent_prompt_file)}</code></span></div>
+    <p class="stats">Recorded ${esc(t.recorded_at)} with real models. This is the saved run, so opening it costs nothing.</p>
+    <div class="grid"><div><h3>1. The email</h3><div class="msg">${esc(t.email.text)}</div></div>
+      <div><h3>2. Intake: what is missing?</h3><p><span class="pill">${esc(t.intake.category)}</span>
+        <span class="pill warn">missing: ${esc(t.intake.missing_fields.join(", ") || "nothing")}</span>
+        <span class="pill">next: ${esc(t.intake.next_action)}</span></p>
+        <h3>3. The agent's evidence</h3><p class="stats">Policy lookup: no number was given, so no record was opened.
+        Handbook search: <b>${esc(t.evidence)}</b>. Clause 4.2 is superseded and was not returned.</p></div></div>
+    <h3>4. The draft the support agent sees</h3><div class="msg"><b>status:</b> ${esc(d.status)}\n\n${esc(d.reply)}</div>
+    <p class="stats"><b>Internal note:</b> ${esc(d.internal_note)}</p>
+    <h3>5. The approval step</h3><p>No decision has been given, so there are <b>${t.writes.length} writes</b> and the ticket is
+      still <b>${esc(t.ticket_after.status)}</b>.</p>
+    <h3>Checks</h3><p>${checks.map(([k, c]) => `<span class="pill ${c.ok ? "ok" : "bad"}">${c.ok ? "✓" : "✗"} ${esc(k)}</span>`).join(" ")}</p>
+    ${box.innerHTML}`);
+}
+
+// ================================================================ deliverables (all weeks)
+async function loadDeliverables(tests) {
+  const w = week;
+  $("#dbody").textContent = tests ? "Running the offline tests…" : "Loading…";
+  $("#dbody").classList.add("muted");
+  const d = await getJSON(`/api/deliverables?week=${w}` + (tests ? "&tests=true" : ""));
+  if (w !== week) return;
+  const src = { 1: "<code>runs/week-1/</code>, <code>runs/week-1/log.jsonl</code> and git. Same source as <code>DELIVERABLES.md</code>",
+                2: "<code>data/handbook/</code>, <code>data/probes/</code>, <code>runs/week-2/access-test.json</code> and git",
+                3: "<code>runs/week-3/</code>, <code>docs/</code>, <code>AgentConfig</code>, <code>tests/test_week3_gate.py</code> and git" }[w];
+  $("#dmeta").innerHTML = d.snapshot
+    ? `Hosted copy: snapshot of ${src}, with the offline tests run, taken <code>${esc(d.snapshot.taken_at)}</code>
+       at commit <code>${esc(d.snapshot.commit)}</code>${d.snapshot.dirty ? " (with uncommitted changes)" : ""}.`
+    : `Computed now from ${src} (commit <code>${esc(d.commit)}</code>).`;
+  let h = "";
+  if (w === 2) h += `<div class="banner">Graded week-2 hand-in: <b>${esc(d.graded.name)}</b> ·
+    <a href="${esc(d.graded.url)}" target="_blank" rel="noopener">hosted demo</a> · ${esc(d.graded.repo)}.
+    The rows below are the Harbourline stand-in that week 3 builds on.</div>`;
+  h += `<h2>Definition of done</h2><div class="table-wrap"><table>
+    <tr><th></th><th>ID</th><th>Requirement</th><th>Evidence</th></tr>`;
+  for (const it of d.items) h += `<tr><td>${ICON[it.status]}</td><td>${esc(it.id)}</td>
+      <td>${esc(it.requirement)}</td><td>${md(it.evidence)}</td></tr>`;
+  h += `</table></div>`;
+  if (w === 1) h += week1Samples(d);
+  if (w === 2 && d.access_test) h += `<h2>Committed access test</h2>${accessHtml(d.access_test)}`;
+  if (w === 3) {
+    h += `<h2>Committed traces</h2><table><tr><th>Trace</th><th>Outcome</th><th>Recorded</th><th></th></tr>
+      ${d.traces.map((t) => `<tr><td><code>runs/week-3/${esc(t.name)}.json</code></td>
+        <td><span class="pill ${OUTCOME[t.outcome] ?? ""}">${esc(t.outcome)}</span></td><td>${esc(t.recorded_at)}</td>
+        <td><button class="btn ghost sm" data-trace="${esc(t.name)}">Replay</button></td></tr>`).join("")}</table>`;
+  }
+  $("#dbody").innerHTML = h;
+  $("#dbody").classList.remove("muted");
+  $("#dbody").querySelectorAll("button[data-trace]").forEach((b) => (b.onclick = () => {
+    show("replay"); $("#trace").value = b.dataset.trace; $("#play").onclick();
+  }));
+}
+function week1Samples(d) {
+  let h = `<h2>Committed outputs, email by email</h2>`;
+  for (const s of d.samples) {
+    const L = s.log || {}, i = s.intake;
+    const chk = s.check === "PASS" ? `<span class="pill ok">PASS</span>`
+      : s.check ? `<span class="pill bad">FAIL – ${esc(s.check.join("; "))}</span>` : "";
+    h += `<div class="card" style="margin:10px 0">
+      <div><b>${esc(s.email)}</b> ${chk}
+        <span class="pill">${esc(L.outcome)}</span><span class="pill">${esc(L.stop_condition)}</span></div>
+      <p class="stats">${L.model_calls} call(s) · ${L.input_tokens} in / ${L.output_tokens} out ·
+        ${L.latency_ms} ms · <code>${esc(L.prompt_file)}</code></p>
+      <div class="grid">
+        <div><label>Input (<code>data/emails/${esc(s.email)}</code>)</label><pre>${esc(s.input)}</pre></div>
+        <div><label>Output (<code>${esc(s.output_file)}</code>)</label>
+          ${i ? `<div><span class="pill">${esc(i.category)}</span><span class="pill">${esc(i.next_action)}</span>
+            <span class="pill">missing: ${i.missing_fields.length ? i.missing_fields.map(esc).join(", ") : "none"}</span>
+            <span class="pill">confidence ${esc(i.confidence)}</span></div>
+            <div class="msg">${msgHtml(i.customer_message)}</div>`
+            : `<p class="err">${esc(s.output_error)}</p>`}</div>
+      </div></div>`;
+  }
+  return h;
+}
+$("#dtests").onclick = () => loadDeliverables(true);
+
+getJSON("/api/info").then((i) => {
+  INFO = i;
+  $("#logout").classList.toggle("hidden", !i.gated);
+  $("#dtests").classList.toggle("hidden", !!i.deliverables_snapshot);
+}).catch(() => {});
+route();
+</script>
+</body>
+</html>

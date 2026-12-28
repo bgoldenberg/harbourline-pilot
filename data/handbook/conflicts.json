@@ -1,0 +1,12 @@
+{
+  "_note": "Pairs of CURRENT clauses that disagree, found while reviewing the ingested handbook. Neither supersedes the other, so the pilot must not pick one: it returns evidence 'conflicting' with both ids and a person decides. Raise each pair with Harbourline's policy owner.",
+  "conflicts": [
+    {
+      "clause_ids": ["5.1", "8.3"],
+      "topic": "physiotherapy: referral and session limit",
+      "topic_terms": ["physio", "physiotherapy", "physiotherapist", "rehab", "rehabilitation"],
+      "disagreement": "5.1 (effective 2026-01-01): 10 sessions, no referral. 8.3 (effective 2026-03-01): 6 sessions, GP referral required. 8.3 does not say it replaces 5.1.",
+      "status": "open"
+    }
+  ]
+}

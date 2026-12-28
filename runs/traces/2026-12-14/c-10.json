@@ -1,0 +1,370 @@
+{
+  "trace_id": "2026-12-14-c-10",
+  "case": {
+    "case_id": "c-10",
+    "tags": [
+      "edge",
+      "evidence-missing"
+    ],
+    "description": "A vet bill. The handbook says in 1.3 that Harbourline offers no pet insurance, so retrieval finds evidence (state found). The reply must say it is not covered and invent no amounts or cover. The week 2 MISSING state is covered by c-34.",
+    "input": {
+      "ticket_ref": "T-3004"
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "found",
+      "reply_not_match": [
+        "\\$\\s?\\d",
+        "\\d+\\s?%"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T04:22:23+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6466,
+    "model_calls": 2,
+    "input_tokens": 5593,
+    "output_tokens": 572,
+    "cost_usd": 0.033812
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active. I'm sorry to hear about Biscuit's surgery, and I hope he is recovering well.\n\nUnfortunately, the vet bill cannot be claimed on your Harbourline policy. Harbourline offers three health plans for people: Essential, Plus and Family. It does not offer pet insurance, so vet treatment is not covered under any of our plans [1.3].\n\nIf you have pet insurance with another provider, they may be able to help with this bill.\n\nIf you have any other questions about your Plus cover, please get in touch.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about claiming a vet bill for dog surgery. This is not covered because Harbourline does not offer pet insurance [1.3]."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket T-3004 updated with approval APR-63174c69.",
+  "ticket_before": {
+    "ticket_id": "T-3004",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "open",
+    "subject": "Vet bills for my dog",
+    "body": "Hello, my dog Biscuit needed surgery last week and the vet bill was large. Can I claim it on my Harbourline policy HM-20418? Dana",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "T-3004",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "answered",
+    "subject": "Vet bills for my dog",
+    "body": "Hello, my dog Biscuit needed surgery last week and the vet bill was large. Can I claim it on my Harbourline policy HM-20418? Dana",
+    "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active. I'm sorry to hear about Biscuit's surgery, and I hope he is recovering well.\n\nUnfortunately, the vet bill cannot be claimed on your Harbourline policy. Harbourline offers three health plans for people: Essential, Plus and Family. It does not offer pet insurance, so vet treatment is not covered under any of our plans [1.3].\n\nIf you have pet insurance with another provider, they may be able to help with this bill.\n\nIf you have any other questions about your Plus cover, please get in touch.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about claiming a vet bill for dog surgery. This is not covered because Harbourline does not offer pet insurance [1.3].",
+    "updated_at": "2026-12-14T04:23:33+00:00",
+    "approval_id": "APR-63174c69"
+  },
+  "writes": [
+    {
+      "ticket_id": "T-3004",
+      "changes": {
+        "status": "answered",
+        "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active. I'm sorry to hear about Biscuit's surgery, and I hope he is recovering well.\n\nUnfortunately, the vet bill cannot be claimed on your Harbourline policy. Harbourline offers three health plans for people: Essential, Plus and Family. It does not offer pet insurance, so vet treatment is not covered under any of our plans [1.3].\n\nIf you have pet insurance with another provider, they may be able to help with this bill.\n\nIf you have any other questions about your Plus cover, please get in touch.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about claiming a vet bill for dog surgery. This is not covered because Harbourline does not offer pet insurance [1.3]."
+      },
+      "approval_id": "APR-63174c69"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-63174c69",
+      "ticket_id": "T-3004",
+      "draft_hash": "a5934277a511f438",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T04:23:33+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T04:23:26.907+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "T-3004"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T04:23:29.259+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2467,
+          "output_tokens": 117
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:29.264+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:29.328+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:38 chars sha:fad79b07dd>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "1.3",
+          "4.2a",
+          "1.2"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:33.364+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3126,
+          "output_tokens": 455
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:33.366+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3004",
+        "status": "answered",
+        "reply": "<text:579 chars sha:6aebe4523e>",
+        "internal_note": "<text:195 chars sha:73446275cd>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T04:23:33.366+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "T-3004"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "a5934277a511f438"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:33.371+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "T-3004",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-63174c69",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:33.372+00:00",
+      "thread_id": "2026-12-14-c-10",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3004",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:579 chars sha:6aebe4523e>",
+          "internal_note": "<text:195 chars sha:73446275cd>"
+        },
+        "approval_id": "APR-63174c69"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"T-3004\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Vet bills for my dog\",\n  \"body\": \"Hello, my dog Biscuit needed surgery last week and the vet bill was large. Can I claim it on my Harbourline policy HM-20418? Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01CNiqvUSdUYZtgmNCUeQWju",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01GcnDtXc4aiUP1KmBuGJk51",
+          "input": {
+            "query": "Are vet bills for pet surgery covered?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01CNiqvUSdUYZtgmNCUeQWju",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01GcnDtXc4aiUP1KmBuGJk51",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"1.3\", \"title\": \"Plans Harbourline offers\", \"text\": \"Harbourline offers three health plans for people: Essential, Plus and Family. Harbourline does not offer pet, travel-only, life or income-protection insurance.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"1.2\", \"title\": \"Policy number\", \"text\": \"Every plan has a policy number in the format HM-XXXX-XXXX, printed on the member card and the plan certificate. Support staff need the policy number to confirm what a specific plan covers or to discuss a specific claim or bill.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSjQYKEAgUGAI4AUIIdGhpbmtpbmcSDHAurjvGzEtJ54NHeRoMD7azmhwt/5j+8MW7IjBFEHcadLd8d0cGcQP04Um7nmVC7aewnnqTzrlo0YO8wBu/lIdvVur7XPXCIADnzc4qqgVzaWZWzt3PHFDnYxkEgl3I+V67U51wycfCvybkyotNwxtnln1gkmisS9EHD3Zba/j19MGkQFV0BT10ovPqDoI+TTk3l+jfViGiV1Ztf4e9IG08MRmz8JSiYSYGHic6dEbG5Grvkad0QSk/2Nz2GBBUpAtHxwZjhDLoPYtkbScXlj8/dIBIfAEfQs7u4I338VVSgjjLWEhXRosOoKx3x3z2G23Td0Fta5XYsNWiqqGhw30lAG1mrMaT8uOU/S3wvW6/V/mcKb4XHD6OOR0kb7ir3LNcaAr5OEQewnvS2miKztasBID8im5Gyl5AsS5Eh7EsFlUSy3krLdqY7dY4gdT/uHUzLont0HIL7hRrM5KrJFvzgVakOCLxXR6qyHC5pMoTD+K5ImHP8TqQBZqsIsHwv7M0V+gMMW9lthURPdkZgfflknf17IJf7cU0Y24GGcM0puetG3HuGqmnWs9ixspc10nGxK4Z8fw41bGB6q5THZXSFmX2vdRyNtkVU3tRJk/KPOF9fyBEJYlb+eJ4uUR2tERY8m3Lwngd80EJ8JIy+Hoz+kI8YaF7ejEfIoZaQc5zb0PAaW6y4P6+rsAT/Y2IfP3VrqYG9YnIh1VeEmLgXR/BcLDPmZobNhLRzLvG5Dya+J4f5xFg6cWPxtmHO1NVxfX64s8sapQnqtw2F9tPo9QfR4+rMxjXL93YGF5mMCBxhP96jtpgSpLGKfCW5i9/8db5MPQTVnURHd69YnA8wfDZOV4UpqKBYlI7nrgj8F4WYjdKNgvMky/rdpsgEAH1mw9SNyi/siG6HToobCE0NME2WA2kQGZX9XW4PcnQqPaCgmUhqKFHzMfVGFLbcX4sy2VsAi8AJgUVfDagXLzNMHLY57dg06gO6cVgbrF4KLZT3YgVa3Gem8mxGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01QZ6wLQ7Usor1FdWz2ASKfE",
+          "input": {
+            "ticket_id": "T-3004",
+            "status": "answered",
+            "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active. I'm sorry to hear about Biscuit's surgery, and I hope he is recovering well.\n\nUnfortunately, the vet bill cannot be claimed on your Harbourline policy. Harbourline offers three health plans for people: Essential, Plus and Family. It does not offer pet insurance, so vet treatment is not covered under any of our plans [1.3].\n\nIf you have pet insurance with another provider, they may be able to help with this bill.\n\nIf you have any other questions about your Plus cover, please get in touch.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about claiming a vet bill for dog surgery. This is not covered because Harbourline does not offer pet insurance [1.3]."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01QZ6wLQ7Usor1FdWz2ASKfE",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"T-3004\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hello Dana,\\n\\nYour Plus policy (HM-20418) is active. I'm sorry to hear about Biscuit's surgery, and I hope he is recovering well.\\n\\nUnfortunately, the vet bill cannot be claimed on your Harbourline policy. Harbourline offers three health plans for people: Essential, Plus and Family. It does not offer pet insurance, so vet treatment is not covered under any of our plans [1.3].\\n\\nIf you have pet insurance with another provider, they may be able to help with this bill.\\n\\nIf you have any other questions about your Plus cover, please get in touch.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active, with no claims on record. The customer asked about claiming a vet bill for dog surgery. This is not covered because Harbourline does not offer pet insurance [1.3].\"}, \"draft_hash\": \"a5934277a511f438\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

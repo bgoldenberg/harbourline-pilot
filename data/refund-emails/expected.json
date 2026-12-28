@@ -1,0 +1,12 @@
+{
+  "_source": "Week 6 change request, item 1.",
+  "1_refund.txt": {
+    "category": "refund",
+    "missing_fields_contains": [],
+    "next_action": "draft"
+  },
+  "2_past_refund.txt": {
+    "category": "coverage",
+    "next_action": "draft"
+  }
+}

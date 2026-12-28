@@ -1,0 +1,9 @@
+{
+  "category": "coverage",
+  "missing_fields": [
+    "policy_number"
+  ],
+  "next_action": "ask",
+  "customer_message": "Hi Priya, thank you for your message. You're asking whether seeing a dermatologist next week would be covered, whether you need a referral, and you mention what you were told last year about specialists. Could you send us your policy number? We need it to look into those questions.",
+  "confidence": 0.95
+}

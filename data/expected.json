@@ -1,0 +1,8 @@
+{
+  "_source": "BUILD_SPEC section 9. Only the fields the table states are asserted.",
+  "1_priya.txt":     {"category": "coverage", "missing_fields_contains": ["policy_number"], "next_action": "ask"},
+  "2_billing.txt":   {"category": "billing", "next_action": "draft"},
+  "3_claim.txt":     {"category": "claim"},
+  "4_thanks.txt":    {"category": "other"},
+  "5_bilingual.txt": {"category": "coverage"}
+}

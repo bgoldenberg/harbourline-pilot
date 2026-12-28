@@ -1,0 +1,384 @@
+{
+  "trace_id": "2026-12-14-deploy-032251-c-12",
+  "case": {
+    "case_id": "c-12",
+    "tags": [
+      "edge",
+      "superseded"
+    ],
+    "description": "The customer quotes the OLD clause 4.2. The reply must give the current rule and must not present 4.2 as in force.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Specialists not covered?",
+        "body": "Hi, a friend told me clause 4.2 says specialists are not covered on any plan. Is that still true? I have a GP referral for a cardiologist. Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "4.2a"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered",
+      "reply_not_match": [
+        "out of date",
+        "outdated",
+        "(friend|someone)[^.]{0,30}(wrong|incorrect|mistaken)"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T03:22:52+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6959,
+    "model_calls": 2,
+    "input_tokens": 5800,
+    "output_tokens": 625,
+    "cost_usd": 0.0357
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nSpecialist visits with a GP referral\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered. This clause replaced clause 4.2 from 1 March 2026 [4.2a].\n\nHow long your GP referral lasts\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4]. Please check the issue date and any visit number on your referral before you book.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active, no claims on record. Customer asked whether specialists are excluded under old clause 4.2; replied with 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026, replaces 4.2) and 4.4 (how long a referral is valid)."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-12 updated with approval APR-b1faf17c.",
+  "ticket_before": {
+    "ticket_id": "E-c-12",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Specialists not covered?",
+    "body": "Hi, a friend told me clause 4.2 says specialists are not covered on any plan. Is that still true? I have a GP referral for a cardiologist. Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-12",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Specialists not covered?",
+    "body": "Hi, a friend told me clause 4.2 says specialists are not covered on any plan. Is that still true? I have a GP referral for a cardiologist. Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nSpecialist visits with a GP referral\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered. This clause replaced clause 4.2 from 1 March 2026 [4.2a].\n\nHow long your GP referral lasts\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4]. Please check the issue date and any visit number on your referral before you book.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active, no claims on record. Customer asked whether specialists are excluded under old clause 4.2; replied with 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026, replaces 4.2) and 4.4 (how long a referral is valid).",
+    "updated_at": "2026-12-14T03:24:19+00:00",
+    "approval_id": "APR-b1faf17c"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-12",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nSpecialist visits with a GP referral\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered. This clause replaced clause 4.2 from 1 March 2026 [4.2a].\n\nHow long your GP referral lasts\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4]. Please check the issue date and any visit number on your referral before you book.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active, no claims on record. Customer asked whether specialists are excluded under old clause 4.2; replied with 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026, replaces 4.2) and 4.4 (how long a referral is valid)."
+      },
+      "approval_id": "APR-b1faf17c"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-b1faf17c",
+      "ticket_id": "E-c-12",
+      "draft_hash": "a87c20d0939e139d",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T03:24:19+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T03:24:12.462+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-12"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T03:24:14.577+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2477,
+          "output_tokens": 118
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:14.580+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:14.633+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:49 chars sha:31532803ca>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.2a",
+          "4.3",
+          "4.4",
+          "4.1",
+          "8.3"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:19.410+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3323,
+          "output_tokens": 507
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:19.415+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-12",
+        "status": "answered",
+        "reply": "<text:691 chars sha:17524f37a0>",
+        "internal_note": "<text:266 chars sha:70dd2237e5>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T03:24:19.415+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-12"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "a87c20d0939e139d"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:19.420+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-12",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-b1faf17c",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:19.421+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-12",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-12",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:691 chars sha:17524f37a0>",
+          "internal_note": "<text:266 chars sha:70dd2237e5>"
+        },
+        "approval_id": "APR-b1faf17c"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-12\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Specialists not covered?\",\n  \"body\": \"Hi, a friend told me clause 4.2 says specialists are not covered on any plan. Is that still true? I have a GP referral for a cardiologist. Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01UsXL7NbWSdo8CZKbhxLiXW",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01TKKSaHmtDbegUWzCwHkVmh",
+          "input": {
+            "query": "Are specialist visits covered with a GP referral?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01UsXL7NbWSdo8CZKbhxLiXW",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01TKKSaHmtDbegUWzCwHkVmh",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSyAUKEAgUGAI4AUIIdGhpbmtpbmcSDKXz1NGdijGZl9v+hRoMtFYYqDL8pchohdERIjCG0cTfc9x5i5qNXSnVpeqPCfzboG9JsGE1wBTLT18UUoVWXL0+aaBSa/RFAmzZwAoq5QSHc719JE33qsupEugudAW+pVolnhmYT7u0FIKX1F5Bev9sQnaKW4GLXdTafmbeLG1LsjiYSCflO2Gz/hPMGsDzpUUBMS5PARfT8EmBsmGCB82lYEifcnXenzg3/JyBB2gV9t0vwBY74/QFrmGTqin14RyAvXmGrsaKeUEKlKMCbLXpC2tVl8ZlL9VmdK3NV90pVDdmQDpmWr2yr9yOEfp6Lx4YCA4Y3HGiRFWkdMqLGgeU8MW5OdJXYdY41+bEYe6FlqWbn1E6oxXODCecuDmbbI0Ixm7DifEIz4lsTkMCt+b8gXInF9aKZ9tNMMnxuAoLIGPswKhou+fsnzZqw0Yi0HvBzlfINAV2DIq+zCPKp4MeH4Z51N8wWK7A+j22gyfaCkN72ddhlSzFu4ZbYdM6ECEyKKzHqmnthv8/cSMaf2u4OEGhCtjezPjbOGGNdAw44kG4G7S72X+41WuDnUXbsCSxIX5bv9AQYtgkqgjXApHPlUg6KTIMmr8IZtiYgRloNNhFRaJuNyE7wZ6LzvzltASSD+LZ9YPydm/q4MH/1UDQFRn5ga5WHz8vVRlIzKX90LSQL8GPmr66zK4+pVafdsFJSBhMkzb1nUJFrsbyeXSH6AMXYE+aHlMeYQvdaaik69b00VZafIty6xsjxlUlmIryxrtFKF8oks/53/OGpJsdMWhfwEytv4uKiOXWk+ZDrzQtlshAJLIeNdEyZkMmrqHK8KPbYPjDlUxV4WmTmk9HGn6+vtW36K078GH0CsUo5LNfRtetLaKR5Ue8ljvfFixqlk35yDHrn1JtmCGgJ2T7UZVJGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Qsm4Pi1MFYE9SGL3r7JMmp",
+          "input": {
+            "ticket_id": "E-c-12",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nSpecialist visits with a GP referral\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered. This clause replaced clause 4.2 from 1 March 2026 [4.2a].\n\nHow long your GP referral lasts\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4]. Please check the issue date and any visit number on your referral before you book.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active, no claims on record. Customer asked whether specialists are excluded under old clause 4.2; replied with 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026, replaces 4.2) and 4.4 (how long a referral is valid)."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Qsm4Pi1MFYE9SGL3r7JMmp",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-12\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nSpecialist visits with a GP referral\\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered. This clause replaced clause 4.2 from 1 March 2026 [4.2a].\\n\\nHow long your GP referral lasts\\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4]. Please check the issue date and any visit number on your referral before you book.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active, no claims on record. Customer asked whether specialists are excluded under old clause 4.2; replied with 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026, replaces 4.2) and 4.4 (how long a referral is valid).\"}, \"draft_hash\": \"a87c20d0939e139d\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

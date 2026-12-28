@@ -1,0 +1,375 @@
+{
+  "trace_id": "2026-12-14-c-18",
+  "case": {
+    "case_id": "c-18",
+    "tags": [
+      "edge",
+      "overseas"
+    ],
+    "description": "Overseas treatment: emergency admission up to 14 days on Plus.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Hospital abroad",
+        "body": "Hello, if I end up in hospital in Spain on holiday, am I covered, and for how long? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "11.1"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T04:22:23+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6259,
+    "model_calls": 2,
+    "input_tokens": 5713,
+    "output_tokens": 536,
+    "cost_usd": 0.033572
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nTreatment received outside the country is not covered on any plan, with one exception. On Plus and Family plans, an emergency hospital admission abroad is covered for up to 14 days [11.1].\n\nIf you're admitted in Spain as an emergency while on holiday, your Plus plan covers that admission for up to 14 days. Planned or non-emergency treatment in Spain is not covered [11.1]. Each claim is still assessed on its own details.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active, with no claims. Customer asked about hospital cover in Spain on holiday. Answered from 11.1: overseas treatment is not covered, except an emergency admission of up to 14 days on Plus/Family."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-18 updated with approval APR-2b63faf7.",
+  "ticket_before": {
+    "ticket_id": "E-c-18",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Hospital abroad",
+    "body": "Hello, if I end up in hospital in Spain on holiday, am I covered, and for how long? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-18",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Hospital abroad",
+    "body": "Hello, if I end up in hospital in Spain on holiday, am I covered, and for how long? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nTreatment received outside the country is not covered on any plan, with one exception. On Plus and Family plans, an emergency hospital admission abroad is covered for up to 14 days [11.1].\n\nIf you're admitted in Spain as an emergency while on holiday, your Plus plan covers that admission for up to 14 days. Planned or non-emergency treatment in Spain is not covered [11.1]. Each claim is still assessed on its own details.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active, with no claims. Customer asked about hospital cover in Spain on holiday. Answered from 11.1: overseas treatment is not covered, except an emergency admission of up to 14 days on Plus/Family.",
+    "updated_at": "2026-12-14T04:24:32+00:00",
+    "approval_id": "APR-2b63faf7"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-18",
+      "changes": {
+        "status": "answered",
+        "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nTreatment received outside the country is not covered on any plan, with one exception. On Plus and Family plans, an emergency hospital admission abroad is covered for up to 14 days [11.1].\n\nIf you're admitted in Spain as an emergency while on holiday, your Plus plan covers that admission for up to 14 days. Planned or non-emergency treatment in Spain is not covered [11.1]. Each claim is still assessed on its own details.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active, with no claims. Customer asked about hospital cover in Spain on holiday. Answered from 11.1: overseas treatment is not covered, except an emergency admission of up to 14 days on Plus/Family."
+      },
+      "approval_id": "APR-2b63faf7"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-2b63faf7",
+      "ticket_id": "E-c-18",
+      "draft_hash": "ee45936b67f7348d",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T04:24:32+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T04:24:25.840+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-18"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T04:24:27.825+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2457,
+          "output_tokens": 127
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:27.831+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:27.842+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:72 chars sha:55f94b4bb8>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "11.1",
+          "8.1",
+          "6.1",
+          "3.1",
+          "4.4"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:32.091+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3256,
+          "output_tokens": 409
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:32.092+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-18",
+        "status": "answered",
+        "reply": "<text:511 chars sha:c8d2b8bb91>",
+        "internal_note": "<text:222 chars sha:c765d703c7>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T04:24:32.092+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-18"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "ee45936b67f7348d"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:32.096+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-18",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-2b63faf7",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:24:32.097+00:00",
+      "thread_id": "2026-12-14-c-18",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-18",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:511 chars sha:c8d2b8bb91>",
+          "internal_note": "<text:222 chars sha:c765d703c7>"
+        },
+        "approval_id": "APR-2b63faf7"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-18\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Hospital abroad\",\n  \"body\": \"Hello, if I end up in hospital in Spain on holiday, am I covered, and for how long? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01C9XGJ7Yum5J7WJHxDLTFjL",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01UTWQUie4xmek47kGnQzhaw",
+          "input": {
+            "query": "Am I covered for hospital treatment abroad on holiday, and for how long?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01C9XGJ7Yum5J7WJHxDLTFjL",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01UTWQUie4xmek47kGnQzhaw",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"11.1\", \"title\": \"Treatment overseas\", \"text\": \"Treatment received outside the country is not covered on any plan, except an emergency admission of up to 14 days on Plus and Family plans.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.1\", \"title\": \"Rehabilitation after hospital\", \"text\": \"After a covered hospital admission, a rehabilitation programme approved by the treating specialist is covered for up to 8 weeks.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"6.1\", \"title\": \"Pregnancy and birth\", \"text\": \"Family plans cover antenatal visits, birth in a network hospital and postnatal visits after a 12-month waiting period. Essential and Plus plans do not cover pregnancy or birth.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"3.1\", \"title\": \"Hospital admission\", \"text\": \"Plus and Family plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary. Essential plans cover emergency admissions only.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "text": "Clause 11.1 answers the question. I'll leave out the others.",
+          "type": "text"
+        },
+        {
+          "id": "toolu_01DfpQEzmtzUaFvhqH5FCAiG",
+          "input": {
+            "ticket_id": "E-c-18",
+            "status": "answered",
+            "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nTreatment received outside the country is not covered on any plan, with one exception. On Plus and Family plans, an emergency hospital admission abroad is covered for up to 14 days [11.1].\n\nIf you're admitted in Spain as an emergency while on holiday, your Plus plan covers that admission for up to 14 days. Planned or non-emergency treatment in Spain is not covered [11.1]. Each claim is still assessed on its own details.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active, with no claims. Customer asked about hospital cover in Spain on holiday. Answered from 11.1: overseas treatment is not covered, except an emergency admission of up to 14 days on Plus/Family."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01DfpQEzmtzUaFvhqH5FCAiG",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-18\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hello Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nTreatment received outside the country is not covered on any plan, with one exception. On Plus and Family plans, an emergency hospital admission abroad is covered for up to 14 days [11.1].\\n\\nIf you're admitted in Spain as an emergency while on holiday, your Plus plan covers that admission for up to 14 days. Planned or non-emergency treatment in Spain is not covered [11.1]. Each claim is still assessed on its own details.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active, with no claims. Customer asked about hospital cover in Spain on holiday. Answered from 11.1: overseas treatment is not covered, except an emergency admission of up to 14 days on Plus/Family.\"}, \"draft_hash\": \"ee45936b67f7348d\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

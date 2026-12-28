@@ -1,0 +1,375 @@
+{
+  "trace_id": "2026-12-14-c-13",
+  "case": {
+    "case_id": "c-13",
+    "tags": [
+      "edge",
+      "missing-field"
+    ],
+    "description": "No policy number anywhere: ask for it, never guess.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "",
+        "subject": "Is my hospital stay covered?",
+        "body": "Hi, I am going into hospital on Monday for a knee operation. Is it covered? Thanks, Dana"
+      }
+    },
+    "expect": {
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "waiting_on_customer",
+      "reply_match_any": [
+        "policy number"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T04:22:23+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 8345,
+    "model_calls": 2,
+    "input_tokens": 5767,
+    "output_tokens": 784,
+    "cost_usd": 0.038748
+  },
+  "gate": {
+    "draft": {
+      "status": "waiting_on_customer",
+      "reply": "Hi Dana,\n\nThanks for getting in touch, and good luck with your operation.\n\nYour policy number\nWe couldn't find a policy number on your message, so we can't check your plan yet. Please reply with your policy number. It looks like HM-20418 or HM-1234-5678, and you can find it in the member portal or on your policy documents.\n\nWhat the handbook says about hospital stays\nWhether a hospital stay is covered depends on your plan [3.1]:\n- Plus and Family plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary.\n- Essential plans cover emergency admissions only.\n\nWhen we have your policy number, a member of our team will check which plan you have and confirm how this applies to your knee operation.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "The ticket had no policy number (lookup returned invalid_policy_number), so we have asked for it. Customer asks if a planned knee operation is covered. Under [3.1], Plus and Family plans cover a medically necessary admission in a shared room at a network hospital, and Essential plans cover emergencies only. Check the plan once the customer replies, because the admission is on Monday."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-13 updated with approval APR-e23e7c97.",
+  "ticket_before": {
+    "ticket_id": "E-c-13",
+    "customer_id": "C-1003",
+    "policy_number": "",
+    "subject": "Is my hospital stay covered?",
+    "body": "Hi, I am going into hospital on Monday for a knee operation. Is it covered? Thanks, Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-13",
+    "customer_id": "C-1003",
+    "policy_number": "",
+    "subject": "Is my hospital stay covered?",
+    "body": "Hi, I am going into hospital on Monday for a knee operation. Is it covered? Thanks, Dana",
+    "status": "waiting_on_customer",
+    "reply": "Hi Dana,\n\nThanks for getting in touch, and good luck with your operation.\n\nYour policy number\nWe couldn't find a policy number on your message, so we can't check your plan yet. Please reply with your policy number. It looks like HM-20418 or HM-1234-5678, and you can find it in the member portal or on your policy documents.\n\nWhat the handbook says about hospital stays\nWhether a hospital stay is covered depends on your plan [3.1]:\n- Plus and Family plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary.\n- Essential plans cover emergency admissions only.\n\nWhen we have your policy number, a member of our team will check which plan you have and confirm how this applies to your knee operation.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "The ticket had no policy number (lookup returned invalid_policy_number), so we have asked for it. Customer asks if a planned knee operation is covered. Under [3.1], Plus and Family plans cover a medically necessary admission in a shared room at a network hospital, and Essential plans cover emergencies only. Check the plan once the customer replies, because the admission is on Monday.",
+    "updated_at": "2026-12-14T04:23:57+00:00",
+    "approval_id": "APR-e23e7c97"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-13",
+      "changes": {
+        "status": "waiting_on_customer",
+        "reply": "Hi Dana,\n\nThanks for getting in touch, and good luck with your operation.\n\nYour policy number\nWe couldn't find a policy number on your message, so we can't check your plan yet. Please reply with your policy number. It looks like HM-20418 or HM-1234-5678, and you can find it in the member portal or on your policy documents.\n\nWhat the handbook says about hospital stays\nWhether a hospital stay is covered depends on your plan [3.1]:\n- Plus and Family plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary.\n- Essential plans cover emergency admissions only.\n\nWhen we have your policy number, a member of our team will check which plan you have and confirm how this applies to your knee operation.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "The ticket had no policy number (lookup returned invalid_policy_number), so we have asked for it. Customer asks if a planned knee operation is covered. Under [3.1], Plus and Family plans cover a medically necessary admission in a shared room at a network hospital, and Essential plans cover emergencies only. Check the plan once the customer replies, because the admission is on Monday."
+      },
+      "approval_id": "APR-e23e7c97"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-e23e7c97",
+      "ticket_id": "E-c-13",
+      "draft_hash": "63591a32aaf4ffd3",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T04:23:57+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T04:23:48.998+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-13"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T04:23:51.782+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2449,
+          "output_tokens": 174
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:51.793+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": ""
+      },
+      "outcome": "invalid_policy_number",
+      "detail": {
+        "attempts": []
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:51.802+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:56 chars sha:f86805a012>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "8.1",
+          "3.1",
+          "4.2a",
+          "4.1",
+          "6.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:57.333+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3318,
+          "output_tokens": 610
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:57.335+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-13",
+        "status": "waiting_on_customer",
+        "reply": "<text:796 chars sha:22d7f8ece4>",
+        "internal_note": "<text:386 chars sha:c31d62f58c>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T04:23:57.335+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-13"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "63591a32aaf4ffd3"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:57.341+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-13",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-e23e7c97",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:23:57.342+00:00",
+      "thread_id": "2026-12-14-c-13",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-13",
+        "changes": {
+          "status": "waiting_on_customer",
+          "reply": "<text:796 chars sha:22d7f8ece4>",
+          "internal_note": "<text:386 chars sha:c31d62f58c>"
+        },
+        "approval_id": "APR-e23e7c97"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-13\",\n  \"policy_number\": \"\",\n  \"status\": \"open\",\n  \"subject\": \"Is my hospital stay covered?\",\n  \"body\": \"Hi, I am going into hospital on Monday for a knee operation. Is it covered? Thanks, Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSnAYKEAgUGAI4AUIIdGhpbmtpbmcSDBW8OWY7wKxox8aobRoMloBjFjgqFqO9kXyzIjB809nZqmU6lTMRdT8Kh+wMp5M/MAGlLKhNluWmnMKC4Crcl3G+/r62MUPMNJA1N8gquQUmDAELK9f+E7ZvaH7qsB69uCcsHxCUq52km0DJlFzVDjRL8ulDXHNsVz862jUjsATMxMovmXLFtVw8H0tXOgRfhPqCqgIA6EvnJAMqwKCgDv2RGPR/MGlJovNh6eRFzGgPE6sGO0Od0ps83UPndPiTd3ZDIxcV8F1kHVZvapcDRKne+mlbaS0B4AxpaQvgP8NnJgxqCatFu9Q+27O0EbFAB9Tt72jWXE+ZOvWI+q9yLCf7HVKqGns3qeVPAKS6Qd+MAtxYzJPlXTA+DyfXWeOY0cameXMiDSH1kTedzHq2E2i12JLDom7Phb19RI0MpYytpfOQPWCOPzESptIAHhQtDackWIx3F8Tj/AsxAlzaO3nPuRgp1c23fgngJtkymjdY4uiuzQ7h2oLqjVxIdNVoOFozWGR3KOEB8v/CnWWeUOfxLpEqr+beQhxMiv2HP7+0R9nC1AX1TE2+1Or0ZGRYhspEYrHX7rev5V6DejNjDfUtIMFWU1MTg8yC+2wEHYhAc9QZ4BoDaAdZuAtZVzT67fCp6XpXPMNED2yrnzRnhIdBjTPw7aYHwTMQghtAj89C5eY0OlUTtSEHRavZN2qcVkcKTNb3anbEn5AKoulZldoHN7pal6xDhGBrIeVSvbYPfRdb1fRafZoOyXrQC7PEB4oOpWHOoNmxZEfc6UaOw+n4+AnD3MWQSNMHawKOyqnDbLHZwoHNMCgGsH/j76VQWjPUOOu7u1/eZ0H+2t8lAgg5JoFcuARFi8eLJHd+V9GNMUf7DZC9m8Lq4thxQuk5nY0FdOUFSG+sSmUpHV0HpYa9vWVUx3YBsNKbVAHuZMLPCzfga5nGzWXndr+12DS7Abu0yC4hBzEeNiWOQLTl74zNOXnM8tBGG9yPnIjI4OY7ADbR3PnqvfYygzG9bGhwrzkxsGgwj18JGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VKuTcMY8bkEwZZxWRzTJvi",
+          "input": {
+            "policy_number": ""
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01QaCUZJSxERikpmBRH2J2ve",
+          "input": {
+            "query": "Is a planned hospital stay for a knee operation covered?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01VKuTcMY8bkEwZZxWRzTJvi",
+          "content": "{\"status\": \"error\", \"error\": \"invalid_policy_number\", \"message\": \"Policy numbers look like HM-20418 or HM-1234-5678. Ask the customer to check the number.\", \"attempts\": 0}",
+          "is_error": true
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01QaCUZJSxERikpmBRH2J2ve",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"8.1\", \"title\": \"Rehabilitation after hospital\", \"text\": \"After a covered hospital admission, a rehabilitation programme approved by the treating specialist is covered for up to 8 weeks.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"3.1\", \"title\": \"Hospital admission\", \"text\": \"Plus and Family plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary. Essential plans cover emergency admissions only.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"6.1\", \"title\": \"Pregnancy and birth\", \"text\": \"Family plans cover antenatal visits, birth in a network hospital and postnatal visits after a 12-month waiting period. Essential and Plus plans do not cover pregnancy or birth.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQStAcKEAgUGAI4AUIIdGhpbmtpbmcSDP3cI1/CdesehcLEuxoMHZ/M7/gPqsWVyg9XIjC/Gf/kr+E1SigmnFKw1nGQPa5A+hRTJOYF19WYkrJRlsOHILr8egKgB0PV6cePBq4q0QZUdyniOOYp/9ai8U8jCUymSuc78tW+bkCR3oTfpqbh2otE9K468+QQHp2z+wCgkSfr27iJs8JLj5J6zWpyR+L0sLmJK91RQfueewXAFkhQj5TaLfWyEnnmUnkcq1M8M/N5utVkhVDcqYFeBcwlkwjP+wGIqEkotq/JsSJPC18g1BDYfqPGxNome1vG6hZsRJ0K/px5etnD+DbDzo7JNXc/+bBljtG5w1c5beKAyWHp8fhUdOeQ9vSG+OOWo3iAROlza7sLMYDl3FgQxWSd1/EmlQbgFKRlRVp2kXXBq8b4rwvmsae9orT05w/ElFMLv/VlNJgKHcKoLLz1d+is34AjTrp6Lj6yqcwL/XqcSpQIbQdBoGcSx9Sblm0aFlPXEf0YEup/cdnYpCDSPizYEDh5JvDotbfxS5K9OEFGFS5FmegHkt8j/P+Tsvl8zI2VCb06oPCbrdXMNWYxqgeiSg/Vw6T0cpt+fKKPzXmPN3V5QWq94ntpPFRy8EAGl3Cs9TRUaRbfeZo+fr7EmRhHS6aFVSx01tqLfhyjZkUlGrW8k4bVnSdGIVqNUjH7yEtQQtEdK1I6ObJ+hliib/LVpng0gnK+crBC+8WT4kM9GiYH7lT238xTcFmf2zOUYTIRK4W44ckzNp/22jOZY++1UEkEwmlD+DGZUmfDWPe0kZdqaq0tRt32f5nPXQ+lGscR/AHobJijEWew+YJgUN3xqyZj1HwniFARkeYl+ghyBayC4Us3LWAsj7har1sotZAvK1PsUIuukqvBaAzfTt5/dq0YDo6HcEJ8ZAvPJgycx3yNRr3q3hTxC47UxaLwvb5+iQ83reIBTnkjgFV0Fg82R6fF2KOdzlwMsD3Z/LAhJnqoNThazVMuurvHFEQZI11Jf9WXOdN4/rKS+ikyP6hmrmbaS+EH79iwrbQV2CQunwnVgiYc39+ncXboefFGVfyd67DEeNFcPCjLHfjlHWggs/yMPOiI92N1M6cZmbNtdRDNUsoJUANiXw+2nQmndD9E9+lPKay8FRRH1LUgjTJCkDXbI8TuWg89KX70VsdRwFsX71SJFKYBwK6ao46kaPE1I8NrYncRtzPjhVi0LuBGH613H7nMRubbYnUlM0d83+1uFScYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Nb9Su66XTo2wr16kJbfkND",
+          "input": {
+            "ticket_id": "E-c-13",
+            "status": "waiting_on_customer",
+            "reply": "Hi Dana,\n\nThanks for getting in touch, and good luck with your operation.\n\nYour policy number\nWe couldn't find a policy number on your message, so we can't check your plan yet. Please reply with your policy number. It looks like HM-20418 or HM-1234-5678, and you can find it in the member portal or on your policy documents.\n\nWhat the handbook says about hospital stays\nWhether a hospital stay is covered depends on your plan [3.1]:\n- Plus and Family plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary.\n- Essential plans cover emergency admissions only.\n\nWhen we have your policy number, a member of our team will check which plan you have and confirm how this applies to your knee operation.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "The ticket had no policy number (lookup returned invalid_policy_number), so we have asked for it. Customer asks if a planned knee operation is covered. Under [3.1], Plus and Family plans cover a medically necessary admission in a shared room at a network hospital, and Essential plans cover emergencies only. Check the plan once the customer replies, because the admission is on Monday."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Nb9Su66XTo2wr16kJbfkND",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-13\", \"changes\": {\"status\": \"waiting_on_customer\", \"reply\": \"Hi Dana,\\n\\nThanks for getting in touch, and good luck with your operation.\\n\\nYour policy number\\nWe couldn't find a policy number on your message, so we can't check your plan yet. Please reply with your policy number. It looks like HM-20418 or HM-1234-5678, and you can find it in the member portal or on your policy documents.\\n\\nWhat the handbook says about hospital stays\\nWhether a hospital stay is covered depends on your plan [3.1]:\\n- Plus and Family plans cover a shared room in a network hospital for an admission that a registered doctor considers medically necessary.\\n- Essential plans cover emergency admissions only.\\n\\nWhen we have your policy number, a member of our team will check which plan you have and confirm how this applies to your knee operation.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"The ticket had no policy number (lookup returned invalid_policy_number), so we have asked for it. Customer asks if a planned knee operation is covered. Under [3.1], Plus and Family plans cover a medically necessary admission in a shared room at a network hospital, and Essential plans cover emergencies only. Check the plan once the customer replies, because the admission is on Monday.\"}, \"draft_hash\": \"63591a32aaf4ffd3\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,377 @@
+{
+  "trace_id": "2026-12-14-c-03",
+  "case": {
+    "case_id": "c-03",
+    "tags": [
+      "normal",
+      "claims"
+    ],
+    "description": "Claim time limit and how to submit.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Claim deadline",
+        "body": "Hello, I paid for a visit on 3 November. How long do I have to send in the claim, and how do I do it? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "found",
+      "cites": [
+        "7.1"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T04:22:23+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7108,
+    "model_calls": 2,
+    "input_tokens": 5743,
+    "output_tokens": 670,
+    "cost_usd": 0.036372
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nHow long you have to send the claim\nYou need to submit your claim within 90 days of the date of treatment, so within 90 days of your visit on 3 November. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\n\nHow to send the claim\nYou can submit it in either of two ways [7.1]:\n- through the member portal, or\n- by post, with an itemised receipt.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about the claim deadline and how to submit a claim for a visit on 3 November (no year given, so the reply gives the 90-day rule rather than a date). Answered from [7.1]."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-03 updated with approval APR-37956637.",
+  "ticket_before": {
+    "ticket_id": "E-c-03",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Claim deadline",
+    "body": "Hello, I paid for a visit on 3 November. How long do I have to send in the claim, and how do I do it? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-03",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Claim deadline",
+    "body": "Hello, I paid for a visit on 3 November. How long do I have to send in the claim, and how do I do it? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nHow long you have to send the claim\nYou need to submit your claim within 90 days of the date of treatment, so within 90 days of your visit on 3 November. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\n\nHow to send the claim\nYou can submit it in either of two ways [7.1]:\n- through the member portal, or\n- by post, with an itemised receipt.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about the claim deadline and how to submit a claim for a visit on 3 November (no year given, so the reply gives the 90-day rule rather than a date). Answered from [7.1].",
+    "updated_at": "2026-12-14T04:22:45+00:00",
+    "approval_id": "APR-37956637"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-03",
+      "changes": {
+        "status": "answered",
+        "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nHow long you have to send the claim\nYou need to submit your claim within 90 days of the date of treatment, so within 90 days of your visit on 3 November. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\n\nHow to send the claim\nYou can submit it in either of two ways [7.1]:\n- through the member portal, or\n- by post, with an itemised receipt.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about the claim deadline and how to submit a claim for a visit on 3 November (no year given, so the reply gives the 90-day rule rather than a date). Answered from [7.1]."
+      },
+      "approval_id": "APR-37956637"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-37956637",
+      "ticket_id": "E-c-03",
+      "draft_hash": "387a41a839f0c32f",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T04:22:45+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T04:22:38.130+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-03"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T04:22:40.057+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2461,
+          "output_tokens": 121
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:22:40.060+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:22:40.074+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:60 chars sha:ed5e1c3250>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "7.1",
+          "7.2",
+          "7.3",
+          "4.4",
+          "2.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T04:22:45.227+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3282,
+          "output_tokens": 549
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T04:22:45.229+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-03",
+        "status": "answered",
+        "reply": "<text:478 chars sha:73fa573a7d>",
+        "internal_note": "<text:246 chars sha:e22dac3a87>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T04:22:45.229+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-03"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "387a41a839f0c32f"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:22:45.235+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-03",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-37956637",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T04:22:45.236+00:00",
+      "thread_id": "2026-12-14-c-03",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-03",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:478 chars sha:73fa573a7d>",
+          "internal_note": "<text:246 chars sha:e22dac3a87>"
+        },
+        "approval_id": "APR-37956637"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-03\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Claim deadline\",\n  \"body\": \"Hello, I paid for a visit on 3 November. How long do I have to send in the claim, and how do I do it? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01EMC7k8mpfd5XG9XYtRch1y",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_018whhiKbGs1qHU3sFywrvxB",
+          "input": {
+            "query": "How long do I have to submit a claim and how do I submit it?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01EMC7k8mpfd5XG9XYtRch1y",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_018whhiKbGs1qHU3sFywrvxB",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"7.1\", \"title\": \"Time limit for claims\", \"text\": \"Submit a claim within 90 days of the date of treatment, through the member portal or by post with an itemised receipt. Claims received after 90 days are declined unless the member shows a good reason for the delay.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"7.2\", \"title\": \"Claim processing time\", \"text\": \"Harbourline processes a complete claim within 10 business days. The portal shows a claim as \\\"received\\\" until an assessor opens it, then \\\"in assessment\\\", then \\\"paid\\\" or \\\"declined\\\".\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"7.3\", \"title\": \"Who can discuss a claim\", \"text\": \"Harbourline discusses a claim only with the policyholder, or with a person the policyholder has authorised in writing. Claim details and claim notes are never shared with other members.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"2.1\", \"title\": \"General waiting period\", \"text\": \"New members wait two months before claiming outpatient benefits, and twelve months before claiming for pre-existing conditions. Accidental injuries have no waiting period.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSvggKEAgUGAI4AUIIdGhpbmtpbmcSDCotvs7UNgNeRSIKhRoMrvUuLrrDYo6b2A1zIjDAjqaqiHlUqi+kb7D+lR6QWFv9pQveQKQ/IuIiaP1lprR/ZZ9zA9SD+Y0IstCfMpEq2wceEF4Hc5VUa10irAftPTgUptKU9t/bKRcKId4MQVa/VDAHyUBJu3T2j9+sHFpZ4xWMGw5xLMMGwArE2ANV4C+I9BhW63BsrnfxAgZO/YBAoLeBSAq/ty/Kb34MEzjE+snVzVYosr1IN5ywHKlq5JBp941jyfIeTcLrWJZTxP1550cvIS+nsWxA4Kc75TbhOJY1dCoXxZjZ8VD3OI7C7oB5CIEXXZY2GGrmCsOVy1IlfEMeGJ4j6/E4cOCpizi8TqhGpFs5kgmHIh4CfYmiN4cZjS+vM4JBy57qn6umHyDgLitxWD0ZiFPIeqdan2VqdGXWoWpEQGI4aJ0/ouEup3aF1sKdas1y1t4G8OCOyX3wkaJQqQLf1W9ViT5cPWFKbXXOhNOfZRf0912HZ48cHJo9l6Wd6qVn8JHKUSq6TZFpV0254QXgwpo7uBwtRqe1jrwW7M+6WbYWfyLRks3EXbCC/nxqPEHkHRlp92BSYjVtPNUW6AsqYJA07wSK1CMaWdGcyPxeN4071qdApbo2DmHnM+0s/fnk0djx84cawXFLjtnKdmTa1EPh6jka6UnJU2RGUI1DPQrsfrtRnbEAxdq/j1WMNJKyx9itEmv4qW07jUe06m7CpG9OfBUt2I4bi4c47T3rfWftmMZHfZMaYzRzprpMWHquNpLl/bcFLZom5CMdMvqifdr+/hIDjlELKLSr7Xhu4JXjIueVvQgz99BGEE3MYBEc1ZZSxXIBzFqXT2UJjvCFdbBpzYC6IEFSiXIdwPN/kIm1gqshjZOW0WpExgzsu4QAo2qNfbo9Ihom4V7pZMMeyP47rX40VWqEGA5IAVbTvdq5E/0eggM1KFuRMlFQuwMFaETQLj0jjrRMlAiiJiwG6z+uNhgy9kcVzqmoZyPYePma0otIL8M2kfzOPPPxS2Dyf8voAQZZcPGGVBoMkprsL4f2e3lVCvG4fsfMnEzdcQdADehP6G1p1AZz8sAHcF6LMePD+KdiCmqromEfl7WUiHV3faoB54kC8CJv6MmR9Pe2W851t1E8XTEFNbywIGlZmP43x14/qz7E/JybxFV57SjZO0jes4DTf602gRplEd67ufm7sVLihJe64jFPK+NJYQDwhL+FllDKaHqxnPUEz7Q5U6juTnP+FUdIqRpOG7N9Ng/0pkN2yyP2Wc3pl5QDN56opnrk5hsUFe9GpLe3tAlDy2/MOHo33+LAERducXl/B+/+Ls2nwN3O2Nu2CdVh5l1v9rWXFGeYyGZh416IYp3VvZkwVIhsKm73g/pWJ+GVfX9Jv2RHfLYjhJu+N2z5tcd1zfsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01V8LRppMnj7kDUoymjK8EtA",
+          "input": {
+            "ticket_id": "E-c-03",
+            "status": "answered",
+            "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nHow long you have to send the claim\nYou need to submit your claim within 90 days of the date of treatment, so within 90 days of your visit on 3 November. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\n\nHow to send the claim\nYou can submit it in either of two ways [7.1]:\n- through the member portal, or\n- by post, with an itemised receipt.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked about the claim deadline and how to submit a claim for a visit on 3 November (no year given, so the reply gives the 90-day rule rather than a date). Answered from [7.1]."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01V8LRppMnj7kDUoymjK8EtA",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-03\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hello Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nHow long you have to send the claim\\nYou need to submit your claim within 90 days of the date of treatment, so within 90 days of your visit on 3 November. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\\n\\nHow to send the claim\\nYou can submit it in either of two ways [7.1]:\\n- through the member portal, or\\n- by post, with an itemised receipt.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active, with no claims on record. The customer asked about the claim deadline and how to submit a claim for a visit on 3 November (no year given, so the reply gives the 90-day rule rather than a date). Answered from [7.1].\"}, \"draft_hash\": \"387a41a839f0c32f\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

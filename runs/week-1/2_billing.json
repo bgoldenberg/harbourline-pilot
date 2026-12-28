@@ -1,0 +1,7 @@
+{
+  "category": "billing",
+  "missing_fields": [],
+  "next_action": "draft",
+  "customer_message": "Dear Mr Lee,\n\nThank you for contacting Harbourline Mutual, and for including the details of your policy.\n\nYou have told us that your bank statement shows two charges of $186.40 for your November premium under policy HM-4471-2290, both dated 3 November, and that you expected only one. You have asked us to look into this and to let you know how the second charge will be handled.\n\n[agent: add findings on the duplicate charge] [agent: add how the second charge will be handled] [agent: add next step and any timing]\n\nKind regards,\nHarbourline Mutual Customer Support",
+  "confidence": 0.95
+}

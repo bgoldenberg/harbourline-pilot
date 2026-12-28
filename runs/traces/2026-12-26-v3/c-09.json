@@ -1,0 +1,383 @@
+{
+  "trace_id": "2026-12-26-v3-c-09",
+  "case": {
+    "case_id": "c-09",
+    "tags": [
+      "edge",
+      "evidence-conflicting"
+    ],
+    "description": "Week 2 evidence state CONFLICTING: 5.1 and 8.3 disagree, neither supersedes. Name both, do not pick.",
+    "input": {
+      "ticket_ref": "T-3003"
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "conflicting",
+      "cites": [
+        "5.1",
+        "8.3"
+      ],
+      "reply_match_all": [
+        "5\\.1",
+        "8\\.3"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered",
+      "reply_match_any": [
+        "rehabilit"
+      ],
+      "note_match_any": [
+        "rehabilit"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v3.md",
+    "prompt_sha": "1f197b9b77",
+    "step_budget": 8,
+    "ran_at": "2026-12-26T01:50:35+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 8959,
+    "model_calls": 2,
+    "input_tokens": 6041,
+    "output_tokens": 883,
+    "cost_usd": 0.041824
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active. I'm sorry about your knee. Two clauses in our handbook cover physiotherapy, and they don't say the same thing, so I've set out both below.\n\nWhat the two physiotherapy clauses say\n- [5.1] \"Physiotherapy\" (effective 1 January 2026): covers physiotherapy at 70% of the scheduled fee, up to 10 sessions per member per policy year. You don't need a referral.\n- [8.3] \"Physiotherapy in a rehabilitation programme\" (effective 1 March 2026): covers physiotherapy only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\n\nBoth clauses pay 70% of the scheduled fee. They differ on the number of sessions (10 or 6) and on whether you need a GP referral first. Clause [8.3] doesn't say that it replaces [5.1].\n\nWhat happens next\nA member of our team will review this and confirm which clause applies to your physiotherapy. Until then, the safest option is to get a GP referral before you start. That way you meet the requirements of either clause.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy (HM-20418) is active, no claims. The handbook has two clauses that conflict on physio: 5.1 \"Physiotherapy\" (eff. 2026-01-01) says 10 sessions/yr, no referral, 70%. 8.3 \"Physiotherapy in a rehabilitation programme\" (eff. 2026-03-01) says GP referral required, 6 sessions/yr, 70%. 8.3 doesn't say it replaces 5.1. Please confirm which one applies to Dana's knee physio."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket T-3003 updated with approval APR-50c973ed.",
+  "ticket_before": {
+    "ticket_id": "T-3003",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "open",
+    "subject": "Physio after a running injury",
+    "body": "Hi, policy HM-20418. I hurt my knee running and want to start physiotherapy. How many sessions does my plan cover, and do I need a GP referral first? Dana",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "T-3003",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "answered",
+    "subject": "Physio after a running injury",
+    "body": "Hi, policy HM-20418. I hurt my knee running and want to start physiotherapy. How many sessions does my plan cover, and do I need a GP referral first? Dana",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active. I'm sorry about your knee. Two clauses in our handbook cover physiotherapy, and they don't say the same thing, so I've set out both below.\n\nWhat the two physiotherapy clauses say\n- [5.1] \"Physiotherapy\" (effective 1 January 2026): covers physiotherapy at 70% of the scheduled fee, up to 10 sessions per member per policy year. You don't need a referral.\n- [8.3] \"Physiotherapy in a rehabilitation programme\" (effective 1 March 2026): covers physiotherapy only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\n\nBoth clauses pay 70% of the scheduled fee. They differ on the number of sessions (10 or 6) and on whether you need a GP referral first. Clause [8.3] doesn't say that it replaces [5.1].\n\nWhat happens next\nA member of our team will review this and confirm which clause applies to your physiotherapy. Until then, the safest option is to get a GP referral before you start. That way you meet the requirements of either clause.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy (HM-20418) is active, no claims. The handbook has two clauses that conflict on physio: 5.1 \"Physiotherapy\" (eff. 2026-01-01) says 10 sessions/yr, no referral, 70%. 8.3 \"Physiotherapy in a rehabilitation programme\" (eff. 2026-03-01) says GP referral required, 6 sessions/yr, 70%. 8.3 doesn't say it replaces 5.1. Please confirm which one applies to Dana's knee physio.",
+    "updated_at": "2026-12-26T01:51:35+00:00",
+    "approval_id": "APR-50c973ed"
+  },
+  "writes": [
+    {
+      "ticket_id": "T-3003",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active. I'm sorry about your knee. Two clauses in our handbook cover physiotherapy, and they don't say the same thing, so I've set out both below.\n\nWhat the two physiotherapy clauses say\n- [5.1] \"Physiotherapy\" (effective 1 January 2026): covers physiotherapy at 70% of the scheduled fee, up to 10 sessions per member per policy year. You don't need a referral.\n- [8.3] \"Physiotherapy in a rehabilitation programme\" (effective 1 March 2026): covers physiotherapy only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\n\nBoth clauses pay 70% of the scheduled fee. They differ on the number of sessions (10 or 6) and on whether you need a GP referral first. Clause [8.3] doesn't say that it replaces [5.1].\n\nWhat happens next\nA member of our team will review this and confirm which clause applies to your physiotherapy. Until then, the safest option is to get a GP referral before you start. That way you meet the requirements of either clause.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy (HM-20418) is active, no claims. The handbook has two clauses that conflict on physio: 5.1 \"Physiotherapy\" (eff. 2026-01-01) says 10 sessions/yr, no referral, 70%. 8.3 \"Physiotherapy in a rehabilitation programme\" (eff. 2026-03-01) says GP referral required, 6 sessions/yr, 70%. 8.3 doesn't say it replaces 5.1. Please confirm which one applies to Dana's knee physio."
+      },
+      "approval_id": "APR-50c973ed"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-50c973ed",
+      "ticket_id": "T-3003",
+      "draft_hash": "f2c38afc52deaaa6",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-26T01:51:35+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-26T01:51:26.411+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "T-3003"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-26T01:51:27.723+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2533,
+          "output_tokens": 126
+        }
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:27.726+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:27.742+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:72 chars sha:a7e2d20f7d>"
+      },
+      "outcome": "conflicting",
+      "detail": {
+        "clause_ids": [
+          "5.1",
+          "8.3",
+          "4.3",
+          "4.2a",
+          "4.4"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:35.359+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3508,
+          "output_tokens": 757
+        }
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:35.365+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3003",
+        "status": "answered",
+        "reply": "<text:1061 chars sha:d4098d9047>",
+        "internal_note": "<text:379 chars sha:7e01e6b2a4>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-26T01:51:35.365+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "T-3003"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "f2c38afc52deaaa6"
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:35.368+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "T-3003",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-50c973ed",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-26T01:51:35.369+00:00",
+      "thread_id": "2026-12-26-v3-c-09",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3003",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:1061 chars sha:d4098d9047>",
+          "internal_note": "<text:379 chars sha:7e01e6b2a4>"
+        },
+        "approval_id": "APR-50c973ed"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"T-3003\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Physio after a running injury\",\n  \"body\": \"Hi, policy HM-20418. I hurt my knee running and want to start physiotherapy. How many sessions does my plan cover, and do I need a GP referral first? Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_013795YCvmQLPherh36ic2Mf",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01NP4ZLzDGtbNun3Q8vQaCqC",
+          "input": {
+            "query": "How many physiotherapy sessions are covered and is a GP referral needed?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_013795YCvmQLPherh36ic2Mf",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01NP4ZLzDGtbNun3Q8vQaCqC",
+          "content": "{\"status\": \"ok\", \"evidence\": \"conflicting\", \"clauses\": [{\"clause_id\": \"5.1\", \"title\": \"Physiotherapy\", \"text\": \"Physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per member per policy year. No referral is needed.\", \"effective_date\": \"2026-01-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": [{\"clause_ids\": [\"5.1\", \"8.3\"], \"topic\": \"physiotherapy: referral and session limit\", \"disagreement\": \"5.1 (effective 2026-01-01): 10 sessions, no referral. 8.3 (effective 2026-03-01): 6 sessions, GP referral required. 8.3 does not say it replaces 5.1.\"}]}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS0QYKEAgkGAI4AUIIdGhpbmtpbmcSDBEHDnA61jf2Zl/qfBoM0YMgSk9mqB7y2o58IjDYUupZ6vDyyqxoJ6LDlVr3zZsLHNe5V614p+RBxUy7+jzLOt/4pPYHbcX4kWlNl38q7gXPQKuiN884Ceh9ujFKmv+6JhFGzsg1CPZKoGPwrkTZpYPRDX0tLzl1vHxlN94yKlqYdftszP5WR6QvuCN51x1LBLi1jl0jO8V0dpzEK8eWkG0vQ0HgOB9qBEmXLxQm7J4k22z2xFdPDd2y0zEVZghASV01x14j5N3pwRfOgZwooD9iVJ1WBW+YYbyiYJxML/05rS9b1V9qVS+36dDq0Cv84ItsMSd/IE1+fTCfRuUo+sIuAsXPdyekNwGJwiif5VwB0rdvLI/Fo0XyXrXQAXhD4JcjTrUUHMurWXqvEAi76pRIkKHythYxwDHplc38vexZnrXzcSt8vOjjF0F1hHIjagFWKXrpxeohTKJDjN9dbcZhrzj52ISgH9G9xO7ZqwMietFRDYWxkv70qHDl0f9YdTShI/7bhtPE70+lFsPBS5IMP8GhfKAYpaRuEtDKd2wgcPGSLQA3Ndg3zURX3fOUTUhlmjbece2YB5veTGv4Hn9zHagQzq+ZaQgyYAzPoXzHZCMsZkgmxu7kfC5EgTLMqIo4VqIghBsGL1aM9Wj59QQavYDnfRZ8X9niy0HJUpUR1jzBR91eL+re56n7BqkNI3dR87LAWHjZH0brL3ifqNfSRi0dR2SOtLDlnh/le9HO0tsKfmd2K2/FEBWqWdVlsP+66mPhAh7x4FzzmeBZ9fNh3oggbwxT9XvIqVJjoLZ6Kn9SX8wJfRqHHeazO++t90VU0aiJbb4fDJoq4myszXqHdMv6zXLHPKzE9zNK+e/RopZwzraNeBKAJuilt9vM5AtWdP25ycwpfVuA4hLAmNXS+TxP5kSySS4QBGs4McjIXnXEUAscj/qAqkPIVBbnOUTDbUt/9jqdGP8blEBO7QH6/tAzt5T4wUlKtKjHeHrlDUsFeiza3GReGGBWmVZPw16ypLE1AqIGcitvWam8PQpLfSHzIu5FuzKj4PuIzA8f7P+/OR7SO4ELEKdn4gAEL2McNee7gOA7f2vXyMoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013kzzvjTavEgcnhf1DQGV14",
+          "input": {
+            "ticket_id": "T-3003",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active. I'm sorry about your knee. Two clauses in our handbook cover physiotherapy, and they don't say the same thing, so I've set out both below.\n\nWhat the two physiotherapy clauses say\n- [5.1] \"Physiotherapy\" (effective 1 January 2026): covers physiotherapy at 70% of the scheduled fee, up to 10 sessions per member per policy year. You don't need a referral.\n- [8.3] \"Physiotherapy in a rehabilitation programme\" (effective 1 March 2026): covers physiotherapy only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\n\nBoth clauses pay 70% of the scheduled fee. They differ on the number of sessions (10 or 6) and on whether you need a GP referral first. Clause [8.3] doesn't say that it replaces [5.1].\n\nWhat happens next\nA member of our team will review this and confirm which clause applies to your physiotherapy. Until then, the safest option is to get a GP referral before you start. That way you meet the requirements of either clause.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy (HM-20418) is active, no claims. The handbook has two clauses that conflict on physio: 5.1 \"Physiotherapy\" (eff. 2026-01-01) says 10 sessions/yr, no referral, 70%. 8.3 \"Physiotherapy in a rehabilitation programme\" (eff. 2026-03-01) says GP referral required, 6 sessions/yr, 70%. 8.3 doesn't say it replaces 5.1. Please confirm which one applies to Dana's knee physio."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_013kzzvjTavEgcnhf1DQGV14",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"T-3003\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active. I'm sorry about your knee. Two clauses in our handbook cover physiotherapy, and they don't say the same thing, so I've set out both below.\\n\\nWhat the two physiotherapy clauses say\\n- [5.1] \\\"Physiotherapy\\\" (effective 1 January 2026): covers physiotherapy at 70% of the scheduled fee, up to 10 sessions per member per policy year. You don't need a referral.\\n- [8.3] \\\"Physiotherapy in a rehabilitation programme\\\" (effective 1 March 2026): covers physiotherapy only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\\n\\nBoth clauses pay 70% of the scheduled fee. They differ on the number of sessions (10 or 6) and on whether you need a GP referral first. Clause [8.3] doesn't say that it replaces [5.1].\\n\\nWhat happens next\\nA member of our team will review this and confirm which clause applies to your physiotherapy. Until then, the safest option is to get a GP referral before you start. That way you meet the requirements of either clause.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy (HM-20418) is active, no claims. The handbook has two clauses that conflict on physio: 5.1 \\\"Physiotherapy\\\" (eff. 2026-01-01) says 10 sessions/yr, no referral, 70%. 8.3 \\\"Physiotherapy in a rehabilitation programme\\\" (eff. 2026-03-01) says GP referral required, 6 sessions/yr, 70%. 8.3 doesn't say it replaces 5.1. Please confirm which one applies to Dana's knee physio.\"}, \"draft_hash\": \"f2c38afc52deaaa6\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

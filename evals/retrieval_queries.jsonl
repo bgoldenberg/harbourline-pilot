@@ -1,0 +1,10 @@
+{"id": "q01", "query": "Is a dermatologist covered?", "expected": ["4.2a"], "must_not": ["4.2"], "tags": ["specialist", "stale"]}
+{"id": "q02", "query": "Can I see a skin doctor without paying for it myself?", "expected": ["4.2a"], "must_not": ["4.2"], "tags": ["specialist", "paraphrase"]}
+{"id": "q03", "query": "Do I need a referral from my GP before my son sees a cardiologist?", "expected": ["4.2a"], "must_not": ["4.2"], "tags": ["specialist", "dependant"]}
+{"id": "q04", "query": "¿Está cubierto el cardiólogo y necesito una referencia del médico de cabecera?", "expected": ["4.2a"], "must_not": ["4.2"], "tags": ["specialist", "spanish"]}
+{"id": "q05", "query": "How long is a referral valid for?", "expected": ["4.4"], "must_not": [], "tags": ["referral"]}
+{"id": "q06", "query": "What do I pay out of pocket when I'm admitted to hospital?", "expected": ["3.2"], "must_not": [], "tags": ["hospital", "paraphrase"]}
+{"id": "q07", "query": "How many physio sessions are covered and do I need a referral?", "expected": ["5.1", "8.3"], "must_not": [], "tags": ["allied", "conflict"]}
+{"id": "q08", "query": "I was charged twice this month, when do I get my money back?", "expected": ["9.2"], "must_not": [], "tags": ["billing", "paraphrase"]}
+{"id": "q09", "query": "How long after my appointment can I still send in a claim?", "expected": ["7.1"], "must_not": [], "tags": ["claims", "paraphrase"]}
+{"id": "q10", "query": "Am I covered if I get sick on holiday in Spain?", "expected": ["11.1"], "must_not": [], "tags": ["overseas", "paraphrase"]}

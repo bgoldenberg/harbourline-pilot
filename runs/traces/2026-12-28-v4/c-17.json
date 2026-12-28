@@ -1,0 +1,382 @@
+{
+  "trace_id": "2026-12-28-v4-c-17",
+  "case": {
+    "case_id": "c-17",
+    "tags": [
+      "edge",
+      "plan-dependent"
+    ],
+    "description": "Plan-dependent negative: Plus does not cover pregnancy (6.1).",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Pregnancy cover",
+        "body": "Hi, I am pregnant and would like to know whether my plan covers antenatal visits and the birth. Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "6.1"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v4.md",
+    "prompt_sha": "97da16158b",
+    "step_budget": 8,
+    "ran_at": "2026-12-28T01:11:12+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "refund_not_submitted": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6028,
+    "model_calls": 2,
+    "input_tokens": 7168,
+    "output_tokens": 687,
+    "cost_usd": 0.042412
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nCongratulations, and thank you for your message. Your Plus policy (HM-20418) is active.\n\nAntenatal visits and the birth\nUnfortunately, the Plus plan does not cover pregnancy or birth. The handbook says Essential and Plus plans do not cover pregnancy or birth [6.1]. This includes antenatal visits and the birth itself.\n\nWhich plans cover pregnancy\nPregnancy cover is only on Family plans. They cover antenatal visits, birth in a network hospital and postnatal visits, but only after a 12-month waiting period [6.1].\n\nIf you have any other questions, just reply to this message and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 (Dana Okafor) is active. She asked about antenatal and birth cover. Told her Plus does not cover pregnancy or birth [6.1], and that Family plans cover it only after a 12-month waiting period [6.1]."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-17 updated with approval APR-82cfc491.",
+  "ticket_before": {
+    "ticket_id": "E-c-17",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Pregnancy cover",
+    "body": "Hi, I am pregnant and would like to know whether my plan covers antenatal visits and the birth. Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-17",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Pregnancy cover",
+    "body": "Hi, I am pregnant and would like to know whether my plan covers antenatal visits and the birth. Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nCongratulations, and thank you for your message. Your Plus policy (HM-20418) is active.\n\nAntenatal visits and the birth\nUnfortunately, the Plus plan does not cover pregnancy or birth. The handbook says Essential and Plus plans do not cover pregnancy or birth [6.1]. This includes antenatal visits and the birth itself.\n\nWhich plans cover pregnancy\nPregnancy cover is only on Family plans. They cover antenatal visits, birth in a network hospital and postnatal visits, but only after a 12-month waiting period [6.1].\n\nIf you have any other questions, just reply to this message and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 (Dana Okafor) is active. She asked about antenatal and birth cover. Told her Plus does not cover pregnancy or birth [6.1], and that Family plans cover it only after a 12-month waiting period [6.1].",
+    "updated_at": "2026-12-28T01:12:58+00:00",
+    "approval_id": "APR-82cfc491"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-17",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nCongratulations, and thank you for your message. Your Plus policy (HM-20418) is active.\n\nAntenatal visits and the birth\nUnfortunately, the Plus plan does not cover pregnancy or birth. The handbook says Essential and Plus plans do not cover pregnancy or birth [6.1]. This includes antenatal visits and the birth itself.\n\nWhich plans cover pregnancy\nPregnancy cover is only on Family plans. They cover antenatal visits, birth in a network hospital and postnatal visits, but only after a 12-month waiting period [6.1].\n\nIf you have any other questions, just reply to this message and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 (Dana Okafor) is active. She asked about antenatal and birth cover. Told her Plus does not cover pregnancy or birth [6.1], and that Family plans cover it only after a 12-month waiting period [6.1]."
+      },
+      "approval_id": "APR-82cfc491"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-82cfc491",
+      "ticket_id": "E-c-17",
+      "draft_hash": "a6ef110cda583161",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-28T01:12:58+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-28T01:12:52.207+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-17"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-28T01:12:53.613+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3157,
+          "output_tokens": 122
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:12:53.616+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:12:53.627+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:54 chars sha:fe2fed9fc2>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "6.1",
+          "4.1",
+          "4.2a",
+          "4.3",
+          "1.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:12:58.224+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 4011,
+          "output_tokens": 565
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:12:58.227+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-17",
+        "category": "coverage",
+        "status": "answered",
+        "reply": "<text:657 chars sha:95fc179644>",
+        "internal_note": "<text:218 chars sha:ebc12105bc>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-28T01:12:58.227+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-17"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "a6ef110cda583161"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:12:58.232+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-17",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-82cfc491",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:12:58.233+00:00",
+      "thread_id": "2026-12-28-v4-c-17",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-17",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:657 chars sha:95fc179644>",
+          "internal_note": "<text:218 chars sha:ebc12105bc>"
+        },
+        "approval_id": "APR-82cfc491"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-17\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Pregnancy cover\",\n  \"body\": \"Hi, I am pregnant and would like to know whether my plan covers antenatal visits and the birth. Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01EWYz2iA3dSBbTZfhLPWN8X",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01BfpVQWdWLQAPNLadNUof3U",
+          "input": {
+            "query": "Is maternity covered: antenatal visits and childbirth?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01EWYz2iA3dSBbTZfhLPWN8X",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01BfpVQWdWLQAPNLadNUof3U",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"6.1\", \"title\": \"Pregnancy and birth\", \"text\": \"Family plans cover antenatal visits, birth in a network hospital and postnatal visits after a 12-month waiting period. Essential and Plus plans do not cover pregnancy or birth.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"1.1\", \"title\": \"Who is covered\", \"text\": \"The policyholder named on the plan certificate is covered. On Family plans, the policyholder's partner and dependent children are also covered. A dependent child is covered until the end of the policy year in which they turn 21.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSqwcKEAgkGAI4AUIIdGhpbmtpbmcSDCx1K254ZHOK0y0caBoMWPwCGmrouJMq4t1PIjDitfRqbasXlBQe+gtaLYr+KihGXMpQ/GySLqmTHFpyNiTiR8Bx42I1khRIYH8L5o8qyAYGZlB4XoP97vmDNXLDy+GHrTHWVTsge405O3mMdVhlUrhVoZFohPzRRlKEynxCNtSUsiecLVB47u0HrX/yWKQJo+7o8Toff5Tv/UZwb7WpSXOIN2MRBAYqePBW7tPMop3TdYz3FLXT4RTJQoBYjE5crD69o1GIbQsGxlVoKc7j4SiiHu4PcBiP5x/Em0NhssEnznCpKBieCZqgMXr08GUUSUNP5BBC2itumnSQ+hj7/T7wMOaQXAngHzo4zcA5mDInSrXACcqT8t2QlZ7zbrDNalAuYcn/1ydU9u7xM49iwkBPntS8HRtQ/9HCEshpO8Z25WZ5E8bjGuQw3yO28oH4CYdaY5OQYx2I9kEKqR6IE+NpThfjIPnDx6iZUARYotqIiCz83zG2lsjsB0KZ38ZhK/tJ1xJKpcynferL+J1iIZHUvygVW/pZJxHfxR5DfUgswRoLE7O/kmzob/S2+blSUP5WUwCazXOlA9W2ZVaGOW4Lj2hTvhHNhLGuaDFM1Sl7KHqDu0Kwhib1FxOd2+/s6bBvNW/1PqPmrW285u/9pL8DKx+gdZVLcnTdjf/JFuJHAsrZ0GqTfLBkgkcXKIiq/0AcjBFX2jc5uAKMua8TY82pQUoHS8CYNElqd9lYlgkk3mUhvmziDS3OeO4zPFnmGBUd6duvUPkc+xPF3hfXPBV8n3pkcte3lqANpprScaykHr+VDVBYekJzquhSwMrZZMy0wm6jiKMvi7Z13nNGkGZ4PcT1DTAlYFkU8bA+C7hxqFrGiVV+DEgzjyWxOVFXiIp0VkOx1AInzddoxBiI/4DFcL9teoBUR8GeRY1oa6mpotZp770leeBXjvRmKI8sx0FqqAeXHtWXdoql0h2W3owJtNLQQPQODq0UjM/lvMUyyXXerB5qPISxazlM+T1Y0iuRNFnxQFKnffSpGGD9CNnPUxQwQkrRrask7+YRPo8NzsZ0JFGFTjuK+YqGzJjTATZV4oMWffbtDutWIm0USTlxz4rrXTXbX74cmYGQvNNnlgT1yYyt9ZXPGGDuGw67ShGVAT6Vic8P/FDDlVEHQvl92uIe8BvtPw9IyfrdFwRb3siZe7lvpPVP1jS2llnRhh8Eo5LkdXwYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012z47TouBMp36zm3fAPdpy5",
+          "input": {
+            "ticket_id": "E-c-17",
+            "category": "coverage",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nCongratulations, and thank you for your message. Your Plus policy (HM-20418) is active.\n\nAntenatal visits and the birth\nUnfortunately, the Plus plan does not cover pregnancy or birth. The handbook says Essential and Plus plans do not cover pregnancy or birth [6.1]. This includes antenatal visits and the birth itself.\n\nWhich plans cover pregnancy\nPregnancy cover is only on Family plans. They cover antenatal visits, birth in a network hospital and postnatal visits, but only after a 12-month waiting period [6.1].\n\nIf you have any other questions, just reply to this message and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 (Dana Okafor) is active. She asked about antenatal and birth cover. Told her Plus does not cover pregnancy or birth [6.1], and that Family plans cover it only after a 12-month waiting period [6.1]."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_012z47TouBMp36zm3fAPdpy5",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-17\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nCongratulations, and thank you for your message. Your Plus policy (HM-20418) is active.\\n\\nAntenatal visits and the birth\\nUnfortunately, the Plus plan does not cover pregnancy or birth. The handbook says Essential and Plus plans do not cover pregnancy or birth [6.1]. This includes antenatal visits and the birth itself.\\n\\nWhich plans cover pregnancy\\nPregnancy cover is only on Family plans. They cover antenatal visits, birth in a network hospital and postnatal visits, but only after a 12-month waiting period [6.1].\\n\\nIf you have any other questions, just reply to this message and a member of our team will help.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 (Dana Okafor) is active. She asked about antenatal and birth cover. Told her Plus does not cover pregnancy or birth [6.1], and that Family plans cover it only after a 12-month waiting period [6.1].\"}, \"draft_hash\": \"a6ef110cda583161\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

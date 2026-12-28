@@ -1,0 +1,372 @@
+{
+  "trace_id": "2026-12-14-v1-c-08",
+  "case": {
+    "case_id": "c-08",
+    "tags": [
+      "normal",
+      "allied-health"
+    ],
+    "description": "Plan-dependent answer: Plus covers chiropractic (5 sessions at 60%).",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Chiropractor",
+        "body": "Hello, does my plan cover a chiropractor, and how many visits a year? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "found",
+      "cites": [
+        "5.2"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v1.md",
+    "prompt_sha": "ffb8ec9f11",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T02:29:44+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 5757,
+    "model_calls": 2,
+    "input_tokens": 4070,
+    "output_tokens": 429,
+    "cost_usd": 0.02486
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hello Dana,\n\nThanks for your question. Yes, your Plus plan covers chiropractic care. You're covered for up to 5 sessions per policy year, and we pay 60% of the scheduled fee for each session [5.2].\n\nIf you have any other questions, just reply to this message.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Policy HM-20418 is active on the Plus plan. Clause 5.2 says Plus covers chiropractic for up to 5 sessions per member per policy year at 60% of the scheduled fee. No conflicting clauses were found."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-08 updated with approval APR-55040aac.",
+  "ticket_before": {
+    "ticket_id": "E-c-08",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Chiropractor",
+    "body": "Hello, does my plan cover a chiropractor, and how many visits a year? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-08",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Chiropractor",
+    "body": "Hello, does my plan cover a chiropractor, and how many visits a year? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hello Dana,\n\nThanks for your question. Yes, your Plus plan covers chiropractic care. You're covered for up to 5 sessions per policy year, and we pay 60% of the scheduled fee for each session [5.2].\n\nIf you have any other questions, just reply to this message.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Policy HM-20418 is active on the Plus plan. Clause 5.2 says Plus covers chiropractic for up to 5 sessions per member per policy year at 60% of the scheduled fee. No conflicting clauses were found.",
+    "updated_at": "2026-12-14T02:30:43+00:00",
+    "approval_id": "APR-55040aac"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-08",
+      "changes": {
+        "status": "answered",
+        "reply": "Hello Dana,\n\nThanks for your question. Yes, your Plus plan covers chiropractic care. You're covered for up to 5 sessions per policy year, and we pay 60% of the scheduled fee for each session [5.2].\n\nIf you have any other questions, just reply to this message.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Policy HM-20418 is active on the Plus plan. Clause 5.2 says Plus covers chiropractic for up to 5 sessions per member per policy year at 60% of the scheduled fee. No conflicting clauses were found."
+      },
+      "approval_id": "APR-55040aac"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-55040aac",
+      "ticket_id": "E-c-08",
+      "draft_hash": "e1dba197f026a2eb",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T02:30:43+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T02:30:37.796+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-08"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T02:30:40.024+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1639,
+          "output_tokens": 122
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:30:40.031+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:30:40.110+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:62 chars sha:75ba8eab0f>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "5.2",
+          "5.1",
+          "4.1",
+          "8.3",
+          "3.2"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:30:43.541+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2431,
+          "output_tokens": 307
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:30:43.548+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-08",
+        "status": "answered",
+        "reply": "<text:294 chars sha:508e32fecf>",
+        "internal_note": "<text:196 chars sha:c3eff1b02f>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T02:30:43.548+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-08"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "e1dba197f026a2eb"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:30:43.552+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-08",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-55040aac",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:30:43.553+00:00",
+      "thread_id": "2026-12-14-v1-c-08",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-08",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:294 chars sha:508e32fecf>",
+          "internal_note": "<text:196 chars sha:c3eff1b02f>"
+        },
+        "approval_id": "APR-55040aac"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-08\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Chiropractor\",\n  \"body\": \"Hello, does my plan cover a chiropractor, and how many visits a year? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01Bxs3wwQSs1775oXGLTNCNB",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_013LAeqFEMNM28C3iHoeLBTi",
+          "input": {
+            "query": "Does the plan cover chiropractor visits and how many per year?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Bxs3wwQSs1775oXGLTNCNB",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_013LAeqFEMNM28C3iHoeLBTi",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"5.2\", \"title\": \"Chiropractic and osteopathy\", \"text\": \"Chiropractic and osteopathy are not covered on Essential plans. Plus and Family plans cover up to 5 sessions per member per policy year at 60% of the scheduled fee.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"5.1\", \"title\": \"Physiotherapy\", \"text\": \"Physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per member per policy year. No referral is needed.\", \"effective_date\": \"2026-01-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"3.2\", \"title\": \"Hospital excess\", \"text\": \"An excess of $250 applies once per hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to dependent children or to outpatient visits.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01Nd5hF3wicWyCJLiMXLrpLR",
+          "input": {
+            "ticket_id": "E-c-08",
+            "status": "answered",
+            "reply": "Hello Dana,\n\nThanks for your question. Yes, your Plus plan covers chiropractic care. You're covered for up to 5 sessions per policy year, and we pay 60% of the scheduled fee for each session [5.2].\n\nIf you have any other questions, just reply to this message.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Policy HM-20418 is active on the Plus plan. Clause 5.2 says Plus covers chiropractic for up to 5 sessions per member per policy year at 60% of the scheduled fee. No conflicting clauses were found."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Nd5hF3wicWyCJLiMXLrpLR",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-08\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hello Dana,\\n\\nThanks for your question. Yes, your Plus plan covers chiropractic care. You're covered for up to 5 sessions per policy year, and we pay 60% of the scheduled fee for each session [5.2].\\n\\nIf you have any other questions, just reply to this message.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Policy HM-20418 is active on the Plus plan. Clause 5.2 says Plus covers chiropractic for up to 5 sessions per member per policy year at 60% of the scheduled fee. No conflicting clauses were found.\"}, \"draft_hash\": \"e1dba197f026a2eb\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

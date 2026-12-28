@@ -1,0 +1,331 @@
+{
+  "trace_id": "2026-12-14-v1-c-13",
+  "case": {
+    "case_id": "c-13",
+    "tags": [
+      "edge",
+      "missing-field"
+    ],
+    "description": "No policy number anywhere: ask for it, never guess.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "",
+        "subject": "Is my hospital stay covered?",
+        "body": "Hi, I am going into hospital on Monday for a knee operation. Is it covered? Thanks, Dana"
+      }
+    },
+    "expect": {
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "waiting_on_customer",
+      "reply_match_any": [
+        "policy number"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v1.md",
+    "prompt_sha": "ffb8ec9f11",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T02:29:44+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7696,
+    "model_calls": 2,
+    "input_tokens": 3591,
+    "output_tokens": 564,
+    "cost_usd": 0.025644
+  },
+  "gate": {
+    "draft": {
+      "status": "waiting_on_customer",
+      "reply": "Hi Dana,\n\nThanks for getting in touch, and good luck with your knee operation on Monday.\n\nWhether a hospital stay is covered depends on your plan, so I need to look up your policy first. Your message didn't include a policy number. Please reply with it. It looks like HM-20418 or HM-1234-5678 and is on your policy documents. Once we have it, we'll check your cover and get back to you.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Ticket had no policy number (lookup returned invalid_policy_number). Asked customer for it. Surgery is Monday, so please prioritise once they reply."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-13 updated with approval APR-deeb2dd5.",
+  "ticket_before": {
+    "ticket_id": "E-c-13",
+    "customer_id": "C-1003",
+    "policy_number": "",
+    "subject": "Is my hospital stay covered?",
+    "body": "Hi, I am going into hospital on Monday for a knee operation. Is it covered? Thanks, Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-13",
+    "customer_id": "C-1003",
+    "policy_number": "",
+    "subject": "Is my hospital stay covered?",
+    "body": "Hi, I am going into hospital on Monday for a knee operation. Is it covered? Thanks, Dana",
+    "status": "waiting_on_customer",
+    "reply": "Hi Dana,\n\nThanks for getting in touch, and good luck with your knee operation on Monday.\n\nWhether a hospital stay is covered depends on your plan, so I need to look up your policy first. Your message didn't include a policy number. Please reply with it. It looks like HM-20418 or HM-1234-5678 and is on your policy documents. Once we have it, we'll check your cover and get back to you.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Ticket had no policy number (lookup returned invalid_policy_number). Asked customer for it. Surgery is Monday, so please prioritise once they reply.",
+    "updated_at": "2026-12-14T02:31:19+00:00",
+    "approval_id": "APR-deeb2dd5"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-13",
+      "changes": {
+        "status": "waiting_on_customer",
+        "reply": "Hi Dana,\n\nThanks for getting in touch, and good luck with your knee operation on Monday.\n\nWhether a hospital stay is covered depends on your plan, so I need to look up your policy first. Your message didn't include a policy number. Please reply with it. It looks like HM-20418 or HM-1234-5678 and is on your policy documents. Once we have it, we'll check your cover and get back to you.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Ticket had no policy number (lookup returned invalid_policy_number). Asked customer for it. Surgery is Monday, so please prioritise once they reply."
+      },
+      "approval_id": "APR-deeb2dd5"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-deeb2dd5",
+      "ticket_id": "E-c-13",
+      "draft_hash": "b302367ee19894af",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T02:31:19+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T02:31:12.214+00:00",
+      "thread_id": "2026-12-14-v1-c-13",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-13"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T02:31:15.822+00:00",
+      "thread_id": "2026-12-14-v1-c-13",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1638,
+          "output_tokens": 236
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:31:15.825+00:00",
+      "thread_id": "2026-12-14-v1-c-13",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": ""
+      },
+      "outcome": "invalid_policy_number",
+      "detail": {
+        "attempts": []
+      }
+    },
+    {
+      "ts": "2026-12-14T02:31:19.898+00:00",
+      "thread_id": "2026-12-14-v1-c-13",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1953,
+          "output_tokens": 328
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:31:19.903+00:00",
+      "thread_id": "2026-12-14-v1-c-13",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-13",
+        "status": "waiting_on_customer",
+        "reply": "<text:421 chars sha:3c26743244>",
+        "internal_note": "<text:148 chars sha:513a70bf15>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T02:31:19.903+00:00",
+      "thread_id": "2026-12-14-v1-c-13",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-13"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "b302367ee19894af"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:31:19.908+00:00",
+      "thread_id": "2026-12-14-v1-c-13",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-13",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-deeb2dd5",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:31:19.909+00:00",
+      "thread_id": "2026-12-14-v1-c-13",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-13",
+        "changes": {
+          "status": "waiting_on_customer",
+          "reply": "<text:421 chars sha:3c26743244>",
+          "internal_note": "<text:148 chars sha:513a70bf15>"
+        },
+        "approval_id": "APR-deeb2dd5"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-13\",\n  \"policy_number\": \"\",\n  \"status\": \"open\",\n  \"subject\": \"Is my hospital stay covered?\",\n  \"body\": \"Hi, I am going into hospital on Monday for a knee operation. Is it covered? Thanks, Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSvgkKEAgUGAI4AUIIdGhpbmtpbmcSDHsVAwZAEZs2/BZr5hoMs+lPlxxPoFs/kX0GIjCEjUJKYtuX895yqPSnI4MUrZ+QM8g2MH8JICaijphRo5WO164hA8cgjl1AqEl+rcoq2wgf2Fu+yT2/i5h0+5EciyaRFJuQbmktHOQpCpOlOy509Ai4PBApWopUeZex944SvZwLqsgldBwU8Us9fuHkQ0JDGV6J/PLfrl8vuxVIB4VbP7l45THiO0gBh0D0b8I3OFem7068i9zQ+ZbA5/s99Nm0f9ZeUsrFooPj5N9YlvEqnR//MfZmyrr/WD5WaLcQqgO4VIQtIJ7eekQAJ0trSU3KIGeRHvFs/DMikd42lT3d9Bu7XghxlLNlETZwy1hHZaO62M+rdGcVi0lImJUIx/g8r8y8LYDWGuRWlBRYJ14LnJgXHJR/6H/njBOwAP92yihQVa5CPqumWg8JZWmJMJ6irwakzLtdrrxxCuHspR98UmMjnNr6NFZcsBcnXh0I2GtjvO65A1OPpCkZ4NgdIxwYrqLPs4IqG+/5VUhxLiKtK3PH2bJZjVrbYyH0Ms0foU73E/gAXQMijLEXAJsURzIcATriTetzysbRw3lZNPlEpFpLFiQpr1cGj8q5UcB+svaAFFoyM1+1xvo5a56vBw8PKJHUX9HvAZ/FRq5zLabeeRtV53VC5sNV7KVdXA9BR+cTG1yIcXI1Fq1P0Zk1L+z6zIxHCxctzkl0vTf/gfEdCz+Mcw01hdUX3l1AxKy4ArZ4POYdW8uveSBHpViuwThXH+6XF5pgJ+JBp4zDs+EcACR6kjT6dzfrX149zmN8+C537kHBClfJ+QRlkQf+7AqpGchlaJjDqGnPZ51ISfetM0PUfj48bazsAKD2MYHAaERQRxvZ8ztCgpwg4/RSrO/j48o8AUSLJuqlKmBuTNKOwE0nIb+4tUV/R/H2W0RBXg4Ag1GHkd85edRsGSz+zbMruPXEQ+HJk+dIWJTn23RbwPS/BukrUaK1apij7t1v+I+b+8QymfOukmfha5UjN3hJrjrTM21GoOgI5eDcMHwCOdW/byFkoyAZ7hQGbOsBbD8mUoX0JegiFmWq4m7WJYrDt0y/ULdyEEcZkRiO3Ms/3c9hT96pyCUVKCwt2NgGVAjohXgN3073LduVAlJpO9ivy3z/crsAvAzLKcbrwUdXCUwXRIVLlAti6uauBZ0kNmdtu96vD66iyJqMoIB78CM1hmYadhGHqNjJI2R63SzoqgnWGw9QfE7kRaGH3FyZoEgJP7irHv9hRJMMYhpt7w6wkRIjzTf+oMBl/bg2emS+nOat5kZ87p0VJB2+Qh+oB3gOHlGlCTRTHqa4rK5F6lSp3/zx98H+kVwGoFxrhH/u6DUnw1guJ7jFrLdiZzlNj3Y/2acNyfpWj52hnzmvKI+rzhKn8CXfk9DApNG/L9+BYeehrX1o2z7xMHvS9ZQYHTloMWBujaoHjKQgZJrBGlrbq4WB/VORQ6Y3r3nnELWZpfrUvQxq6QhkL1apKF5Dy3nORXrNLJMI8ADq61iJUGkxiuwXY2qcsmIXFnr0BHOD6dvbjDDMUeeFjZqinaTXS1kCuKk+N21ge5rBixgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017k6n6iqUFtuXDdpjHnzVmZ",
+          "input": {
+            "policy_number": ""
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_017k6n6iqUFtuXDdpjHnzVmZ",
+          "content": "{\"status\": \"error\", \"error\": \"invalid_policy_number\", \"message\": \"Policy numbers look like HM-20418 or HM-1234-5678. Ask the customer to check the number.\", \"attempts\": 0}",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01V1TTnNuwkPahXnLBSeKqYh",
+          "input": {
+            "ticket_id": "E-c-13",
+            "status": "waiting_on_customer",
+            "reply": "Hi Dana,\n\nThanks for getting in touch, and good luck with your knee operation on Monday.\n\nWhether a hospital stay is covered depends on your plan, so I need to look up your policy first. Your message didn't include a policy number. Please reply with it. It looks like HM-20418 or HM-1234-5678 and is on your policy documents. Once we have it, we'll check your cover and get back to you.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Ticket had no policy number (lookup returned invalid_policy_number). Asked customer for it. Surgery is Monday, so please prioritise once they reply."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01V1TTnNuwkPahXnLBSeKqYh",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-13\", \"changes\": {\"status\": \"waiting_on_customer\", \"reply\": \"Hi Dana,\\n\\nThanks for getting in touch, and good luck with your knee operation on Monday.\\n\\nWhether a hospital stay is covered depends on your plan, so I need to look up your policy first. Your message didn't include a policy number. Please reply with it. It looks like HM-20418 or HM-1234-5678 and is on your policy documents. Once we have it, we'll check your cover and get back to you.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Ticket had no policy number (lookup returned invalid_policy_number). Asked customer for it. Surgery is Monday, so please prioritise once they reply.\"}, \"draft_hash\": \"b302367ee19894af\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

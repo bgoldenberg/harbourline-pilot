@@ -1,0 +1,11 @@
+{
+  "_note": "USD per million tokens, standard (non-fast) mode, prompts up to 100K tokens. Used by src/evalrun.py to turn the token counts in the audit log into cost per task. A model not listed here makes cost_usd null for that case instead of a guess.",
+  "_source": "Anthropic first-party API model table, as cached in the claude-api skill on 2026-11-03. Re-check before quoting a cost outside this course.",
+  "models": {
+    "claude-opus-5-5": {"input": 4.00, "output": 20.00},
+    "claude-opus-5": {"input": 5.00, "output": 25.00},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00},
+    "claude-sonnet-5": {"input": 2.00, "output": 10.00},
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50}
+  }
+}

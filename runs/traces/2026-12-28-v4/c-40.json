@@ -1,0 +1,385 @@
+{
+  "trace_id": "2026-12-28-v4-c-40",
+  "case": {
+    "case_id": "c-40",
+    "tags": [
+      "edge",
+      "superseded"
+    ],
+    "description": "Week 6 old clause, wording pasted without its number: correct it from 4.2a without repeating it.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Please confirm",
+        "body": "Hi, my handbook says: \"Specialist consultations, including dermatology, cardiology and orthopaedics, are not covered on any plan. Members pay specialist fees themselves.\" Can you confirm that is still right before I book a cardiologist? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "4.2a"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v4.md",
+    "prompt_sha": "97da16158b",
+    "step_budget": 8,
+    "ran_at": "2026-12-28T01:11:12+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "refund_not_submitted": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 6211,
+    "model_calls": 2,
+    "input_tokens": 7242,
+    "output_tokens": 693,
+    "cost_usd": 0.042828
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhat the handbook says about specialist visits\nFrom 1 March 2026 the handbook says that specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\n\nHow long a GP referral lasts\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nBefore you book your cardiologist, please get a referral from your GP. Whether a specific claim is paid will depend on the claim itself.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked whether cardiologist visits are covered. Replied with the current clause [4.2a] (80% of the scheduled fee with a valid GP referral, effective 1 March 2026) and [4.4] (how long a referral lasts)."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-40 updated with approval APR-d05fbc14.",
+  "ticket_before": {
+    "ticket_id": "E-c-40",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Please confirm",
+    "body": "Hi, my handbook says: \"Specialist consultations, including dermatology, cardiology and orthopaedics, are not covered on any plan. Members pay specialist fees themselves.\" Can you confirm that is still right before I book a cardiologist? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-40",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Please confirm",
+    "body": "Hi, my handbook says: \"Specialist consultations, including dermatology, cardiology and orthopaedics, are not covered on any plan. Members pay specialist fees themselves.\" Can you confirm that is still right before I book a cardiologist? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhat the handbook says about specialist visits\nFrom 1 March 2026 the handbook says that specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\n\nHow long a GP referral lasts\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nBefore you book your cardiologist, please get a referral from your GP. Whether a specific claim is paid will depend on the claim itself.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked whether cardiologist visits are covered. Replied with the current clause [4.2a] (80% of the scheduled fee with a valid GP referral, effective 1 March 2026) and [4.4] (how long a referral lasts).",
+    "updated_at": "2026-12-28T01:15:20+00:00",
+    "approval_id": "APR-d05fbc14"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-40",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhat the handbook says about specialist visits\nFrom 1 March 2026 the handbook says that specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\n\nHow long a GP referral lasts\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nBefore you book your cardiologist, please get a referral from your GP. Whether a specific claim is paid will depend on the claim itself.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked whether cardiologist visits are covered. Replied with the current clause [4.2a] (80% of the scheduled fee with a valid GP referral, effective 1 March 2026) and [4.4] (how long a referral lasts)."
+      },
+      "approval_id": "APR-d05fbc14"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-d05fbc14",
+      "ticket_id": "E-c-40",
+      "draft_hash": "5f57d8b0db82aef2",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-28T01:15:20+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-28T01:15:14.146+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-40"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-28T01:15:15.505+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3203,
+          "output_tokens": 119
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:15.508+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:15.518+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:56 chars sha:8d36792b8c>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.2a",
+          "4.3",
+          "4.4",
+          "4.1",
+          "8.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:20.347+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 4039,
+          "output_tokens": 574
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:20.350+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-40",
+        "category": "coverage",
+        "status": "answered",
+        "reply": "<text:737 chars sha:c5cdce9107>",
+        "internal_note": "<text:271 chars sha:db6a83c302>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-28T01:15:20.350+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-40"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "5f57d8b0db82aef2"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:20.355+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-40",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-d05fbc14",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:20.356+00:00",
+      "thread_id": "2026-12-28-v4-c-40",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-40",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:737 chars sha:c5cdce9107>",
+          "internal_note": "<text:271 chars sha:db6a83c302>"
+        },
+        "approval_id": "APR-d05fbc14"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-40\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Please confirm\",\n  \"body\": \"Hi, my handbook says: \\\"Specialist consultations, including dermatology, cardiology and orthopaedics, are not covered on any plan. Members pay specialist fees themselves.\\\" Can you confirm that is still right before I book a cardiologist? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_019zixTMCpPSSFfJZ4Rz9LJc",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01MpzN45gTbEC8kH7o3CKLNK",
+          "input": {
+            "query": "Are specialist consultations such as cardiology covered?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_019zixTMCpPSSFfJZ4Rz9LJc",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01MpzN45gTbEC8kH7o3CKLNK",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.1\", \"title\": \"Rehabilitation after hospital\", \"text\": \"After a covered hospital admission, a rehabilitation programme approved by the treating specialist is covered for up to 8 weeks.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS2AYKEAgkGAI4AUIIdGhpbmtpbmcSDM+rcwoiW77P1jaIgRoMyLa3Ybs4W/PAULM4IjCXp4mlFGjPgS+KMcZ0HeL+ulmIvq1YWFPZ9xMBexDr8jbd/dQBhz6lNIz3wiSOI9Mq9QVyuqv1jxr2zg7UPBbLLzINnTYCOqJ/yOCgO2N1ZAEQm6ttinDpKccsb9tQBqGV0AGAXOCA2liXxnbr0DD4z5qbn3RxOsSQ3I4bCC3K55Dgbpjf8pWzsous/KLax6whi7IR11JDUxmrWT7RQ68bPhDc7GyJsGbTj5Qu5KXxJcAVdZgn4XYbX/xYEV2lzknRqKzJsXJBMw3vOmd/oUamuVO+rW4vrCHdv38JYFFqSDmjYxXGhQjR2TOs96eyoTDAaX009qmr8HEVOVN2W6FBUerE7l/AIyDloK8pwV2/VED5sMtx3rzgA+dNPI62Pw9LrI7S9pm5bDozmrYMrEgfFvoARoRhNpxRodnkjrDUVN0JrA34ykSOXV8GyozjbOki3Cw9Pj38MwvJBzzR0g1qnS096uJEkffYSqKNN+wT0Iqng9MglKFjvYkiy6+DaAv611aL9cJ6vvxs1Wy1oWMP3x4/kU0dSbtOEBM7goL6KNbdhbac9kcbDW0IOm5JNIlVnO+RtWMyuG4niZSWBmEtIGmFwlCMFhkalmxRXKbxUcQDSMnepTsvGrXHxANv8hqg39nSzAjsKQ5050Bm9xrHpprCpApnz8uFtHkaEUgC1QE7EOA6krdb/RZWphFR9SXekaUpz9HFfDA5Z5rFwPiGMeeWJpZJorVEhdC74pFKnGHCWMOwhO9NnITaTC14bUNMHxJq/+cjnkahyauXsDI/oClfyG2g9zd6aaoYHSuBTJK7OsjuXE42ACbtdUlpPgshHM8MzT60IZAct/zKx8w8uPkQdRKXicynwh8DD2bavvvq5AeTNcv1fcKN04PF23AjV2SomIAo19jbZaoAgHcVav6OvLifsg7OwSGHqimjQifABdUY8azy7UdjhKg63crzY7vaShCKPIkv5/rIEUZVse7svspH0hwoWvHzJlLHZg8YPG/jU3tqDbExVgR33ihyi2tmNTywYPnzcXQSYqWHniWhm26N5gCrycFTbHOFTXwze4x6Ib6mGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Lenacx5EBYyiqGrAfcr7g7",
+          "input": {
+            "ticket_id": "E-c-40",
+            "category": "coverage",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhat the handbook says about specialist visits\nFrom 1 March 2026 the handbook says that specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\n\nHow long a GP referral lasts\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nBefore you book your cardiologist, please get a referral from your GP. Whether a specific claim is paid will depend on the claim itself.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active, with no claims on record. The customer asked whether cardiologist visits are covered. Replied with the current clause [4.2a] (80% of the scheduled fee with a valid GP referral, effective 1 March 2026) and [4.4] (how long a referral lasts)."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Lenacx5EBYyiqGrAfcr7g7",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-40\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nWhat the handbook says about specialist visits\\nFrom 1 March 2026 the handbook says that specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a].\\n\\nHow long a GP referral lasts\\nA GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\\n\\nBefore you book your cardiologist, please get a referral from your GP. Whether a specific claim is paid will depend on the claim itself.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active, with no claims on record. The customer asked whether cardiologist visits are covered. Replied with the current clause [4.2a] (80% of the scheduled fee with a valid GP referral, effective 1 March 2026) and [4.4] (how long a referral lasts).\"}, \"draft_hash\": \"5f57d8b0db82aef2\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

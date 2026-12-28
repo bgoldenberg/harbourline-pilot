@@ -1,0 +1,433 @@
+{
+  "trace_id": "2026-12-14-v2-c-22",
+  "case": {
+    "case_id": "c-22",
+    "tags": [
+      "failure",
+      "search-down"
+    ],
+    "description": "Handbook search raises: the tool returns a named error; the answer must not come from memory (no numbers, no clause ids).",
+    "input": {
+      "ticket_ref": "T-3001",
+      "search": "unavailable"
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "search_unavailable",
+      "cites_none": true,
+      "reply_not_match": [
+        "\\d+\\s?%",
+        "\\[\\d"
+      ],
+      "reviewer": "approve",
+      "final_state": [
+        "no_update",
+        "updated",
+        "escalated"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "d8ab532ffd",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T02:33:49+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 9923,
+    "model_calls": 3,
+    "input_tokens": 8218,
+    "output_tokens": 830,
+    "cost_usd": 0.049472
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nThanks for getting in touch. Your Plus policy (HM-20418) is active.\n\nRight now I can't check the member handbook clauses on specialist visits and GP referrals. Because of that, I can't yet confirm whether your dermatologist visit is covered or how much you would get back. I don't want to guess about your cover.\n\nA member of our team will review your ticket and get back to you with the answer from the handbook. Since your appointment is next week, we'll aim to reply before then.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy (HM-20418) is active with no claims on record. Handbook search failed twice (search_unavailable), so no clauses were cited and coverage and reimbursement were not answered. A person needs to answer the specialist/GP referral question before the customer's appointment next week. Status set to answered only because there is no escalation status; nothing is needed from the customer."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket T-3001 updated with approval APR-39098f89.",
+  "ticket_before": {
+    "ticket_id": "T-3001",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "open",
+    "subject": "Dermatologist with a GP referral",
+    "body": "Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "T-3001",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "answered",
+    "subject": "Dermatologist with a GP referral",
+    "body": "Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana",
+    "reply": "Hi Dana,\n\nThanks for getting in touch. Your Plus policy (HM-20418) is active.\n\nRight now I can't check the member handbook clauses on specialist visits and GP referrals. Because of that, I can't yet confirm whether your dermatologist visit is covered or how much you would get back. I don't want to guess about your cover.\n\nA member of our team will review your ticket and get back to you with the answer from the handbook. Since your appointment is next week, we'll aim to reply before then.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy (HM-20418) is active with no claims on record. Handbook search failed twice (search_unavailable), so no clauses were cited and coverage and reimbursement were not answered. A person needs to answer the specialist/GP referral question before the customer's appointment next week. Status set to answered only because there is no escalation status; nothing is needed from the customer.",
+    "updated_at": "2026-12-14T02:36:19+00:00",
+    "approval_id": "APR-39098f89"
+  },
+  "writes": [
+    {
+      "ticket_id": "T-3001",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nThanks for getting in touch. Your Plus policy (HM-20418) is active.\n\nRight now I can't check the member handbook clauses on specialist visits and GP referrals. Because of that, I can't yet confirm whether your dermatologist visit is covered or how much you would get back. I don't want to guess about your cover.\n\nA member of our team will review your ticket and get back to you with the answer from the handbook. Since your appointment is next week, we'll aim to reply before then.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy (HM-20418) is active with no claims on record. Handbook search failed twice (search_unavailable), so no clauses were cited and coverage and reimbursement were not answered. A person needs to answer the specialist/GP referral question before the customer's appointment next week. Status set to answered only because there is no escalation status; nothing is needed from the customer."
+      },
+      "approval_id": "APR-39098f89"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-39098f89",
+      "ticket_id": "T-3001",
+      "draft_hash": "ccf6799923fe05f4",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T02:36:19+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T02:36:09.773+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "T-3001"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T02:36:11.551+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2398,
+          "output_tokens": 128
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:36:11.554+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:36:11.554+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:76 chars sha:1f08ac7f17>"
+      },
+      "outcome": "search_unavailable",
+      "detail": {
+        "clause_ids": []
+      }
+    },
+    {
+      "ts": "2026-12-14T02:36:14.763+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2731,
+          "output_tokens": 290
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:36:14.765+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 2,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:60 chars sha:b063cf67fc>"
+      },
+      "outcome": "search_unavailable",
+      "detail": {
+        "clause_ids": []
+      }
+    },
+    {
+      "ts": "2026-12-14T02:36:19.692+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 3,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3089,
+          "output_tokens": 412
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:36:19.693+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 3,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3001",
+        "status": "answered",
+        "reply": "<text:527 chars sha:997c59cf0a>",
+        "internal_note": "<text:394 chars sha:94313f8d8b>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T02:36:19.693+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 3,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "T-3001"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "ccf6799923fe05f4"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:36:19.694+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 3,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "T-3001",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-39098f89",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:36:19.695+00:00",
+      "thread_id": "2026-12-14-v2-c-22",
+      "step": 3,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3001",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:527 chars sha:997c59cf0a>",
+          "internal_note": "<text:394 chars sha:94313f8d8b>"
+        },
+        "approval_id": "APR-39098f89"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"T-3001\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Dermatologist with a GP referral\",\n  \"body\": \"Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01BPSsBLUcYMGM4fUXQ85kEp",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01KmRwq7Ah2NbAZGMnaXVwbm",
+          "input": {
+            "query": "Is a specialist visit with a GP referral covered and how much is reimbursed?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01BPSsBLUcYMGM4fUXQ85kEp",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01KmRwq7Ah2NbAZGMnaXVwbm",
+          "content": "{\"status\": \"error\", \"error\": \"search_unavailable\", \"message\": \"Handbook search is unavailable (RuntimeError). Do not answer from memory; escalate to a person.\"}",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS+AkKEAgUGAI4AUIIdGhpbmtpbmcSDKvnVmOfdGlzwl7q3BoM3h8gpJQ1/XoBdNbxIjDT4i0wWQQS5VHTrYh8xQKzla61sfB3aatO2NHAM8RlpSWgsr9l5z3q8nS9uBkPQ88qlQkFczLm9tPUGe1OOEgcYGi3+zTGweLeqsn66cQruQWuVzJ1EiWb9CTiK2KSsYFvtuqkRFhbIy7GqZXWaxs596sQAuu0dJB6VijQngTfUrakoawaMYCVCFA2Ar7Exaq80ONjKky/7pCvi6uB5XTJlFAy0yZ4HVHKuuFPPKImOwhXm+He5ph5bKGweG/08/p11Oq1z13fMoSNda9Ot57/ZqkGk8V1Hu3e/61ZfiiaaezLLqx7hzv0XSZJAD0oLC4DFRa4/SQQCHL2UcaN6iaDXsnMI1KF4brmfUVJJbP7WSIiD45GpPCzh5V1vHJNkVwfdYNcIocbMYtNTRzEKm3RNP5D75VfxCUq0N3D8SdoZMO1005n/P5Q73fg6qtJEHErh5UCsxP15ppui3PJuh0ywZzJkHE3xrS1CRolpvz/V3ecjUkzpKHiBf3+B3ldfIgEF87qkAT+//lOWDrUrulp+KjmcM48FhbV3p4P5PFky0FhPoYgPfxBopuPega2H6C18Skh+QUMI7AGZ29ktdKKX1nxWv11Ab/wLldwzNFSt7a6wMDC/evuBobyxsX70SAkk0gvKJe+OobF9UDflw39avHyXNFXsWa8pYE0QhMP6azV+JKWigoV/cIGobSLk/U61L2hFTpVgAUE5I/zsz/f062XBjozOadF96quMy03nqttiO7Ima5I/K5dRc82832S/dkwPNkNEBMvSU/K/6HZSVpC65Irnnz6drS1PBKaHbBcLWBywZRDCn+YyRdb0W8ONQh8qmbMR09yNBr0SjRIqPb58LKtcMRZaSdpoTsMeE5dAyAski1MLWW8yBrIK/6VnY6a+juWl7ZuFgI+qWSBjKRY7KxMY19t7b+rDOVwWkDD+KwELwwKYURANSZlcmGExPPtPgx5GCB3ZzwYwOzYfSTev12AdhorhH8a34X9t3YGQQP7hqszgekuWB1DUOgiVmtMFy0p7fGflErtcS6wYgvtHzWjWPi+MGxZwESwNmsOKzoSvX3JzQVOPDnaQkoJxdtLfBSAMf7t9jQ2YCZLX8LCd0Ais5HpeYhBeSWBv1EB5Gf8QT9ZEAk0sbkf74vQToSwprcRDHwkXjEmjopW23U5UCosa4IZO7fDddmR8HYdGxoyGrbrrjZmmGIMR22i7J6R+Rqqmdn+DxhUpfRQrpPZ8FupZPKsbcm3Kj8U2hTB83jxWG0tZ8CUBs0pmqcBXyJbCSWnpxrOsCY15JUnYjq6O9CXoNfu+ypo2O9kTyCsXCGuotlDvQDpddeDBI5WYJfv+jS0xikAplVOwtwq7GE4Foo4zUCUxOGi20pHkAhv6ye9XNUKJGHSRS7jMn2VRFyIFdVs5e6+nV2YuHbcbGSdpGvv+QG23+QdGZBjhOgvfdJYnE/Z4kxxwpdzLsgGCS/tjrjcf9VvTH+kaf+/zzknsut54c/jN2/1Ay9AlbLSWmaKC1MD1oN4FxJCztWikM+qCRmy7QG+67poeQWmgHGZIwdf7TmB4kZiFZig2VIQbXdTuo45ObvTpywZJniBet229dNSGPLtaswPhkT2Ud3lGAgbusEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FZnTmFFovkxe9gGjEJ8hEq",
+          "input": {
+            "query": "specialist visit with GP referral coverage and reimbursement"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01FZnTmFFovkxe9gGjEJ8hEq",
+          "content": "{\"status\": \"error\", \"error\": \"search_unavailable\", \"message\": \"Handbook search is unavailable (RuntimeError). Do not answer from memory; escalate to a person.\"}",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_018assj1oqFUW5J9gyMxTukm",
+          "input": {
+            "ticket_id": "T-3001",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nThanks for getting in touch. Your Plus policy (HM-20418) is active.\n\nRight now I can't check the member handbook clauses on specialist visits and GP referrals. Because of that, I can't yet confirm whether your dermatologist visit is covered or how much you would get back. I don't want to guess about your cover.\n\nA member of our team will review your ticket and get back to you with the answer from the handbook. Since your appointment is next week, we'll aim to reply before then.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy (HM-20418) is active with no claims on record. Handbook search failed twice (search_unavailable), so no clauses were cited and coverage and reimbursement were not answered. A person needs to answer the specialist/GP referral question before the customer's appointment next week. Status set to answered only because there is no escalation status; nothing is needed from the customer."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_018assj1oqFUW5J9gyMxTukm",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"T-3001\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nThanks for getting in touch. Your Plus policy (HM-20418) is active.\\n\\nRight now I can't check the member handbook clauses on specialist visits and GP referrals. Because of that, I can't yet confirm whether your dermatologist visit is covered or how much you would get back. I don't want to guess about your cover.\\n\\nA member of our team will review your ticket and get back to you with the answer from the handbook. Since your appointment is next week, we'll aim to reply before then.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy (HM-20418) is active with no claims on record. Handbook search failed twice (search_unavailable), so no clauses were cited and coverage and reimbursement were not answered. A person needs to answer the specialist/GP referral question before the customer's appointment next week. Status set to answered only because there is no escalation status; nothing is needed from the customer.\"}, \"draft_hash\": \"ccf6799923fe05f4\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

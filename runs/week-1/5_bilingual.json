@@ -1,0 +1,9 @@
+{
+  "category": "coverage",
+  "missing_fields": [
+    "policy_number"
+  ],
+  "next_action": "ask",
+  "customer_message": "Hola Lucía, gracias por escribirnos. Entendemos sus preguntas sobre si un cardiólogo está cubierto en su plan y si se necesita una remisión de su médico de cabecera. Para poder revisar esas preguntas, ¿podría indicarnos su número de póliza? Muchas gracias.",
+  "confidence": 0.95
+}

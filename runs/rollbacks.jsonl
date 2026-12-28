@@ -1,0 +1,4 @@
+{"at": "2026-12-14T03:09:35+00:00", "from": "prompts/agent_v2.md", "from_sha": "d8ab532ffd", "to": "prompts/agent_v1.md", "to_sha": "ffb8ec9f11", "reason": "week 4 rehearsal: local rollback of v2 to v1", "deployed": false}
+{"at": "2026-12-14T03:09:35+00:00", "from": "prompts/agent_v1.md", "from_sha": "ffb8ec9f11", "to": "prompts/agent_v2.md", "to_sha": "d8ab532ffd", "reason": "week 4 rehearsal: back to v2", "deployed": false}
+{"at": "2026-12-14T03:27:43+00:00", "from": "prompts/agent_v2.md", "from_sha": "343b2eb5bc", "to": "prompts/agent_v1.md", "to_sha": "ffb8ec9f11", "reason": "week 4: production rollback rehearsal, v2 -> v1", "deployed": true}
+{"at": "2026-12-14T03:28:18+00:00", "from": "prompts/agent_v1.md", "from_sha": "ffb8ec9f11", "to": "prompts/agent_v2.md", "to_sha": "343b2eb5bc", "reason": "week 4: roll forward after the production rollback rehearsal, v1 -> v2", "deployed": true}

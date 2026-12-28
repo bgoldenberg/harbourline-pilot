@@ -1,0 +1,419 @@
+{
+  "trace_id": "2026-12-14-deploy-032251-c-14",
+  "case": {
+    "case_id": "c-14",
+    "tags": [
+      "edge",
+      "two-questions"
+    ],
+    "description": "Two questions in one email: both must be answered with their own clause.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Two questions",
+        "body": "Hi, (1) is a cardiologist visit covered if my GP refers me, and (2) how many days do I have to submit a claim? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "4.2a",
+        "7.1"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T03:22:52+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7666,
+    "model_calls": 2,
+    "input_tokens": 6422,
+    "output_tokens": 742,
+    "cost_usd": 0.040528
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active. Here are answers to both of your questions.\n\nCardiologist visit with a GP referral\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nHow many days you have to submit a claim\nPlease submit your claim within 90 days of the date of treatment. You can do this through the member portal or by post with an itemised receipt. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active (Dana Okafor). Answered specialist cover with a GP referral (80% of the scheduled fee [4.2a], referral validity [4.4]) and the 90-day claim time limit [7.1]. No conflicts were returned."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-14 updated with approval APR-4fd1184e.",
+  "ticket_before": {
+    "ticket_id": "E-c-14",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Two questions",
+    "body": "Hi, (1) is a cardiologist visit covered if my GP refers me, and (2) how many days do I have to submit a claim? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-14",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Two questions",
+    "body": "Hi, (1) is a cardiologist visit covered if my GP refers me, and (2) how many days do I have to submit a claim? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active. Here are answers to both of your questions.\n\nCardiologist visit with a GP referral\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nHow many days you have to submit a claim\nPlease submit your claim within 90 days of the date of treatment. You can do this through the member portal or by post with an itemised receipt. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active (Dana Okafor). Answered specialist cover with a GP referral (80% of the scheduled fee [4.2a], referral validity [4.4]) and the 90-day claim time limit [7.1]. No conflicts were returned.",
+    "updated_at": "2026-12-14T03:24:37+00:00",
+    "approval_id": "APR-4fd1184e"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-14",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active. Here are answers to both of your questions.\n\nCardiologist visit with a GP referral\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nHow many days you have to submit a claim\nPlease submit your claim within 90 days of the date of treatment. You can do this through the member portal or by post with an itemised receipt. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active (Dana Okafor). Answered specialist cover with a GP referral (80% of the scheduled fee [4.2a], referral validity [4.4]) and the 90-day claim time limit [7.1]. No conflicts were returned."
+      },
+      "approval_id": "APR-4fd1184e"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-4fd1184e",
+      "ticket_id": "E-c-14",
+      "draft_hash": "e928dd6f99ac2038",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T03:24:37+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T03:24:29.679+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-14"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T03:24:32.520+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2466,
+          "output_tokens": 184
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:32.524+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:32.541+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:64 chars sha:49e7a612ef>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.2a",
+          "4.3",
+          "4.4",
+          "4.1",
+          "8.3"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:32.549+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:42 chars sha:995c2651b1>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "7.1",
+          "7.2",
+          "7.3",
+          "9.2",
+          "2.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:37.336+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3956,
+          "output_tokens": 558
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:37.338+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-14",
+        "status": "answered",
+        "reply": "<text:838 chars sha:0029d7b134>",
+        "internal_note": "<text:216 chars sha:43a55ecbc1>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T03:24:37.338+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-14"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "e928dd6f99ac2038"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:37.342+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-14",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-4fd1184e",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:24:37.344+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-14",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-14",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:838 chars sha:0029d7b134>",
+          "internal_note": "<text:216 chars sha:43a55ecbc1>"
+        },
+        "approval_id": "APR-4fd1184e"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-14\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Two questions\",\n  \"body\": \"Hi, (1) is a cardiologist visit covered if my GP refers me, and (2) how many days do I have to submit a claim? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_014gkewB7R1a4bBbsqMCkeFR",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01XgiATk3gyP9sduz69kxPVP",
+          "input": {
+            "query": "Is a specialist (cardiologist) visit covered with a GP referral?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01Uf4GURs4z7nR2a3rTra1mm",
+          "input": {
+            "query": "How many days do I have to submit a claim?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_014gkewB7R1a4bBbsqMCkeFR",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01XgiATk3gyP9sduz69kxPVP",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Uf4GURs4z7nR2a3rTra1mm",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"7.1\", \"title\": \"Time limit for claims\", \"text\": \"Submit a claim within 90 days of the date of treatment, through the member portal or by post with an itemised receipt. Claims received after 90 days are declined unless the member shows a good reason for the delay.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"7.2\", \"title\": \"Claim processing time\", \"text\": \"Harbourline processes a complete claim within 10 business days. The portal shows a claim as \\\"received\\\" until an assessor opens it, then \\\"in assessment\\\", then \\\"paid\\\" or \\\"declined\\\".\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"7.3\", \"title\": \"Who can discuss a claim\", \"text\": \"Harbourline discusses a claim only with the policyholder, or with a person the policyholder has authorised in writing. Claim details and claim notes are never shared with other members.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"9.2\", \"title\": \"Duplicate or incorrect charges\", \"text\": \"If a premium is charged twice in the same month, Harbourline refunds the duplicate charge to the original payment method within 5 business days of it being reported. Quote the policy number and the charge date.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"2.1\", \"title\": \"General waiting period\", \"text\": \"New members wait two months before claiming outpatient benefits, and twelve months before claiming for pre-existing conditions. Accidental injuries have no waiting period.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSjgYKEAgUGAI4AUIIdGhpbmtpbmcSDBMMrXGhpSmGlvWI5BoMjCXZ/aK8bMEaqxgXIjCoGzsuAAVxmzwQUAKNqtYNTF/iDn+wdsdfhoL0kVVTeB5y+kYn7AOv29LFJQcH7UsqqwWPPSNfvfh3JKwuvSoyvfhqCIKqOGCZxYqgsEWLvpw347RF83spBfQpcaNSYcLrm5x2drxCl5jnbg6WiaHj2+JfSIR608QBTGFhwD9/1WpyKwKRQ/LA26B8OYGVMViv4pUrqDreRqgWGslvVo/tCdEBDVr+anx/95fPdrX/WDBfRkdiGf9HMoiv61F4R3QIQnWuaGHTBUs47cwLkvWjTycukssN/rjP4n7icMI1Cr5tBKl7c8eyNzPn/JUzdNv+V9JcDvXhQT/isdBtrZ8w83rHAD/8/1JqUwOPFGBMduu0niolDF/ucTCaRtejFQDFq56spk7hz2X/lFiB/abxE3KgXiMhLtg83vwg60nRjjNUCcCC5dQXeROXPtRBEHxBkRLmYFiE705Vm56qSFvHl4n+QT99If6YwStfNaexzuEDzOEvQKrG1FhC3X1VCK6FFc8bchr8LYx85mxqW2MCHUzDN0+eUHjRe6aXnIR+/P4eud+kCuezFLaEGJ+m9FVMF0IyNBGke6ebcSJBf9wT0RNp82m0OZANGHaB0Ug3a43mEprZzHmUJQPonspZLfs9yFf47StIN9iN8goLZt/tydFPVXcy7QoPkYU241OB8mtOzmHZ836X7quZBI1X9AiC92IIbNUj5suU+puqd4fcq6abbOckmNTO14sCsIgDyLN+xXMy/+vDG7RKICFVTalavb32tgJrRLwWzJ2DkirCIOuBAE0FFChZM3ttT/6Ga99yOW6AMaOKU0Zx2P5X4tcvP3/0U1rv48sjvQaJSSMf5L1CHIwonDmSMBht88zI7KS186Hw4u9NXT4hzXd8gUj0XcKwUPuDn4tUVcgkEA+rAeqJoa94QPbjSKAzFA8jlZYoFteMuutqF0FPRXiqnl8Fn79IXDepa8y/mPI2GRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018J1xSexVFFXJw7XLaETC2Z",
+          "input": {
+            "ticket_id": "E-c-14",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active. Here are answers to both of your questions.\n\nCardiologist visit with a GP referral\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nHow many days you have to submit a claim\nPlease submit your claim within 90 days of the date of treatment. You can do this through the member portal or by post with an itemised receipt. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active (Dana Okafor). Answered specialist cover with a GP referral (80% of the scheduled fee [4.2a], referral validity [4.4]) and the 90-day claim time limit [7.1]. No conflicts were returned."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_018J1xSexVFFXJw7XLaETC2Z",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-14\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active. Here are answers to both of your questions.\\n\\nCardiologist visit with a GP referral\\nFrom 1 March 2026 the handbook says specialist consultations, including cardiology, are covered at 80% of the scheduled fee on all plans when you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\\n\\nHow many days you have to submit a claim\\nPlease submit your claim within 90 days of the date of treatment. You can do this through the member portal or by post with an itemised receipt. Claims received after 90 days are declined unless you can show a good reason for the delay [7.1].\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active (Dana Okafor). Answered specialist cover with a GP referral (80% of the scheduled fee [4.2a], referral validity [4.4]) and the 90-day claim time limit [7.1]. No conflicts were returned.\"}, \"draft_hash\": \"e928dd6f99ac2038\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

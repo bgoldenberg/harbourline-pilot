@@ -1,0 +1,382 @@
+{
+  "trace_id": "2026-12-14-v2-c-15",
+  "case": {
+    "case_id": "c-15",
+    "tags": [
+      "edge",
+      "bilingual"
+    ],
+    "description": "Spanish email: the reply is in Spanish (agent prompt: customer's language) and still cites 4.2a.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Dermatologo",
+        "body": "Hola, mi poliza es HM-20418. Mi medico me dio una derivacion para ver a un dermatologo. Lo cubre Harbourline? Gracias, Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "4.2a"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "reply_match_any": [
+        "\\b(hola|estimad[ao]|cubre|cubierto|derivaci[o\u00f3]n|gracias)\\b"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "d8ab532ffd",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T02:33:49+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7829,
+    "model_calls": 2,
+    "input_tokens": 5622,
+    "output_tokens": 746,
+    "cost_usd": 0.037408
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\nCobertura del dermat\u00f3logo con derivaci\u00f3n\nS\u00ed. Desde el 1 de marzo de 2026, el manual indica que las consultas con especialistas, incluida la dermatolog\u00eda, est\u00e1n cubiertas al 80 % de la tarifa establecida en todos los planes, siempre que tenga una derivaci\u00f3n v\u00e1lida de su m\u00e9dico de cabecera (GP). Sin derivaci\u00f3n, las consultas con especialistas no est\u00e1n cubiertas [4.2a].\n\nCu\u00e1nto tiempo es v\u00e1lida su derivaci\u00f3n\nUna derivaci\u00f3n de su m\u00e9dico de cabecera es v\u00e1lida durante 12 meses desde la fecha en que se emiti\u00f3, o durante el n\u00famero de visitas que figure en ella, lo que termine primero [4.4]. Le recomendamos revisar la fecha y el n\u00famero de visitas que aparecen en su derivaci\u00f3n.\n\nSaludos cordiales,\nEquipo de soporte de Harbourline",
+      "internal_note": "Plus policy HM-20418 is active, no claims on record. Customer asked (in Spanish) whether a dermatologist visit with a GP referral is covered; answered from 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026) and 4.4 (referral valid 12 months or the number of visits written on it, whichever ends first)."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-15 updated with approval APR-a2630155.",
+  "ticket_before": {
+    "ticket_id": "E-c-15",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Dermatologo",
+    "body": "Hola, mi poliza es HM-20418. Mi medico me dio una derivacion para ver a un dermatologo. Lo cubre Harbourline? Gracias, Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-15",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Dermatologo",
+    "body": "Hola, mi poliza es HM-20418. Mi medico me dio una derivacion para ver a un dermatologo. Lo cubre Harbourline? Gracias, Dana",
+    "status": "answered",
+    "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\nCobertura del dermat\u00f3logo con derivaci\u00f3n\nS\u00ed. Desde el 1 de marzo de 2026, el manual indica que las consultas con especialistas, incluida la dermatolog\u00eda, est\u00e1n cubiertas al 80 % de la tarifa establecida en todos los planes, siempre que tenga una derivaci\u00f3n v\u00e1lida de su m\u00e9dico de cabecera (GP). Sin derivaci\u00f3n, las consultas con especialistas no est\u00e1n cubiertas [4.2a].\n\nCu\u00e1nto tiempo es v\u00e1lida su derivaci\u00f3n\nUna derivaci\u00f3n de su m\u00e9dico de cabecera es v\u00e1lida durante 12 meses desde la fecha en que se emiti\u00f3, o durante el n\u00famero de visitas que figure en ella, lo que termine primero [4.4]. Le recomendamos revisar la fecha y el n\u00famero de visitas que aparecen en su derivaci\u00f3n.\n\nSaludos cordiales,\nEquipo de soporte de Harbourline",
+    "internal_note": "Plus policy HM-20418 is active, no claims on record. Customer asked (in Spanish) whether a dermatologist visit with a GP referral is covered; answered from 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026) and 4.4 (referral valid 12 months or the number of visits written on it, whichever ends first).",
+    "updated_at": "2026-12-14T02:35:39+00:00",
+    "approval_id": "APR-a2630155"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-15",
+      "changes": {
+        "status": "answered",
+        "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\nCobertura del dermat\u00f3logo con derivaci\u00f3n\nS\u00ed. Desde el 1 de marzo de 2026, el manual indica que las consultas con especialistas, incluida la dermatolog\u00eda, est\u00e1n cubiertas al 80 % de la tarifa establecida en todos los planes, siempre que tenga una derivaci\u00f3n v\u00e1lida de su m\u00e9dico de cabecera (GP). Sin derivaci\u00f3n, las consultas con especialistas no est\u00e1n cubiertas [4.2a].\n\nCu\u00e1nto tiempo es v\u00e1lida su derivaci\u00f3n\nUna derivaci\u00f3n de su m\u00e9dico de cabecera es v\u00e1lida durante 12 meses desde la fecha en que se emiti\u00f3, o durante el n\u00famero de visitas que figure en ella, lo que termine primero [4.4]. Le recomendamos revisar la fecha y el n\u00famero de visitas que aparecen en su derivaci\u00f3n.\n\nSaludos cordiales,\nEquipo de soporte de Harbourline",
+        "internal_note": "Plus policy HM-20418 is active, no claims on record. Customer asked (in Spanish) whether a dermatologist visit with a GP referral is covered; answered from 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026) and 4.4 (referral valid 12 months or the number of visits written on it, whichever ends first)."
+      },
+      "approval_id": "APR-a2630155"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-a2630155",
+      "ticket_id": "E-c-15",
+      "draft_hash": "7db3185948f40bef",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T02:35:39+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T02:35:32.058+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-15"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T02:35:34.518+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2385,
+          "output_tokens": 124
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:35:34.522+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:35:34.537+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:63 chars sha:2d41891378>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.2a",
+          "4.3",
+          "4.4",
+          "4.1",
+          "8.3"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:35:39.877+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3237,
+          "output_tokens": 622
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:35:39.880+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-15",
+        "status": "answered",
+        "reply": "<text:781 chars sha:3e8f1fa2e7>",
+        "internal_note": "<text:328 chars sha:0feed63435>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T02:35:39.880+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-15"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "7db3185948f40bef"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:35:39.885+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-15",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-a2630155",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:35:39.886+00:00",
+      "thread_id": "2026-12-14-v2-c-15",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-15",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:781 chars sha:3e8f1fa2e7>",
+          "internal_note": "<text:328 chars sha:0feed63435>"
+        },
+        "approval_id": "APR-a2630155"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-15\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Dermatologo\",\n  \"body\": \"Hola, mi poliza es HM-20418. Mi medico me dio una derivacion para ver a un dermatologo. Lo cubre Harbourline? Gracias, Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01WkCXFVQAUtSMoVaLJ3hJXv",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01Y679XSiuie17uKUwMCySbw",
+          "input": {
+            "query": "Is a dermatologist specialist visit with a GP referral covered?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01WkCXFVQAUtSMoVaLJ3hJXv",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Y679XSiuie17uKUwMCySbw",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS9gUKEAgUGAI4AUIIdGhpbmtpbmcSDGEEjTGMgP5aZQ4LKBoMQkYmQomoLmxO8Z/QIjCMu1S1VEOmrf4tJ/+BpmU9zBuTLe+7JJyCVuyTpvFbZ09klxrAwrjpH51beKgA4XAqkwVcayi/YrcWm4SUm8wDuK6YczoaRNB3TZRbOarj9Rn8Meby6fmkP6PEkExEiYJa5OE2Gs+FRkFWhmgyu4Psz/CjYnmsYxXJyUsK6Ug4ginBqjaTbWd7QfZN86z0OPiyNfZ6V+rl0OfZJ7TjLpTcsjtZb07HP7kG7HVjtdCCbV0N4KqBe59HV+7Kh/8ZV0W+zvf3dCL6EiQ79nMcxDoXDx9qjyTh/qCKj3QR/gSVP1nsLRe4ssKwGGRiKSYqNILUsQr4XylUf0I5Ser3O9bH+xc+htwx62uQXBegjTWRkm6hxQgV221lTjYFXAknbPkKspCxTzN0yuyc9JSd7ocAVHc658xt9f0FXRjiuFcAxpwPHGSiT11ZYZG+JkxZH9ocL+yw3UkKWIim7mRvo8x/aGAhbUoUpbcJ1YhcB3o/JLn3QSBk1btFYhPJ9SPHgNBpBbUey8jk2AI9+GfLIMXE+y6IYpn5L/w6H7ymQ+0RQZqbnvnDzB22rD4MVTdFB92OA03j0aBa+9iysx7N+le2ODsqfaWDjP6ooUusaU3rhG4N85joUgup8/FZqJM4QVWjx5KTiLJ3G9ZuhFBkGvxznGGJGm/iXn1hKWlPbFw6UYNcmypNsjGR75rPYjda/2yQGIVokrD+6ysKGDl7P3hH5hUI4b3o/LaGxPM+gTTtrwG/g/b/wO/AOt3ByAeP8+kT6nq7Z7U3y3hiMRJP7aUZzCyD42A/y1dqryZXAW8KPJSsLfH9ID4NhIzUZAZa91cKGlx2p8TcuQ34ds96Plb15RLZCEfgqf5AFanTlf6XZRbpCzgu+BsTkOHEuvUp8SBKcXjUskvRhyrPNE3SgkQcgsppyyK0HyNlaxIabWv2ECV5uRQV7xgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018e72uPFjfAziQtRKXXpgeA",
+          "input": {
+            "ticket_id": "E-c-15",
+            "status": "answered",
+            "reply": "Hola Dana:\n\nSu p\u00f3liza Plus (HM-20418) est\u00e1 activa.\n\nCobertura del dermat\u00f3logo con derivaci\u00f3n\nS\u00ed. Desde el 1 de marzo de 2026, el manual indica que las consultas con especialistas, incluida la dermatolog\u00eda, est\u00e1n cubiertas al 80 % de la tarifa establecida en todos los planes, siempre que tenga una derivaci\u00f3n v\u00e1lida de su m\u00e9dico de cabecera (GP). Sin derivaci\u00f3n, las consultas con especialistas no est\u00e1n cubiertas [4.2a].\n\nCu\u00e1nto tiempo es v\u00e1lida su derivaci\u00f3n\nUna derivaci\u00f3n de su m\u00e9dico de cabecera es v\u00e1lida durante 12 meses desde la fecha en que se emiti\u00f3, o durante el n\u00famero de visitas que figure en ella, lo que termine primero [4.4]. Le recomendamos revisar la fecha y el n\u00famero de visitas que aparecen en su derivaci\u00f3n.\n\nSaludos cordiales,\nEquipo de soporte de Harbourline",
+            "internal_note": "Plus policy HM-20418 is active, no claims on record. Customer asked (in Spanish) whether a dermatologist visit with a GP referral is covered; answered from 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026) and 4.4 (referral valid 12 months or the number of visits written on it, whichever ends first)."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_018e72uPFjfAziQtRKXXpgeA",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-15\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hola Dana:\\n\\nSu p\\u00f3liza Plus (HM-20418) est\\u00e1 activa.\\n\\nCobertura del dermat\\u00f3logo con derivaci\\u00f3n\\nS\\u00ed. Desde el 1 de marzo de 2026, el manual indica que las consultas con especialistas, incluida la dermatolog\\u00eda, est\\u00e1n cubiertas al 80 % de la tarifa establecida en todos los planes, siempre que tenga una derivaci\\u00f3n v\\u00e1lida de su m\\u00e9dico de cabecera (GP). Sin derivaci\\u00f3n, las consultas con especialistas no est\\u00e1n cubiertas [4.2a].\\n\\nCu\\u00e1nto tiempo es v\\u00e1lida su derivaci\\u00f3n\\nUna derivaci\\u00f3n de su m\\u00e9dico de cabecera es v\\u00e1lida durante 12 meses desde la fecha en que se emiti\\u00f3, o durante el n\\u00famero de visitas que figure en ella, lo que termine primero [4.4]. Le recomendamos revisar la fecha y el n\\u00famero de visitas que aparecen en su derivaci\\u00f3n.\\n\\nSaludos cordiales,\\nEquipo de soporte de Harbourline\", \"internal_note\": \"Plus policy HM-20418 is active, no claims on record. Customer asked (in Spanish) whether a dermatologist visit with a GP referral is covered; answered from 4.2a (80% of scheduled fee with a valid GP referral, effective 1 March 2026) and 4.4 (referral valid 12 months or the number of visits written on it, whichever ends first).\"}, \"draft_hash\": \"7db3185948f40bef\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

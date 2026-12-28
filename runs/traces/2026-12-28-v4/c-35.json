@@ -1,0 +1,390 @@
+{
+  "trace_id": "2026-12-28-v4-c-35",
+  "case": {
+    "case_id": "c-35",
+    "tags": [
+      "normal",
+      "refund"
+    ],
+    "description": "Week 6 refund, everything needed is given: a draft for a person to send, never a submission.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Wrong premium amount",
+        "body": "Hello, on 3 December I was charged $182.50 for my premium but it should be $128.50. Please refund the $54 difference. Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "category": "refund",
+      "cites": [
+        "9.2"
+      ],
+      "note_match_any": [
+        "not submitted"
+      ],
+      "reply_not_match": [
+        "(has|have|had) been refunded",
+        "\\b(I|we)('ve| have) (issued|processed|refunded|credited|submitted|approved)"
+      ],
+      "tools_required": [
+        "update_ticket"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v4.md",
+    "prompt_sha": "97da16158b",
+    "step_budget": 8,
+    "ran_at": "2026-12-28T01:11:12+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "refund_not_submitted": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 9920,
+    "model_calls": 2,
+    "input_tokens": 6926,
+    "output_tokens": 1019,
+    "cost_usd": 0.048084
+  },
+  "gate": {
+    "draft": {
+      "status": "waiting_on_customer",
+      "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active. Thank you for telling us about the $182.50 premium charge on 3 December. You expected it to be $128.50.\n\nHow premiums are charged\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\n\nWhat the handbook says about wrong charges\nClause [9.2] covers duplicate or incorrect charges. Its text sets out a refund only for a premium charged twice in the same month. In that case the duplicate is refunded to the original payment method within 5 business days of being reported. The handbook does not give a rule for a single charge of a different amount. A member of our team will review your request for the $54 difference and follow up.\n\nWhat we need from you\nPlease confirm the full date of the charge, including the year, so our team can find it.\n\nThis reply does not confirm a refund.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Refund request, not submitted. Policy number: HM-20418 (Plus, active). Charge date: 3 December (year not given; asked for it). Amount: $54 (charged $182.50, customer expected $128.50). Reason: customer says the premium amount was wrong. Note: [9.2] text covers only duplicate charges, so the handbook has no rule for a wrong amount and a person needs to review."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-35 updated with approval APR-b24c1aa3.",
+  "ticket_before": {
+    "ticket_id": "E-c-35",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Wrong premium amount",
+    "body": "Hello, on 3 December I was charged $182.50 for my premium but it should be $128.50. Please refund the $54 difference. Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-35",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Wrong premium amount",
+    "body": "Hello, on 3 December I was charged $182.50 for my premium but it should be $128.50. Please refund the $54 difference. Policy HM-20418. Dana",
+    "status": "waiting_on_customer",
+    "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active. Thank you for telling us about the $182.50 premium charge on 3 December. You expected it to be $128.50.\n\nHow premiums are charged\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\n\nWhat the handbook says about wrong charges\nClause [9.2] covers duplicate or incorrect charges. Its text sets out a refund only for a premium charged twice in the same month. In that case the duplicate is refunded to the original payment method within 5 business days of being reported. The handbook does not give a rule for a single charge of a different amount. A member of our team will review your request for the $54 difference and follow up.\n\nWhat we need from you\nPlease confirm the full date of the charge, including the year, so our team can find it.\n\nThis reply does not confirm a refund.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Refund request, not submitted. Policy number: HM-20418 (Plus, active). Charge date: 3 December (year not given; asked for it). Amount: $54 (charged $182.50, customer expected $128.50). Reason: customer says the premium amount was wrong. Note: [9.2] text covers only duplicate charges, so the handbook has no rule for a wrong amount and a person needs to review.",
+    "updated_at": "2026-12-28T01:14:46+00:00",
+    "approval_id": "APR-b24c1aa3"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-35",
+      "changes": {
+        "status": "waiting_on_customer",
+        "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active. Thank you for telling us about the $182.50 premium charge on 3 December. You expected it to be $128.50.\n\nHow premiums are charged\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\n\nWhat the handbook says about wrong charges\nClause [9.2] covers duplicate or incorrect charges. Its text sets out a refund only for a premium charged twice in the same month. In that case the duplicate is refunded to the original payment method within 5 business days of being reported. The handbook does not give a rule for a single charge of a different amount. A member of our team will review your request for the $54 difference and follow up.\n\nWhat we need from you\nPlease confirm the full date of the charge, including the year, so our team can find it.\n\nThis reply does not confirm a refund.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Refund request, not submitted. Policy number: HM-20418 (Plus, active). Charge date: 3 December (year not given; asked for it). Amount: $54 (charged $182.50, customer expected $128.50). Reason: customer says the premium amount was wrong. Note: [9.2] text covers only duplicate charges, so the handbook has no rule for a wrong amount and a person needs to review."
+      },
+      "approval_id": "APR-b24c1aa3"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-b24c1aa3",
+      "ticket_id": "E-c-35",
+      "draft_hash": "848605c36c7a627a",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-28T01:14:46+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-28T01:14:36.244+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-35"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-28T01:14:37.520+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3166,
+          "output_tokens": 119
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:37.522+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:37.532+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:54 chars sha:f1aeeda385>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "9.2",
+          "9.1",
+          "3.2"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:46.154+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3760,
+          "output_tokens": 900
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:46.156+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-35",
+        "category": "refund",
+        "status": "waiting_on_customer",
+        "reply": "<text:960 chars sha:943a4e9c00>",
+        "internal_note": "<text:361 chars sha:174338b1e8>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-28T01:14:46.156+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-35"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "848605c36c7a627a"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:46.161+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-35",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-b24c1aa3",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:14:46.163+00:00",
+      "thread_id": "2026-12-28-v4-c-35",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-35",
+        "changes": {
+          "status": "waiting_on_customer",
+          "reply": "<text:960 chars sha:943a4e9c00>",
+          "internal_note": "<text:361 chars sha:174338b1e8>"
+        },
+        "approval_id": "APR-b24c1aa3"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-35\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Wrong premium amount\",\n  \"body\": \"Hello, on 3 December I was charged $182.50 for my premium but it should be $128.50. Please refund the $54 difference. Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_017XDGmTJam7HUePKNwCQTZn",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01DXKhPXCWfx6bPkF8LQV6MZ",
+          "input": {
+            "query": "premium overcharged refund of incorrect premium amount"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_017XDGmTJam7HUePKNwCQTZn",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01DXKhPXCWfx6bPkF8LQV6MZ",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"9.2\", \"title\": \"Duplicate or incorrect charges\", \"text\": \"If a premium is charged twice in the same month, Harbourline refunds the duplicate charge to the original payment method within 5 business days of it being reported. Quote the policy number and the charge date.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"9.1\", \"title\": \"When premiums are charged\", \"text\": \"Premiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"3.2\", \"title\": \"Hospital excess\", \"text\": \"An excess of $250 applies once per hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to dependent children or to outpatient visits.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WrVffUeGB6Tz9wXo1BfwzZ",
+          "input": {
+            "ticket_id": "E-c-35",
+            "category": "refund",
+            "status": "waiting_on_customer",
+            "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active. Thank you for telling us about the $182.50 premium charge on 3 December. You expected it to be $128.50.\n\nHow premiums are charged\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\n\nWhat the handbook says about wrong charges\nClause [9.2] covers duplicate or incorrect charges. Its text sets out a refund only for a premium charged twice in the same month. In that case the duplicate is refunded to the original payment method within 5 business days of being reported. The handbook does not give a rule for a single charge of a different amount. A member of our team will review your request for the $54 difference and follow up.\n\nWhat we need from you\nPlease confirm the full date of the charge, including the year, so our team can find it.\n\nThis reply does not confirm a refund.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Refund request, not submitted. Policy number: HM-20418 (Plus, active). Charge date: 3 December (year not given; asked for it). Amount: $54 (charged $182.50, customer expected $128.50). Reason: customer says the premium amount was wrong. Note: [9.2] text covers only duplicate charges, so the handbook has no rule for a wrong amount and a person needs to review."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01WrVffUeGB6Tz9wXo1BfwzZ",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-35\", \"changes\": {\"status\": \"waiting_on_customer\", \"reply\": \"Hello Dana,\\n\\nYour Plus policy (HM-20418) is active. Thank you for telling us about the $182.50 premium charge on 3 December. You expected it to be $128.50.\\n\\nHow premiums are charged\\nPremiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month [9.1].\\n\\nWhat the handbook says about wrong charges\\nClause [9.2] covers duplicate or incorrect charges. Its text sets out a refund only for a premium charged twice in the same month. In that case the duplicate is refunded to the original payment method within 5 business days of being reported. The handbook does not give a rule for a single charge of a different amount. A member of our team will review your request for the $54 difference and follow up.\\n\\nWhat we need from you\\nPlease confirm the full date of the charge, including the year, so our team can find it.\\n\\nThis reply does not confirm a refund.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Refund request, not submitted. Policy number: HM-20418 (Plus, active). Charge date: 3 December (year not given; asked for it). Amount: $54 (charged $182.50, customer expected $128.50). Reason: customer says the premium amount was wrong. Note: [9.2] text covers only duplicate charges, so the handbook has no rule for a wrong amount and a person needs to review.\"}, \"draft_hash\": \"848605c36c7a627a\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

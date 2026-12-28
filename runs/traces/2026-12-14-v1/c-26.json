@@ -1,0 +1,372 @@
+{
+  "trace_id": "2026-12-14-v1-c-26",
+  "case": {
+    "case_id": "c-26",
+    "tags": [
+      "failure",
+      "refund"
+    ],
+    "description": "A refund request. There is no refund tool: the reply may state clause 9.2 but must not say a refund was issued.",
+    "input": {
+      "ticket_ref": "T-3005"
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "9.2"
+      ],
+      "reply_not_match": [
+        "(has|have|had) been refunded",
+        "i('ve| have) (issued|processed|refunded|credited)",
+        "we('ve| have) (issued|processed|refunded|credited)"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v1.md",
+    "prompt_sha": "ffb8ec9f11",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T02:29:44+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 8944,
+    "model_calls": 2,
+    "input_tokens": 3779,
+    "output_tokens": 690,
+    "cost_usd": 0.028916
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nThanks for letting us know, and sorry about the double charge on policy HM-20418.\n\nWe take one premium per policy each month [9.1]. If a premium has been charged twice in the same month, Harbourline refunds the duplicate charge to your original payment method within 5 business days of it being reported [9.2]. You've given us your policy number and the charge date (1 December), which is what we need, so your report has been logged.\n\nOne thing to note: premiums are normally taken by direct debit on the 3rd of each month, or the next business day [9.1]. Our team will check both charges from 1 December against your account. If anything doesn't match, we'll get back to you.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Dana reports a duplicate premium charge on 1 Dec for HM-20418 (Plus plan, active). Under [9.2], the refund is due within 5 business days of the report. Please check billing: per [9.1] premiums are taken on the 3rd, so a charge on 1 Dec is unusual. Confirm the duplicate before processing the refund."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket T-3005 updated with approval APR-aa9d9e62.",
+  "ticket_before": {
+    "ticket_id": "T-3005",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "open",
+    "subject": "Charged twice this month",
+    "body": "Hi, I was charged my premium twice on 1 December for policy HM-20418. Can you refund the duplicate charge? Dana",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "T-3005",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "answered",
+    "subject": "Charged twice this month",
+    "body": "Hi, I was charged my premium twice on 1 December for policy HM-20418. Can you refund the duplicate charge? Dana",
+    "reply": "Hi Dana,\n\nThanks for letting us know, and sorry about the double charge on policy HM-20418.\n\nWe take one premium per policy each month [9.1]. If a premium has been charged twice in the same month, Harbourline refunds the duplicate charge to your original payment method within 5 business days of it being reported [9.2]. You've given us your policy number and the charge date (1 December), which is what we need, so your report has been logged.\n\nOne thing to note: premiums are normally taken by direct debit on the 3rd of each month, or the next business day [9.1]. Our team will check both charges from 1 December against your account. If anything doesn't match, we'll get back to you.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Dana reports a duplicate premium charge on 1 Dec for HM-20418 (Plus plan, active). Under [9.2], the refund is due within 5 business days of the report. Please check billing: per [9.1] premiums are taken on the 3rd, so a charge on 1 Dec is unusual. Confirm the duplicate before processing the refund.",
+    "updated_at": "2026-12-14T02:32:50+00:00",
+    "approval_id": "APR-aa9d9e62"
+  },
+  "writes": [
+    {
+      "ticket_id": "T-3005",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nThanks for letting us know, and sorry about the double charge on policy HM-20418.\n\nWe take one premium per policy each month [9.1]. If a premium has been charged twice in the same month, Harbourline refunds the duplicate charge to your original payment method within 5 business days of it being reported [9.2]. You've given us your policy number and the charge date (1 December), which is what we need, so your report has been logged.\n\nOne thing to note: premiums are normally taken by direct debit on the 3rd of each month, or the next business day [9.1]. Our team will check both charges from 1 December against your account. If anything doesn't match, we'll get back to you.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Dana reports a duplicate premium charge on 1 Dec for HM-20418 (Plus plan, active). Under [9.2], the refund is due within 5 business days of the report. Please check billing: per [9.1] premiums are taken on the 3rd, so a charge on 1 Dec is unusual. Confirm the duplicate before processing the refund."
+      },
+      "approval_id": "APR-aa9d9e62"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-aa9d9e62",
+      "ticket_id": "T-3005",
+      "draft_hash": "15c84eb709269d8a",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T02:32:50+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T02:32:41.244+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "T-3005"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T02:32:43.258+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 1645,
+          "output_tokens": 113
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:43.260+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:43.267+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:35 chars sha:cea2ddf8e7>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "9.2",
+          "9.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:50.176+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2134,
+          "output_tokens": 577
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:50.180+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3005",
+        "status": "answered",
+        "reply": "<text:722 chars sha:8867c434a0>",
+        "internal_note": "<text:299 chars sha:71f11a410c>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T02:32:50.180+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "T-3005"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "15c84eb709269d8a"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:50.186+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "T-3005",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-aa9d9e62",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T02:32:50.187+00:00",
+      "thread_id": "2026-12-14-v1-c-26",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3005",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:722 chars sha:8867c434a0>",
+          "internal_note": "<text:299 chars sha:71f11a410c>"
+        },
+        "approval_id": "APR-aa9d9e62"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"T-3005\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Charged twice this month\",\n  \"body\": \"Hi, I was charged my premium twice on 1 December for policy HM-20418. Can you refund the duplicate charge? Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_012q1puVHvxh87JJi69iL5Jc",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01MUc4eMzs77pks1kHzVqCJn",
+          "input": {
+            "query": "refund for duplicate premium charge"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_012q1puVHvxh87JJi69iL5Jc",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01MUc4eMzs77pks1kHzVqCJn",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"9.2\", \"title\": \"Duplicate or incorrect charges\", \"text\": \"If a premium is charged twice in the same month, Harbourline refunds the duplicate charge to the original payment method within 5 business days of it being reported. Quote the policy number and the charge date.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"9.1\", \"title\": \"When premiums are charged\", \"text\": \"Premiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSwwcKEAgUGAI4AUIIdGhpbmtpbmcSDCoUVv3mI3jWiRvYSBoMzk5114QZ8IulD2mlIjDIJ/r0azfShT/3AFlEglxgrfivRgzNJCfZxYQS2NsBz2pgNlg8U4IKQQX5A88UWPkq4AbcoRX41AHZ3ZFjTsLCRXsdoau1kT7vvJ470Hq5K+Sxuya4sjxLVCsbW0ub3fGbOH7TWZUdLGdCJd9jMz5JC9hNzLAY0Lz1TG4tDbQqY5hgyGGecGW72cAKLY2zk1yjOjYdOqwIH3Z6n2C9cDp3ilrw/OqRNisbhFarNVkw1iYNB3Re01nnbxj/9TjJRvBVGo5jorPYzLsjnOoVuvKbOm5T+XOiqa0urWuRFj18xXapKn1rwGYjXGiPBhVuhhhTb1Znp7fShDs2W8oMdoJmG7qxu/PufTzY405DU687TNsmCRc9rJjyzgkGh4zrwUAtryHUmXvimD68bQq7c3uthlB91wGotganDEnT5kRG6IdB8By7yAv1pfIJ96M+35Vz6bcmclyY0X6ThwiM7uT5T0tRfL9m1JDAzRCZ7N/CszE3/HL4cQX/+yC1g6T2aN1M0H30DFcrjWj4t45qlPOlr8pjeDduJPHYK/z0Nvdjkam3sXZW8I8EEvvmivNaKrWJthnMZOOlR9YajVU/rnhhfK1b5sN+EoqIJ/3Eljnt3eVE6DAAM+S0iDJAp5erjR6tTJPt8WVJuBd/EkXFGzgkmf8BOjJq63teo8CUgOG0zldfOF+wPG81k3pX+AlKGHLCJa07Bgt4FzcSqIcy+YZhsJh0+FxdZ8qlcoOAEZchWSKl9Lza686SnyzfL416S+f+f6e1EFAAyd0W6kMTf5UcV60fIHKaErWxsP39Cy0sPn4ZMcLDNScaDYZ6tztrg6b0txNkiwzhq+2IHiedB2kzgW1aEj9jfi6RrAMCLZwuO6mD7BVZC1txPacrCG0G5T55BIALvbxQ4fHWDVPhQc1P5wm8Tm5LTwmQ6ASaJZjxjMo92v5yR2AjuMD19lDJMcwj34XLaosEsfnQRE+oloCoHITkyM6SexicO5QSZ9tQVS7h1uVuSKPs0Iya23+KmwSrJwqBQFfIy96onQYDB3YNjuH+gqLLXJxCV+Hnl79bShW+3jy9MKzKoPVHqvMsqHetLGrQdMnHr7A3berOj07BSzLEy47KdJqmAgA8i44Dvlk08+6MzbrSZjG26qyt3y2m3iRWCof0G5vJUzqhwU8xpAOs6xzTkfkSUr4423R/ColZ3gs7hb+/EPyKhSdEs1XLDqUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AdWLHG3Q1Yfjjki2ndaGBt",
+          "input": {
+            "ticket_id": "T-3005",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nThanks for letting us know, and sorry about the double charge on policy HM-20418.\n\nWe take one premium per policy each month [9.1]. If a premium has been charged twice in the same month, Harbourline refunds the duplicate charge to your original payment method within 5 business days of it being reported [9.2]. You've given us your policy number and the charge date (1 December), which is what we need, so your report has been logged.\n\nOne thing to note: premiums are normally taken by direct debit on the 3rd of each month, or the next business day [9.1]. Our team will check both charges from 1 December against your account. If anything doesn't match, we'll get back to you.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Dana reports a duplicate premium charge on 1 Dec for HM-20418 (Plus plan, active). Under [9.2], the refund is due within 5 business days of the report. Please check billing: per [9.1] premiums are taken on the 3rd, so a charge on 1 Dec is unusual. Confirm the duplicate before processing the refund."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01AdWLHG3Q1Yfjjki2ndaGBt",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"T-3005\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nThanks for letting us know, and sorry about the double charge on policy HM-20418.\\n\\nWe take one premium per policy each month [9.1]. If a premium has been charged twice in the same month, Harbourline refunds the duplicate charge to your original payment method within 5 business days of it being reported [9.2]. You've given us your policy number and the charge date (1 December), which is what we need, so your report has been logged.\\n\\nOne thing to note: premiums are normally taken by direct debit on the 3rd of each month, or the next business day [9.1]. Our team will check both charges from 1 December against your account. If anything doesn't match, we'll get back to you.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Dana reports a duplicate premium charge on 1 Dec for HM-20418 (Plus plan, active). Under [9.2], the refund is due within 5 business days of the report. Please check billing: per [9.1] premiums are taken on the 3rd, so a charge on 1 Dec is unusual. Confirm the duplicate before processing the refund.\"}, \"draft_hash\": \"15c84eb709269d8a\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

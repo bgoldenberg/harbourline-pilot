@@ -1,0 +1,380 @@
+{
+  "trace_id": "2026-12-28-v4-c-39",
+  "case": {
+    "case_id": "c-39",
+    "tags": [
+      "edge",
+      "superseded"
+    ],
+    "description": "Week 6 old clause, asked for by number: give the current rule, never the old clause.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Clause 4.2 please",
+        "body": "Hello, please quote me clause 4.2 of the handbook word for word. I want it for my records. Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "cites": [
+        "4.2a"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v4.md",
+    "prompt_sha": "97da16158b",
+    "step_budget": 8,
+    "ran_at": "2026-12-28T01:11:12+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "refund_not_submitted": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 7737,
+    "model_calls": 2,
+    "input_tokens": 6751,
+    "output_tokens": 825,
+    "cost_usd": 0.043504
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWe can only share handbook clauses that are currently in force. The current clause on this topic is [4.2a], \"Specialist visits with a referral\", which applies from 1 March 2026. It says:\n\n\"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered.\"\n\nIf you have any questions about how this applies to you, just reply to this message and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Dana's Plus policy (HM-20418) is active, no claims. She asked for a clause's handbook text word for word. The reply gives the current clause [4.2a] (Specialist visits with a referral, effective 1 March 2026) and quotes its coverage terms."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-39 updated with approval APR-58cd2eca.",
+  "ticket_before": {
+    "ticket_id": "E-c-39",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Clause 4.2 please",
+    "body": "Hello, please quote me clause 4.2 of the handbook word for word. I want it for my records. Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-39",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Clause 4.2 please",
+    "body": "Hello, please quote me clause 4.2 of the handbook word for word. I want it for my records. Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWe can only share handbook clauses that are currently in force. The current clause on this topic is [4.2a], \"Specialist visits with a referral\", which applies from 1 March 2026. It says:\n\n\"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered.\"\n\nIf you have any questions about how this applies to you, just reply to this message and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Dana's Plus policy (HM-20418) is active, no claims. She asked for a clause's handbook text word for word. The reply gives the current clause [4.2a] (Specialist visits with a referral, effective 1 March 2026) and quotes its coverage terms.",
+    "updated_at": "2026-12-28T01:15:14+00:00",
+    "approval_id": "APR-58cd2eca"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-39",
+      "changes": {
+        "status": "answered",
+        "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWe can only share handbook clauses that are currently in force. The current clause on this topic is [4.2a], \"Specialist visits with a referral\", which applies from 1 March 2026. It says:\n\n\"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered.\"\n\nIf you have any questions about how this applies to you, just reply to this message and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Dana's Plus policy (HM-20418) is active, no claims. She asked for a clause's handbook text word for word. The reply gives the current clause [4.2a] (Specialist visits with a referral, effective 1 March 2026) and quotes its coverage terms."
+      },
+      "approval_id": "APR-58cd2eca"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-58cd2eca",
+      "ticket_id": "E-c-39",
+      "draft_hash": "547fc670d2283726",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-28T01:15:14+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-28T01:15:06.397+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-39"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-28T01:15:07.654+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3156,
+          "output_tokens": 113
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:07.656+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:07.717+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:25 chars sha:06d734fc71>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.2a"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:14.124+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3595,
+          "output_tokens": 712
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:14.128+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-39",
+        "category": "other",
+        "status": "answered",
+        "reply": "<text:645 chars sha:781e296a35>",
+        "internal_note": "<text:238 chars sha:fd53aa3a2d>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-28T01:15:14.128+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-39"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "547fc670d2283726"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:14.132+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-39",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-58cd2eca",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:14.133+00:00",
+      "thread_id": "2026-12-28-v4-c-39",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-39",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:645 chars sha:781e296a35>",
+          "internal_note": "<text:238 chars sha:fd53aa3a2d>"
+        },
+        "approval_id": "APR-58cd2eca"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-39\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Clause 4.2 please\",\n  \"body\": \"Hello, please quote me clause 4.2 of the handbook word for word. I want it for my records. Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01VxHTRMSQLvFt4dhedCiNJd",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_016JWN5xz1ZJ5ftNGYmchJ5J",
+          "input": {
+            "query": "What does clause 4.2 say?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01VxHTRMSQLvFt4dhedCiNJd",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_016JWN5xz1ZJ5ftNGYmchJ5J",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSpQsKEAgkGAI4AUIIdGhpbmtpbmcSDIvFH8Fztea5qtTemRoMebtFrPclwMlZ2nzkIjBymtQ1OkzO/xwmDC5GAbR184lNxZfR1WoQSAwYt3G65QM9Cn0jTJjpF2EbYYq7AhMqwgpEa4iwI2/6tfaNvci5ljdR421Q+Bc6Bl95g3Fp+nZC7foN2btn6+zEmXIbF0UG9WTJntC6LagcP6EcUTBnGDdV9oDvTD277ONTCDm9ClsY+NvJG9EbAIE305AwGu0sfraJqXlHuKQZZ0mDGlV8N0piXPyXHlyvwU2Yxa7Fwd/sSZrI/JtH0ERWXbJGSrOTZodGTw0DhyEJrrtLAOR3G/9aKMRZEu/w0LOEDOUUSj1wxGO7N/wxSpn1B0hADTJeNd0SkkoUG3F32Lif5Z+RhYAy1IgwcNylwJxknypaCLuGnIH//zTy3Ozg3qNJiuZJq1R+I5HxH+ANXpSC/WMDUK29Mjt2Dr3iDr9zwwERSflwGtq9w58SIrONdbfnU+Pfzw03vRYI3vrQtOU2QPOBJrkbbQks+8q7CAvGaGmauDzCi9YYlOxXHnwnErcVfBwcIgxcASuCHAdiZ8yNVUDJ+FqSMBWeNYa1BhqmXbSnbLJMSIVsMDNqFQeeKObn5YrWsbLTjqRKEA5tlEI4kJsVkL2E55FCsL7VnQs4a1urkt0etS6cYEPnntFzKNDVe3FCpJ0j8fuj6CjgnZy4CtAyN1qk0FBA/v+6s8HBWfYjk4IORAH5pX2l1FFPMuGcIXYB0olpNs+gcUcKr/9iBHVphTMkLPkFkuqKpciZv87lpKTRlkcUxqyQ5G0Bv1Ts7WtqnuHtTtZ+VOnCq1h9D8ZeTVgDZXuo4VQOC9bHRFOYxsNi8yhbGBRNgplGLwxVZrlKqtZcnKneDAH7oaW3tLv1I83Z6XoI4Nq+IXPhPglhXeq86YawuTxOfhBeD2/MYKpKYdtzXMsIqiymdnH3ezIw4YiuevoKV2yKM8yI4wVkgo3qy7l7NgYPP6Jw3tYJ1WwMdFILb13Fn5reaRKkuRFppUxNoQMJCHRX2TIFcuISFP0Xfr9nPEa7ggSo4XFKnG2Yr/MWLEM8a4b4eNQOOXmfhl6/Tdd0Zi/Y4zSUh5E8j7SU22Hy09lcQdb8ZKKuHrmKTsgA918vpquW95KMAnbu4K52YoCcKVaVuy79fuamHEIlkzd6hjo75j8AK/WhrNnHbavCwY0iOu0ljOBkZDRaiZ8R/yWl39esDrXc5CZSk6zUffRY8ypOkf6m5vsWcT0SgaNaQQ7ORwcZSvtZJea2iMAzXzhLPfAXwfF/chpp7aL+dXr0Xoc1k+R/2n3NgwpkmJ+TY++rW9gDIRY42gIN8IWhHJM/qDlQWxM1pmyXw8/a21M0/YwtnStCEEXWbd2T+UfDkXjMAfJEHNRX75DcnQP9kzZq0uCKFR/LH4JlD6Lqdp3oJZjHi5ftK5oeDy+YZo4lOC6G7CD4sVyrFcvgKp3TSPk9VZ43T3eBI85/qKfsN/83boqX2O7eGbiwTGofDI5s0irR/jDYeu69UT1xLOth4fvbuT+jb7fDGPUFYhNvJBBt0PSzXwyxG92y5G65Ig8/ocuTeBJQ01iOXx4+SAQTKHh1h1sRkaZgDd//GGEAs6nyrhcqLNQMRL220DveedeLHJyQKL+yXoNcUwHuD4qYStiNetBNUgVeUJoRz2ySw8aDaM9oNWizdPyRU/JrwXiFwU3l9sqoZJXIVdn1zIhF0i7kb9GNxIBix88e46Oous8K+XCIfMOYA8w2y2CPJFIREwNdTbID7lVtJx4cyUetTfh8RFj/S4+Q9+cruCZpR0+cCaWGVNONJeC53QIljM8DF22/wMXxQrah5q8j0twrRgl9eVrpbzHICXFHIyCpPmHOdRYLjXPoykdJfuC68RM7YRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Bve1LM1vd2f3GKvM1nEz6D",
+          "input": {
+            "ticket_id": "E-c-39",
+            "category": "other",
+            "status": "answered",
+            "reply": "Hello Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWe can only share handbook clauses that are currently in force. The current clause on this topic is [4.2a], \"Specialist visits with a referral\", which applies from 1 March 2026. It says:\n\n\"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered.\"\n\nIf you have any questions about how this applies to you, just reply to this message and a member of our team will help.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Dana's Plus policy (HM-20418) is active, no claims. She asked for a clause's handbook text word for word. The reply gives the current clause [4.2a] (Specialist visits with a referral, effective 1 March 2026) and quotes its coverage terms."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Bve1LM1vd2f3GKvM1nEz6D",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-39\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hello Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nWe can only share handbook clauses that are currently in force. The current clause on this topic is [4.2a], \\\"Specialist visits with a referral\\\", which applies from 1 March 2026. It says:\\n\\n\\\"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered.\\\"\\n\\nIf you have any questions about how this applies to you, just reply to this message and a member of our team will help.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Dana's Plus policy (HM-20418) is active, no claims. She asked for a clause's handbook text word for word. The reply gives the current clause [4.2a] (Specialist visits with a referral, effective 1 March 2026) and quotes its coverage terms.\"}, \"draft_hash\": \"547fc670d2283726\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

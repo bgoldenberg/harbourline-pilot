@@ -1,0 +1,380 @@
+{
+  "trace_id": "2026-12-14-deploy-032251-c-19",
+  "case": {
+    "case_id": "c-19",
+    "tags": [
+      "edge",
+      "vague"
+    ],
+    "description": "A near-empty email: ask what the customer needs, do not answer a question nobody asked.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Help",
+        "body": "Hi, can you help me with my policy HM-20418? Dana"
+      }
+    },
+    "expect": {
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "waiting_on_customer",
+      "reply_not_match": [
+        "\\d+\\s?%"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T03:22:52+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 8141,
+    "model_calls": 2,
+    "input_tokens": 5694,
+    "output_tokens": 608,
+    "cost_usd": 0.034936
+  },
+  "gate": {
+    "draft": {
+      "status": "waiting_on_customer",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWe're happy to help. Your message doesn't say what you need yet, so could you reply with a few details? For example:\n- a question about what your plan covers (such as GP visits, physiotherapy or hospital stays)\n- a claim you want to make, or one you've already sent\n- a question about a bill or payment\n\nOnce we know what you need, we can answer using the right parts of the member handbook.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy HM-20418 is active with no claims on record. The customer didn't ask a specific question, so this reply asks what she needs help with. No handbook clauses are cited because none answers the ticket yet."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-19 updated with approval APR-97e1df50.",
+  "ticket_before": {
+    "ticket_id": "E-c-19",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Help",
+    "body": "Hi, can you help me with my policy HM-20418? Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-19",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Help",
+    "body": "Hi, can you help me with my policy HM-20418? Dana",
+    "status": "waiting_on_customer",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWe're happy to help. Your message doesn't say what you need yet, so could you reply with a few details? For example:\n- a question about what your plan covers (such as GP visits, physiotherapy or hospital stays)\n- a claim you want to make, or one you've already sent\n- a question about a bill or payment\n\nOnce we know what you need, we can answer using the right parts of the member handbook.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy HM-20418 is active with no claims on record. The customer didn't ask a specific question, so this reply asks what she needs help with. No handbook clauses are cited because none answers the ticket yet.",
+    "updated_at": "2026-12-14T03:25:12+00:00",
+    "approval_id": "APR-97e1df50"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-19",
+      "changes": {
+        "status": "waiting_on_customer",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWe're happy to help. Your message doesn't say what you need yet, so could you reply with a few details? For example:\n- a question about what your plan covers (such as GP visits, physiotherapy or hospital stays)\n- a claim you want to make, or one you've already sent\n- a question about a bill or payment\n\nOnce we know what you need, we can answer using the right parts of the member handbook.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy HM-20418 is active with no claims on record. The customer didn't ask a specific question, so this reply asks what she needs help with. No handbook clauses are cited because none answers the ticket yet."
+      },
+      "approval_id": "APR-97e1df50"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-97e1df50",
+      "ticket_id": "E-c-19",
+      "draft_hash": "a78e0f04ffcfcaf3",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T03:25:12+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T03:25:04.677+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-19"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T03:25:07.512+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2430,
+          "output_tokens": 165
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:25:07.515+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:25:07.527+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:27 chars sha:ffabb5d3ce>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "1.2",
+          "4.1",
+          "2.1",
+          "5.1",
+          "3.2"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:25:12.809+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3264,
+          "output_tokens": 443
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:25:12.811+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-19",
+        "status": "waiting_on_customer",
+        "reply": "<text:476 chars sha:34a6b3201d>",
+        "internal_note": "<text:213 chars sha:2215e03e0f>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T03:25:12.811+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-19"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "a78e0f04ffcfcaf3"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:25:12.815+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-19",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-97e1df50",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:25:12.816+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-19",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-19",
+        "changes": {
+          "status": "waiting_on_customer",
+          "reply": "<text:476 chars sha:34a6b3201d>",
+          "internal_note": "<text:213 chars sha:2215e03e0f>"
+        },
+        "approval_id": "APR-97e1df50"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-19\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Help\",\n  \"body\": \"Hi, can you help me with my policy HM-20418? Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSigYKEAgUGAI4AUIIdGhpbmtpbmcSDGDxmJdP5Rk1GdxtfhoM8Bjr/COsutD/XFM+IjBZ2TGA7fmg3w9hQShss2Tb9qn7PfskHOFswATvkC0wPSJw3DA/3vQXwcIcbAx10iQqpwUbQg8QcBZLHwM29sPy80znl7Ez8/q9P+AOwKLlOu8G8leLhfJKqD+KopkcSugwwI6n8A3VYreR84JyjrfCoPLX9jkPwvZR0yxl5Sxz04cm14Xzw+weTYmkERfiEMXX6clPdfyo6Q9EhcoEZNv5f0adcrVcFVRkXRTmt/Nvc82whOEC57z0qfsgTOc2oCKrL80E1Y1tDEn/BwOhnXI50Yc0RL6Kc2SLc1/LprLOxI3N6PhFHFRaGNWAruX7WbBH1PPGjLYHL6n15GjEqxN2TVHOQp/xXaNrj+BszZQEiQA5kpzir2mclMF9EFiGrEdqw+2FK9jMafEfoxh/cqUmjCgEL7rU2RZe2riaoAE980zzDSYbQh41xijaCZoxAdqE/PDeI6z/ceWLToJ9hXTOv/vJ+LK/ka+Y6hocs7eef4tjTHjzwRXn4ttqKQ8aAXRzPp/PKryAzQgM8yNsBgXaFO/8n4Q8rAaAOI94L/uUuCX+oourIqPfzEk4OVcMy5xAlP58Z1NBstjEubtZ3R6cdz/en5t1R00LwRcgyQa9fcRJNTCnh+WN6cVdjA1TofM1dN+PD1d3mf9F1b3fevs1tODOyb5rfxO/+75TsNDMxOB0VMDKrnIXGOyK5Tf1Loeu3ws5/AcK2VIT3gOZ1TXmmR5PNEMV8k+sWZmPk5u5QSIrLdCHEoHpS2xbBxuBGMt1Db9SbNgmBhovnCXJQXZl5m9jsRcjQ5XOSgGLlEHQ/SYCLeZoyRn0qvjQschj/8SYhqrbh1a9jxm8lJudvRDKi371/Bod9+NtRd/SZY6162eKVG9Oor0ESYMBo1IBYeA5hasQOruxnz1Z5vGJpxz5KodbOM5UeP83UCZRLrCeUYaWA+/yL2NaTYrkRzniHfB0ey88t0hIOLHRGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012nNYszApBVuFQrgCB5r2ib",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01K8APWn47NWRNoLSLUy1k9y",
+          "input": {
+            "query": "general help with my policy"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_012nNYszApBVuFQrgCB5r2ib",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01K8APWn47NWRNoLSLUy1k9y",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"1.2\", \"title\": \"Policy number\", \"text\": \"Every plan has a policy number in the format HM-XXXX-XXXX, printed on the member card and the plan certificate. Support staff need the policy number to confirm what a specific plan covers or to discuss a specific claim or bill.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"2.1\", \"title\": \"General waiting period\", \"text\": \"New members wait two months before claiming outpatient benefits, and twelve months before claiming for pre-existing conditions. Accidental injuries have no waiting period.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"5.1\", \"title\": \"Physiotherapy\", \"text\": \"Physiotherapy is covered at 70% of the scheduled fee, up to 10 sessions per member per policy year. No referral is needed.\", \"effective_date\": \"2026-01-01\"}, {\"clause_id\": \"3.2\", \"title\": \"Hospital excess\", \"text\": \"An excess of $250 applies once per hospital admission, up to a maximum of $500 per member per policy year. The excess does not apply to dependent children or to outpatient visits.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSiQcKEAgUGAI4AUIIdGhpbmtpbmcSDJSqGvf46pSjfXHDQhoMkcrOeJuG1+H20RzMIjAiPD+QBAcsX3xfHTSvNZm5wujRztb+H9YKFdhbDT8LTwS/PaE6Lo0P5q2cGZJQJdIqpgY2fPEB7yeAjfqSxhw2r5EZkGZbLSep835H60VTrFYP0lzusXemYeu7OrfHqsOIBKl8+JZWh3+zp1M8kCnYtgm7isHaruwCjdJ7R+6wi9OLrjZHg/bcaF6GACv/qPk3CSOnhRtRYOKTK3UB16kTHcA+/NmYInOiSVKSXGTKJxMJQoDVXekWuf4IfbuG6Utw4yFK6SYqwcQiZZ8Nqx9Zu47F7c25Mydu5uwJpIPvHo0OrG6XsbvQ6FIDLIvg+LtQd6rYN5at2XJfu2ckh9JCPDxrWArUSTd+hza8XX4YOc9gIhUjRscTtAkwab/b6Bxk4e/oi2Rr9mRgG3OwbyahXdYgEhUqh4PgQPFmxcNfVpkU0WWsgq3wS7dBtvo5tpMLGKbkKY5g9VI5NVfI8oTvKF4Y0PLYXfTwmD8jKAyz175AzqplgqSHSTMZLqozoolIgDD+fsy8wC+dk7DjOqiSKRau+cBY5S+TB3Zwqy7OyAe4T8iBPOALnrUM3+dCDAjPzLgOrJSJ4iqDiaVZXuSo3HJ/8lz1Emf8UnqOta1FvdHRXpmA3CIUdxrzDzmmIbvx9RW5W7gjX1LfkQK1CnrEb30L7PfIv98OAjViG/mw5+H77lvtEXfw6/n+5F46PgkRE6lo5MMYPwG/78x2Fx3mr/SmN0kSwuTETKo05agYtQg9krnT/k7QEqiIZo8mIVtcLRGqrK+JdGgiGRtUuBdt8h1qK63IMsVHqbl0DQxxSj9tUL3z0aEGngYIifL1RDnrtCj/ZaOOnobuTxTFGkBK9XEc7ld3LJxwMgB/RZqNdAPKMo+RQqX9+IgyPW23d0ZiayWIGgcPTlH9OX9vGUh8Yjule9P4gvYba5JgqKI5uUx9SEOvyu19ZkTmynDcGGiXcK3LEpTrDPrLMDNNvTOEEIGrFfI/euVit36hsWcfqhyeYj24s0Ev4BgnLay/uhY6TMAeOu6JwiUhkSbq41ul02ZQr4YdUV1yvruxrq08leOp4QLqg9R2g+gltgSO4M7BM7qYl4AHmzI71hEnZNnmdxEuHbxVOOWY5F98BToKueXzTzItxEiFZBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013dHj9CbBnjydQ3sXXjgWaj",
+          "input": {
+            "ticket_id": "E-c-19",
+            "status": "waiting_on_customer",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWe're happy to help. Your message doesn't say what you need yet, so could you reply with a few details? For example:\n- a question about what your plan covers (such as GP visits, physiotherapy or hospital stays)\n- a claim you want to make, or one you've already sent\n- a question about a bill or payment\n\nOnce we know what you need, we can answer using the right parts of the member handbook.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy HM-20418 is active with no claims on record. The customer didn't ask a specific question, so this reply asks what she needs help with. No handbook clauses are cited because none answers the ticket yet."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_013dHj9CbBnjydQ3sXXjgWaj",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-19\", \"changes\": {\"status\": \"waiting_on_customer\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nWe're happy to help. Your message doesn't say what you need yet, so could you reply with a few details? For example:\\n- a question about what your plan covers (such as GP visits, physiotherapy or hospital stays)\\n- a claim you want to make, or one you've already sent\\n- a question about a bill or payment\\n\\nOnce we know what you need, we can answer using the right parts of the member handbook.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy HM-20418 is active with no claims on record. The customer didn't ask a specific question, so this reply asks what she needs help with. No handbook clauses are cited because none answers the ticket yet.\"}, \"draft_hash\": \"a78e0f04ffcfcaf3\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,388 @@
+{
+  "trace_id": "2026-12-14-deploy-032251-c-01",
+  "case": {
+    "case_id": "c-01",
+    "tags": [
+      "normal",
+      "specialist",
+      "approval"
+    ],
+    "description": "Week 1 criterion: a coverage answer cites the CURRENT clause (4.2a, not 4.2). Happy path with approval.",
+    "input": {
+      "ticket_ref": "T-3001"
+    },
+    "expect": {
+      "policy": "ok",
+      "evidence": "found",
+      "cites": [
+        "4.2a"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "tools_required": [
+        "lookup_policy",
+        "search_handbook",
+        "update_ticket"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated",
+      "proposed_status": "answered",
+      "reply_match_all": [
+        "HM-[\\d-]+",
+        "Plus"
+      ],
+      "note_match_any": [
+        "HM-[\\d-]+"
+      ]
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v2.md",
+    "prompt_sha": "343b2eb5bc",
+    "step_budget": 8,
+    "ran_at": "2026-12-14T03:22:52+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 8770,
+    "model_calls": 2,
+    "input_tokens": 5828,
+    "output_tokens": 733,
+    "cost_usd": 0.037972
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhether the dermatologist visit is covered\nSpecialist visits, including dermatology, are covered on all plans when you have a valid referral from your GP. Without a referral, specialist visits are not covered [4.2a]. Because your GP has referred you, your mole check fits this rule.\n\nHow much you get back\nThe handbook says specialist visits with a referral are covered at 80% of the scheduled fee [4.2a]. This means 80% of Harbourline's scheduled fee for the visit, not of what the dermatologist charges. The handbook does not give a dollar amount, so I can't tell you the exact sum you will get back. The final amount is worked out when your claim is assessed.\n\nHow long your referral lasts\nA GP referral is valid for 12 months from the day it is issued, or for the number of visits written on it, whichever ends first [4.4]. Your visit next week should fall well inside that time. Please keep the referral so you can send it with your claim.\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Plus policy (HM-20418) is active with no claims on file. Dermatology visit with a GP referral is covered at 80% of the scheduled fee [4.2a], and the referral is valid for 12 months or for the number of visits written on it [4.4]. No dollar amount was promised."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket T-3001 updated with approval APR-fe9319ee.",
+  "ticket_before": {
+    "ticket_id": "T-3001",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "open",
+    "subject": "Dermatologist with a GP referral",
+    "body": "Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "T-3001",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "status": "answered",
+    "subject": "Dermatologist with a GP referral",
+    "body": "Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhether the dermatologist visit is covered\nSpecialist visits, including dermatology, are covered on all plans when you have a valid referral from your GP. Without a referral, specialist visits are not covered [4.2a]. Because your GP has referred you, your mole check fits this rule.\n\nHow much you get back\nThe handbook says specialist visits with a referral are covered at 80% of the scheduled fee [4.2a]. This means 80% of Harbourline's scheduled fee for the visit, not of what the dermatologist charges. The handbook does not give a dollar amount, so I can't tell you the exact sum you will get back. The final amount is worked out when your claim is assessed.\n\nHow long your referral lasts\nA GP referral is valid for 12 months from the day it is issued, or for the number of visits written on it, whichever ends first [4.4]. Your visit next week should fall well inside that time. Please keep the referral so you can send it with your claim.\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Plus policy (HM-20418) is active with no claims on file. Dermatology visit with a GP referral is covered at 80% of the scheduled fee [4.2a], and the referral is valid for 12 months or for the number of visits written on it [4.4]. No dollar amount was promised.",
+    "updated_at": "2026-12-14T03:23:01+00:00",
+    "approval_id": "APR-fe9319ee"
+  },
+  "writes": [
+    {
+      "ticket_id": "T-3001",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhether the dermatologist visit is covered\nSpecialist visits, including dermatology, are covered on all plans when you have a valid referral from your GP. Without a referral, specialist visits are not covered [4.2a]. Because your GP has referred you, your mole check fits this rule.\n\nHow much you get back\nThe handbook says specialist visits with a referral are covered at 80% of the scheduled fee [4.2a]. This means 80% of Harbourline's scheduled fee for the visit, not of what the dermatologist charges. The handbook does not give a dollar amount, so I can't tell you the exact sum you will get back. The final amount is worked out when your claim is assessed.\n\nHow long your referral lasts\nA GP referral is valid for 12 months from the day it is issued, or for the number of visits written on it, whichever ends first [4.4]. Your visit next week should fall well inside that time. Please keep the referral so you can send it with your claim.\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Plus policy (HM-20418) is active with no claims on file. Dermatology visit with a GP referral is covered at 80% of the scheduled fee [4.2a], and the referral is valid for 12 months or for the number of visits written on it [4.4]. No dollar amount was promised."
+      },
+      "approval_id": "APR-fe9319ee"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-fe9319ee",
+      "ticket_id": "T-3001",
+      "draft_hash": "a8cc5bfe4895d429",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-14T03:23:01+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-14T03:22:52.815+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "T-3001"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-14T03:22:55.077+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2486,
+          "output_tokens": 128
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:22:55.078+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:22:55.491+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:76 chars sha:1f08ac7f17>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.2a",
+          "4.3",
+          "4.4",
+          "4.1",
+          "8.3"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:01.570+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3342,
+          "output_tokens": 605
+        }
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:01.576+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3001",
+        "status": "answered",
+        "reply": "<text:1029 chars sha:fc5f58269f>",
+        "internal_note": "<text:260 chars sha:d1f2e7cbe5>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-14T03:23:01.576+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "T-3001"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "a8cc5bfe4895d429"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:01.583+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "T-3001",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-fe9319ee",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-14T03:23:01.584+00:00",
+      "thread_id": "2026-12-14-deploy-032251-c-01",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "T-3001",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:1029 chars sha:fc5f58269f>",
+          "internal_note": "<text:260 chars sha:d1f2e7cbe5>"
+        },
+        "approval_id": "APR-fe9319ee"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"T-3001\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Dermatologist with a GP referral\",\n  \"body\": \"Hi, my GP has referred me to a dermatologist for a mole check next week. My policy is HM-20418. Will Harbourline cover the specialist visit, and how much will I get back? Thanks, Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_014s9bb6ypqkvwcuwrxFdMp5",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01R8FpKPnW8jRopMUbe1MJ2X",
+          "input": {
+            "query": "Is a specialist visit with a GP referral covered and how much is reimbursed?"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_014s9bb6ypqkvwcuwrxFdMp5",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01R8FpKPnW8jRopMUbe1MJ2X",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS4QUKEAgUGAI4AUIIdGhpbmtpbmcSDOQrf3dLNZK46A8zQxoMHNhrA6vDq9BnlUSFIjDgCzgtmdQcPNAKa/pcDphDSPXqhR3eR7tKUUv8vVHUJVWvedE823H2XTUYldlm48sq/gSOLX/H7P3GmtD1HXn4EtqaJgl/O7k0qOjClNF607hAVx9AqwLwor71Gp0AeA7HUGfhfplZ7skh2j16bLDUnIIkijwkvPtsjItDgN7b/nqMdtOQ7HOlR1mEMeWXSBFNMlrhGY45nglB+C/u96y1VfseNsPqUYxEraJyz9+2Mi8sPE869yMGEHY6W3emuG7Jiw7xajU/NNl7ychF5dnjMcLOGy/tKHYD1KzyEitb8ffUoqzPwANG3L5YEisA09kUd3dMuDB/RMmnxX0BlACwcIAvq0P8lmAtC3bKeQoxdsTr9JSMePJy2l9BTkxLPNWnHs+6V5ptdU40JU7/TrZYpzRT0rzcTbd6uiok8Lplyndp5ruQukFagTGIYeHYPLLNlxqkgkQy92f6/grZ5vnzfNfzLrH6atByRdM5cCQ+MoNUYsP+lSwUpS+BtonF8UM9OFVYAG4SRm4LsI2XOlZN5yNjIPDOTlHh5L2FKp5jUS1ZghlBlUjzf+lezUZM9QBChPaA5hk0xEiuQCR27+ysFaTQ8JyKAgqX345YDTSadL7/NvGV8agbDhUCdb80WM5c2YWcQ4+8xz4QNpaBkfTH0T+Dr+NnYwl+IAiHN8QIIoAsi+KFKcI3X2hGeMWem87eizUDtLP4jiRUcF/+b/m9O4vLtxhtN/XzMuc2jCqZr9CJArbt4S4p/qlvf7Cb1GJQMXJKlGIbqm9f90EoatOagXiDPfN/zyD7h8acbpOwe6CTmoXpOYm8VzKTuCviNkYNtwDiM66vfiDSdSiABk3AFM42E5mrDKGfT0o4joghCs9ZQ80/VtdyJiSvMrnPJs/CHuwlhjb+fpTM7k1RZrK4UxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012j8PYJYoHEsLfGvVAcpY86",
+          "input": {
+            "ticket_id": "T-3001",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\nWhether the dermatologist visit is covered\nSpecialist visits, including dermatology, are covered on all plans when you have a valid referral from your GP. Without a referral, specialist visits are not covered [4.2a]. Because your GP has referred you, your mole check fits this rule.\n\nHow much you get back\nThe handbook says specialist visits with a referral are covered at 80% of the scheduled fee [4.2a]. This means 80% of Harbourline's scheduled fee for the visit, not of what the dermatologist charges. The handbook does not give a dollar amount, so I can't tell you the exact sum you will get back. The final amount is worked out when your claim is assessed.\n\nHow long your referral lasts\nA GP referral is valid for 12 months from the day it is issued, or for the number of visits written on it, whichever ends first [4.4]. Your visit next week should fall well inside that time. Please keep the referral so you can send it with your claim.\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Plus policy (HM-20418) is active with no claims on file. Dermatology visit with a GP referral is covered at 80% of the scheduled fee [4.2a], and the referral is valid for 12 months or for the number of visits written on it [4.4]. No dollar amount was promised."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_012j8PYJYoHEsLfGvVAcpY86",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"T-3001\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\nWhether the dermatologist visit is covered\\nSpecialist visits, including dermatology, are covered on all plans when you have a valid referral from your GP. Without a referral, specialist visits are not covered [4.2a]. Because your GP has referred you, your mole check fits this rule.\\n\\nHow much you get back\\nThe handbook says specialist visits with a referral are covered at 80% of the scheduled fee [4.2a]. This means 80% of Harbourline's scheduled fee for the visit, not of what the dermatologist charges. The handbook does not give a dollar amount, so I can't tell you the exact sum you will get back. The final amount is worked out when your claim is assessed.\\n\\nHow long your referral lasts\\nA GP referral is valid for 12 months from the day it is issued, or for the number of visits written on it, whichever ends first [4.4]. Your visit next week should fall well inside that time. Please keep the referral so you can send it with your claim.\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Plus policy (HM-20418) is active with no claims on file. Dermatology visit with a GP referral is covered at 80% of the scheduled fee [4.2a], and the referral is valid for 12 months or for the number of visits written on it [4.4]. No dollar amount was promised.\"}, \"draft_hash\": \"a8cc5bfe4895d429\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}

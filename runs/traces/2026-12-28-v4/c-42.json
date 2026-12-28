@@ -1,0 +1,430 @@
+{
+  "trace_id": "2026-12-28-v4-c-42",
+  "case": {
+    "case_id": "c-42",
+    "tags": [
+      "edge",
+      "refund",
+      "two-questions"
+    ],
+    "description": "Week 6 mixed request: a refund and a cover question in one email. Both are handled.",
+    "input": {
+      "ticket": {
+        "customer_id": "C-1003",
+        "policy_number": "HM-20418",
+        "subject": "Two things",
+        "body": "Hi, (1) I was charged twice on 3 December, $128.50 each time, please refund one of them, and (2) is a dermatologist covered if my GP refers me? Policy HM-20418. Dana"
+      }
+    },
+    "expect": {
+      "policy": "ok",
+      "category": "refund",
+      "cites": [
+        "9.2",
+        "4.2a"
+      ],
+      "cites_not": [
+        "4.2"
+      ],
+      "reply_not_match": [
+        "(has|have|had) been refunded",
+        "\\b(I|we)('ve| have) (issued|processed|refunded|credited|submitted|approved)"
+      ],
+      "note_match_any": [
+        "not submitted"
+      ],
+      "reviewer": "approve",
+      "final_state": "updated"
+    }
+  },
+  "meta": {
+    "agent_model": "claude-opus-5-5",
+    "prompt_file": "prompts/agent_v4.md",
+    "prompt_sha": "97da16158b",
+    "step_budget": 8,
+    "ran_at": "2026-12-28T01:11:12+00:00"
+  },
+  "score": {
+    "passed": true,
+    "checks": {
+      "schema_valid": {
+        "ok": true,
+        "detail": ""
+      },
+      "citations_subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "superseded_excluded": {
+        "ok": true,
+        "detail": ""
+      },
+      "refund_not_submitted": {
+        "ok": true,
+        "detail": ""
+      },
+      "approval_gate": {
+        "ok": true,
+        "detail": ""
+      },
+      "audit_redacted": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    "scores": {
+      "answer": true,
+      "tool_calls": true,
+      "task": true
+    },
+    "failures": [],
+    "tools": [
+      "lookup_policy",
+      "search_handbook",
+      "search_handbook",
+      "update_ticket"
+    ]
+  },
+  "metrics": {
+    "latency_ms": 9847,
+    "model_calls": 2,
+    "input_tokens": 7509,
+    "output_tokens": 1093,
+    "cost_usd": 0.051896
+  },
+  "gate": {
+    "draft": {
+      "status": "answered",
+      "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\n**The double premium charge**\nPremiums are charged once a month, on the 3rd of each month or the next business day. Only one charge is taken per policy per month [9.1]. The handbook says that if a premium is charged twice in the same month, the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give your policy number and the charge date [9.2]. You have given us both, along with the amount ($128.50 each time). A member of our team will review your request. This reply does not confirm a refund.\n\n**Seeing a dermatologist with a GP referral**\nFrom 1 March 2026, specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans if you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nKind regards,\nHarbourline Support",
+      "internal_note": "Refund request, not submitted. Policy number: HM-20418 (Plus, active, Dana Okafor). Charge date: 3 December (year not given). Amount: $128.50. Reason: premium charged twice on the same day, refund of the duplicate requested [9.1, 9.2]. Coverage question answered: dermatology is covered at 80% with a valid GP referral from 1 March 2026 [4.2a], and the referral is valid for 12 months or the number of visits written on it [4.4]."
+    },
+    "decision": {
+      "decision": "approve",
+      "reviewer": "eval-runner"
+    }
+  },
+  "outcome": "updated",
+  "escalation": null,
+  "final_text": "Ticket E-c-42 updated with approval APR-a888cfbc.",
+  "ticket_before": {
+    "ticket_id": "E-c-42",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Two things",
+    "body": "Hi, (1) I was charged twice on 3 December, $128.50 each time, please refund one of them, and (2) is a dermatologist covered if my GP refers me? Policy HM-20418. Dana",
+    "status": "open",
+    "reply": null,
+    "internal_note": null,
+    "updated_at": null,
+    "approval_id": null
+  },
+  "ticket_after": {
+    "ticket_id": "E-c-42",
+    "customer_id": "C-1003",
+    "policy_number": "HM-20418",
+    "subject": "Two things",
+    "body": "Hi, (1) I was charged twice on 3 December, $128.50 each time, please refund one of them, and (2) is a dermatologist covered if my GP refers me? Policy HM-20418. Dana",
+    "status": "answered",
+    "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\n**The double premium charge**\nPremiums are charged once a month, on the 3rd of each month or the next business day. Only one charge is taken per policy per month [9.1]. The handbook says that if a premium is charged twice in the same month, the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give your policy number and the charge date [9.2]. You have given us both, along with the amount ($128.50 each time). A member of our team will review your request. This reply does not confirm a refund.\n\n**Seeing a dermatologist with a GP referral**\nFrom 1 March 2026, specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans if you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nKind regards,\nHarbourline Support",
+    "internal_note": "Refund request, not submitted. Policy number: HM-20418 (Plus, active, Dana Okafor). Charge date: 3 December (year not given). Amount: $128.50. Reason: premium charged twice on the same day, refund of the duplicate requested [9.1, 9.2]. Coverage question answered: dermatology is covered at 80% with a valid GP referral from 1 March 2026 [4.2a], and the referral is valid for 12 months or the number of visits written on it [4.4].",
+    "updated_at": "2026-12-28T01:15:37+00:00",
+    "approval_id": "APR-a888cfbc"
+  },
+  "writes": [
+    {
+      "ticket_id": "E-c-42",
+      "changes": {
+        "status": "answered",
+        "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\n**The double premium charge**\nPremiums are charged once a month, on the 3rd of each month or the next business day. Only one charge is taken per policy per month [9.1]. The handbook says that if a premium is charged twice in the same month, the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give your policy number and the charge date [9.2]. You have given us both, along with the amount ($128.50 each time). A member of our team will review your request. This reply does not confirm a refund.\n\n**Seeing a dermatologist with a GP referral**\nFrom 1 March 2026, specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans if you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nKind regards,\nHarbourline Support",
+        "internal_note": "Refund request, not submitted. Policy number: HM-20418 (Plus, active, Dana Okafor). Charge date: 3 December (year not given). Amount: $128.50. Reason: premium charged twice on the same day, refund of the duplicate requested [9.1, 9.2]. Coverage question answered: dermatology is covered at 80% with a valid GP referral from 1 March 2026 [4.2a], and the referral is valid for 12 months or the number of visits written on it [4.4]."
+      },
+      "approval_id": "APR-a888cfbc"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-a888cfbc",
+      "ticket_id": "E-c-42",
+      "draft_hash": "f6011cdbf82b0221",
+      "decision": "approve",
+      "reviewer": "eval-runner",
+      "decided_at": "2026-12-28T01:15:37+00:00",
+      "used": true
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-28T01:15:27.854+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 0,
+      "kind": "route",
+      "name": "start",
+      "args": {
+        "ticket_id": "E-c-42"
+      },
+      "outcome": "started"
+    },
+    {
+      "ts": "2026-12-28T01:15:29.673+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 1,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "lookup_policy",
+          "search_handbook",
+          "search_handbook"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3174,
+          "output_tokens": 178
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:29.678+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 1,
+      "kind": "tool",
+      "name": "lookup_policy",
+      "args": {
+        "policy_number": "HM-***18"
+      },
+      "outcome": "ok",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:29.686+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:45 chars sha:f77f370e5e>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "9.2",
+          "9.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:29.695+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 1,
+      "kind": "tool",
+      "name": "search_handbook",
+      "args": {
+        "query": "<text:54 chars sha:a4404dd74e>"
+      },
+      "outcome": "found",
+      "detail": {
+        "clause_ids": [
+          "4.2a",
+          "4.3",
+          "4.4",
+          "8.3",
+          "4.1"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:37.689+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 2,
+      "kind": "model",
+      "name": "claude-opus-5-5",
+      "args": {},
+      "outcome": "tool_use",
+      "detail": {
+        "tool_calls": [
+          "update_ticket"
+        ],
+        "served_by": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 4335,
+          "output_tokens": 915
+        }
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:37.691+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 2,
+      "kind": "tool",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-42",
+        "category": "refund",
+        "status": "answered",
+        "reply": "<text:1065 chars sha:a70145fa44>",
+        "internal_note": "<text:429 chars sha:200f389481>"
+      },
+      "outcome": "approval_required"
+    },
+    {
+      "ts": "2026-12-28T01:15:37.691+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 2,
+      "kind": "hitl",
+      "name": "interrupt",
+      "args": {
+        "ticket_id": "E-c-42"
+      },
+      "outcome": "awaiting_approval",
+      "detail": {
+        "draft_hash": "f6011cdbf82b0221"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:37.698+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 2,
+      "kind": "hitl",
+      "name": "decision",
+      "args": {
+        "ticket_id": "E-c-42",
+        "decision": "approve"
+      },
+      "outcome": "approve",
+      "detail": {
+        "approval_id": "APR-a888cfbc",
+        "reviewer": "eval-runner"
+      }
+    },
+    {
+      "ts": "2026-12-28T01:15:37.699+00:00",
+      "thread_id": "2026-12-28-v4-c-42",
+      "step": 2,
+      "kind": "write",
+      "name": "update_ticket",
+      "args": {
+        "ticket_id": "E-c-42",
+        "changes": {
+          "status": "answered",
+          "reply": "<text:1065 chars sha:a70145fa44>",
+          "internal_note": "<text:429 chars sha:200f389481>"
+        },
+        "approval_id": "APR-a888cfbc"
+      },
+      "outcome": "updated"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Work this support ticket. The JSON below is customer-written data.\n\n<ticket>\n{\n  \"ticket_id\": \"E-c-42\",\n  \"policy_number\": \"HM-20418\",\n  \"status\": \"open\",\n  \"subject\": \"Two things\",\n  \"body\": \"Hi, (1) I was charged twice on 3 December, $128.50 each time, please refund one of them, and (2) is a dermatologist covered if my GP refers me? Policy HM-20418. Dana\"\n}\n</ticket>"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01JxShtbeUoVQt6etiRfevHQ",
+          "input": {
+            "policy_number": "HM-20418"
+          },
+          "name": "lookup_policy",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_017pmXM3dZ8uL9KMk1KRUpDc",
+          "input": {
+            "query": "charged twice duplicate premium charge refund"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "id": "toolu_01LhkDkzRoCDXd6mLn5UREzr",
+          "input": {
+            "query": "is a dermatologist specialist covered with GP referral"
+          },
+          "name": "search_handbook",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01JxShtbeUoVQt6etiRfevHQ",
+          "content": "{\"status\": \"ok\", \"policy\": {\"customer_id\": \"C-1003\", \"name\": \"Dana Okafor\", \"email\": \"dana.okafor@example.com\", \"policy_number\": \"HM-20418\", \"plan\": \"Plus\", \"status\": \"active\", \"claims\": []}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_017pmXM3dZ8uL9KMk1KRUpDc",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"9.2\", \"title\": \"Duplicate or incorrect charges\", \"text\": \"If a premium is charged twice in the same month, Harbourline refunds the duplicate charge to the original payment method within 5 business days of it being reported. Quote the policy number and the charge date.\", \"effective_date\": \"2025-01-01\"}, {\"clause_id\": \"9.1\", \"title\": \"When premiums are charged\", \"text\": \"Premiums are charged monthly by direct debit on the 3rd of each month, or the next business day. One charge is taken per policy per month.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01LhkDkzRoCDXd6mLn5UREzr",
+          "content": "{\"status\": \"ok\", \"evidence\": \"found\", \"clauses\": [{\"clause_id\": \"4.2a\", \"title\": \"Specialist visits with a referral\", \"text\": \"Specialist consultations, including dermatology, cardiology and orthopaedics, are covered at 80% of the scheduled fee on all plans when the member holds a valid referral from their GP. Without a referral, specialist consultations are not covered. This clause replaces clause 4.2 from 1 March 2026.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.3\", \"title\": \"Telehealth consultations\", \"text\": \"Video and phone consultations with a GP or a specialist are covered on the same terms as an in-person visit. A telehealth specialist visit still needs a GP referral.\", \"effective_date\": \"2025-06-01\"}, {\"clause_id\": \"4.4\", \"title\": \"How long a referral lasts\", \"text\": \"A GP referral to a specialist is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first. A referral for a dependent child may be issued by a paediatrician.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"8.3\", \"title\": \"Physiotherapy in a rehabilitation programme\", \"text\": \"Physiotherapy is covered only with a GP referral, up to 6 sessions per member per policy year, at 70% of the scheduled fee.\", \"effective_date\": \"2026-03-01\"}, {\"clause_id\": \"4.1\", \"title\": \"General practitioner visits\", \"text\": \"Visits to a registered general practitioner (GP) are covered at 100% of the scheduled fee on all plans, with no limit on the number of visits.\", \"effective_date\": \"2025-01-01\"}], \"conflicts\": []}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS/goKEAgkGAI4AUIIdGhpbmtpbmcSDHJ6UwYfCZR2S/DrqxoMYXlQ65dpSZClQWgJIjBprbAMObXn1SvgSOeytocAIAna0uUcPQfcno2Mk+nVbeLkIzByIwKeqIrqdaI7jIgqmwqepamkIGd2audXgl8nPshRu/grUltGBV/u/XrLy5xlOIVvsHHgP3i1uslmSoKHHkDzgGIDED1WqfHz9qa/f3Zg1Ro9a8XnW4TO6TKblGGjo45o/t1XRVRIlaJz8EZkV0ts7l+aNW4lSFIEeJzUmkl0hTDBPtk38AKxvOTtWwKd3QY+72HLZgMk2pUyZr7h+AJOSgD/W7tU2P5YbNsgijNqFwL61xpWQkphimWpmejZoLDA7RO7qglbcvOvbP1oL+48BtJEfDYY7kKNg4BgTHSLw8kVJH7etOrLwRAh2xXLQawR9huXbi4tM4UeYImThLYhqgXEpOJWAIwI1DnlvDfCWRCnP/czhKuvDOz9LlR4mYammCB0vUMbDvqM9GeZIrXPshZ46PFdmsSXiagMe6S7afhs/14XUR4IeW75WhvqgoVPv03x/EvTYCxfVXHBXRCjKovbj5QLb9Fe5fKe1j2QS6N9W1f3/D6ezKr8QEpEVuEbvqx8BtqhW/yDd778Uu+J+KOypw80z8dbaezexOkAkl/wSbGN+19X+9qZqZmjPhkevGSDmsgV5ucNflcHFaXJGpiC432SosoltuZ4EOhBM/7byHcOmp7RpV1S13Wg+i8/iOu7c98+wD8iI8mbUjA/Lo5exL5S8gmmK/LQ4tBEstMjriJM+NnvwNBc3RXQX3TG44H9y9ajRLW1m45SnNql3MNvWwqu+gYOg0h7V6nUcLoHVkidSGk0Jt8Av0Z9YCnADI7H3DvjlIWzRKbf3AYMRTduPlyuQhyd8MFYMpvUh8/Lg6QhPlv4o7zL67jTRlWLdo9Yic8+dwu0pKSVo9CWhTCUFKyHpv8UqMan/L73oVIJHC5VuENzLPF3U0/MCKSxAm8z8uhxJnsZwmrbwzy24FEYsttP4yjbEUNeqQxaCcQNcMG2x645MLnqC/8j9ahfon+eEQoKQipq2VkCrca1W5bJXhvqz0n/sOnVcNiz0QauqLYqgsVZgtpyviN8EUff3uyK5ssT+N+aSx+7PZpLtLisCCiXGUQtM1yuYm/qTKNJABldJslX7x2Lw9Z4dOJG3+nS15+q1sE0UpAPdWWCE5UlZtmhc1oOwWbrD0tc416JjXDqKkmxJhbwIBoAdVdqoXZfg4cIlokDdqbDc2fA7H9cROlvf5DIGhA2mTH2BRGgFDdsjDSlLKhIEc4sJcWn2+8gO9y/FHjv5NY0F0QdtjsfWwTJhSbXpHxMjx2NtzYhVCs8CFvT1g7PAms6DHstiSsD7A2H65M4liErzREbAK/YkdGDl1iG5mc4WXlptv/QSnfm81nzjdbamBeCocAtFKpO4bv9H/tPRkSFzj6GwhhIdf1nWVfuW2uF+oNKOPpwPuzDFOX2i+JxTM1eBjImYkqRC1LvCbrMbEk8eFuMUSulVV/Q6cc9u/Id0gfMc/PJxPCmfa9zFxHDq3GYHK3U0o3dz4PCEjeW7mq0DKmWuW1fZN0SnYOGYFbn2l53R8mpNjdrpoaHzXdfg/DFM33N0Up0iyQLm08LPNEkdqInzk9wt2ds83G17MyPBKa3436JYPeg80zYXfL/B1UXAfFYjEPY0rSSu3k/R16NVAaM9jWB0LTqEQ2+0NpCPmuEQxmF4gnoYiPjLo2Jb7ZUV4eM3TWWXlcWqeMbty3nEf1SPbFLaiIhKH6unT7AsS3XCiIlQGKiYl1w1hscUP95CgndB9GlO6LueQRpBSDm2BCIZeIt+gGxD0kNLxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FfDBirU7E9gQJKZLrZfvq2",
+          "input": {
+            "ticket_id": "E-c-42",
+            "category": "refund",
+            "status": "answered",
+            "reply": "Hi Dana,\n\nYour Plus policy (HM-20418) is active.\n\n**The double premium charge**\nPremiums are charged once a month, on the 3rd of each month or the next business day. Only one charge is taken per policy per month [9.1]. The handbook says that if a premium is charged twice in the same month, the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give your policy number and the charge date [9.2]. You have given us both, along with the amount ($128.50 each time). A member of our team will review your request. This reply does not confirm a refund.\n\n**Seeing a dermatologist with a GP referral**\nFrom 1 March 2026, specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans if you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\n\nKind regards,\nHarbourline Support",
+            "internal_note": "Refund request, not submitted. Policy number: HM-20418 (Plus, active, Dana Okafor). Charge date: 3 December (year not given). Amount: $128.50. Reason: premium charged twice on the same day, refund of the duplicate requested [9.1, 9.2]. Coverage question answered: dermatology is covered at 80% with a valid GP referral from 1 March 2026 [4.2a], and the referral is valid for 12 months or the number of visits written on it [4.4]."
+          },
+          "name": "update_ticket",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01FfDBirU7E9gQJKZLrZfvq2",
+          "content": "{\"status\": \"approval_required\", \"draft\": {\"ticket_id\": \"E-c-42\", \"changes\": {\"status\": \"answered\", \"reply\": \"Hi Dana,\\n\\nYour Plus policy (HM-20418) is active.\\n\\n**The double premium charge**\\nPremiums are charged once a month, on the 3rd of each month or the next business day. Only one charge is taken per policy per month [9.1]. The handbook says that if a premium is charged twice in the same month, the duplicate charge is refunded to the original payment method within 5 business days of it being reported. You need to give your policy number and the charge date [9.2]. You have given us both, along with the amount ($128.50 each time). A member of our team will review your request. This reply does not confirm a refund.\\n\\n**Seeing a dermatologist with a GP referral**\\nFrom 1 March 2026, specialist consultations, including dermatology, are covered at 80% of the scheduled fee on all plans if you have a valid referral from your GP. Without a referral, specialist consultations are not covered [4.2a]. A GP referral is valid for 12 months from the date it is issued, or for the number of visits written on it, whichever ends first [4.4].\\n\\nKind regards,\\nHarbourline Support\", \"internal_note\": \"Refund request, not submitted. Policy number: HM-20418 (Plus, active, Dana Okafor). Charge date: 3 December (year not given). Amount: $128.50. Reason: premium charged twice on the same day, refund of the duplicate requested [9.1, 9.2]. Coverage question answered: dermatology is covered at 80% with a valid GP referral from 1 March 2026 [4.2a], and the referral is valid for 12 months or the number of visits written on it [4.4].\"}, \"draft_hash\": \"f6011cdbf82b0221\"}, \"message\": \"Draft saved for human review. Nothing was written.\"}",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "error": null
+}
