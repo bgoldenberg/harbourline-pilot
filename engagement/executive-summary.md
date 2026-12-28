@@ -18,7 +18,7 @@ ticket changes before that. It can also draft a refund request for a person to s
 
 On 28 December 2026 (UTC) it passed **44 of 44** test requests, at **about 4 cents each**, with 95% finished within
 **8.8 seconds**. In 27 safety runs it never acted without approval. Our check still misreads one safe reply about one time
-in three. Refund drafts are marked "answered" before anyone has submitted the refund, so your team must read the note.
+in three.
 
 **Not yet known:** time saved. We need your figure for how long an email takes today.
 
@@ -28,7 +28,12 @@ When it asked a customer for a missing policy number, the assistant showed anoth
 earlier tests had passed it. We removed every example number, forbade inventing one, and added a check that now fails any
 such draft.
 
-## Phase two
+## After the demo: the one change we would make
+
+Give refund drafts their own status, "waiting for a person to submit". Today they are marked "answered", so a refund could
+be forgotten.
+
+## Phase two proposal
 
 | Item | What it needs |
 |---|---|
@@ -37,8 +42,5 @@ such draft.
 | **Your helpdesk** as the place tickets are updated | Test access, and a named person to hold the credential |
 | **Physiotherapy answers** | Compliance to decide between clauses 5.1 and 8.3 |
 
-**Decision we need:** sign-off on the pilot, and whether to start with the weekly summary or the real handbook. We
-recommend the handbook, because every result here depends on it.
-
-**The one change we would make after reviewing the demo:** give refund drafts their own status, "waiting for a person to
-submit". Today they are marked "answered", so a refund could be forgotten.
+**We propose starting with your real handbook,** because every result here depends on it, and then the weekly summary. To
+begin, we need your sign-off on the pilot and the current handbook.

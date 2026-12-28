@@ -38,4 +38,4 @@ Each answer depends on something only Harbourline knows, and would change a line
 | --- | --- | --- |
 | Week 6 | Harbourline Operations asked for refund drafts that are never submitted, no quotes of clause 4.2, and a weekly summary of escalated tickets emailed to the claims manager | Answered on 2026-12-27: first two done, third declined for this pilot ([response](../engagement/change-request-response.md)) |
 | 2026-12-27 | Q-1 to Q-8: no answers received | Open, repeated in the [week 6 status update](status/week-6.md) |
-| 2026-12-27 | **Sign-off meeting** | **Pending. No date confirmed, and no sign-off has been given** |
+| 2026-12-27 | **Sign-off meeting** | **Pending.** The final submission asks for a date. No sign-off has been given |

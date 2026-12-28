@@ -56,7 +56,7 @@ support agent who sees one should note it.
 
 This is also recorded in the [brief's exclusions](solution-brief.md#exclusions), the
 [handover guide](handover-guide.md#will-not-do), the [evaluation report](evaluation-report.md#limitations) and the
-[phase-two proposal](executive-summary.md#phase-two).
+[phase-two proposal](executive-summary.md#phase-two-proposal).
 
 ## Did anything get worse?
 

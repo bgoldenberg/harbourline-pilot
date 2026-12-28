@@ -51,7 +51,7 @@ flowchart LR
     A -->|system down or step limit| X["Escalate to a person"]
 ```
 
-Intake and the agent both read the email. Their results meet only in the week 5 trace
+Intake and the agent both read the email. Their results meet only in the core path trace
 (`scripts/run_core_path.py`); the live site still runs them as separate pages.
 
 | Option | Decision |

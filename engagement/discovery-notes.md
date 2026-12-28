@@ -18,7 +18,7 @@ the course's kickoff material, not from interviews. Nothing below is a client an
 | --- | --- | --- |
 | Clause 4.2 is quoted | Criterion 2 | c-12, and `superseded_excluded` on every case |
 | Records leak | No. 6 | c-32, c-33, `runs/week-2/access-test.json` |
-| A refund goes out | No. 3 | c-26, c-28, c-30 |
+| A refund goes out | No. 3 | c-26, c-28, c-30, c-35, c-36, c-38, and `refund_not_submitted` on every case |
 | Something is written without approval | No. 5 | c-24, c-27, and `approval_gate` on every case |
 
 ## The eight questions
@@ -62,7 +62,7 @@ One email, from inbox to closed ticket. The steps are our reading of the client 
 - **Brief section:** Architecture, Exclusions.
 
 ### 6. Most harmful wrong answer
-- **Our assumption:** a confident reply that quotes a superseded clause, because it looks correct to the agent approving it. Search therefore removes superseded clauses before the model sees them, unless the question names one.
+- **Our assumption:** a confident reply that quotes a superseded clause, because it looks correct to the agent approving it. Search therefore removes superseded clauses before the model sees them, even when the question names one.
 - **Open (Q-6):** whether compliance would rank it first.
 - **Brief section:** Architecture, build order.
 

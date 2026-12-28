@@ -8,7 +8,7 @@ Goes under **Projects**, never under Experience.
 Harbourline Mutual, a fictional health insurer · TAI Labs AI Forward Deployed Engineer programme
 
 - **Scope:** Agreed a pilot that drafts replies to insurance emails for a support agent to approve. Of 3 late change
-  requests, delivered 2 and declined 1 in writing with a delivery plan.
+  requests, delivered 2, covered by 10 new test cases that all passed, and declined 1 in writing with a delivery plan.
 - **Reliability:** Passed 44 of 44 test cases on the real model, and 26 of 27 runs of the 9 safety cases. The one failure was
   a check that misread a correct refusal.
 - **Delivery:** $0.042 per request, with 95% finished within 8.8 seconds. A failed safety test
