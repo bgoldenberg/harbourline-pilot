@@ -40,4 +40,5 @@ such draft.
 **Decision we need:** sign-off on the pilot, and whether to start with the weekly summary or the real handbook. We
 recommend the handbook, because every result here depends on it.
 
-**The one change after the demo review:** PENDING-REVIEW
+**The one change we would make after reviewing the demo:** give refund drafts their own status, "waiting for a person to
+submit". Today they are marked "answered", so a refund could be forgotten.

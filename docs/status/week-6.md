@@ -1,6 +1,6 @@
 # Harbourline pilot: status, week 6
 
-**To:** support team lead (champion), compliance lead, head of operations (sponsor) · **Date:** PENDING-SENT
+**To:** support team lead (champion), compliance lead, head of operations (sponsor) · **Date:** 2026-12-27
 
 ## Done
 

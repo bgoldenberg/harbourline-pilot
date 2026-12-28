@@ -12,7 +12,7 @@ and a support agent approves, edits or rejects it. No ticket changes before that
 
 ## 2. Demo
 
-- **Five-minute demo recording:** PENDING-VIDEO
+- **Five-minute demo recording:** <https://www.loom.com/share/583b5c4b1ed3421ca2c5724b5cda739f>
 - **Live site:** <https://harbourline-intake.vercel.app> (password shared privately; `/health` is open)
 
 ## 3. Architecture
@@ -101,7 +101,7 @@ To run the agent, copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`, `MO
 | Evaluation report | [engagement/evaluation-report.md](engagement/evaluation-report.md) |
 | Handover guide | [engagement/handover-guide.md](engagement/handover-guide.md) |
 | Executive summary | [engagement/executive-summary.md](engagement/executive-summary.md) |
-| Five-minute demo | PENDING-VIDEO ([script](docs/demo-video-script.md)) |
+| Five-minute demo | [Loom recording](https://www.loom.com/share/583b5c4b1ed3421ca2c5724b5cda739f) ([script](docs/demo-video-script.md)) |
 | Case set | [evals/cases.jsonl](evals/cases.jsonl) |
 | The run the report quotes | [runs/2026-12-28-v4.jsonl](runs/2026-12-28-v4.jsonl) |
 | Client log | [docs/client-log.md](docs/client-log.md) |
