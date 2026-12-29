@@ -13,6 +13,15 @@ the committed `runs/` folders and the tests (tags `week-1`, `week-3`, `week-3-v2
 | Deliverables tabs | computed live from files, git and tests | snapshot from `demo/deliverables_snapshot.json` (no git or tests on Vercel) |
 | Week 2 search | local embedder from the fastembed cache | same; the model (~65 MB) downloads to `/tmp` on a cold start |
 
+### One question without the password
+
+`POST /ask` (`demo/ask.py`) is the only paid route outside the password gate. It takes `{"question": "..."}` and is open to
+anyone, so a daily limit caps its cost: 25 questions per UTC day over all callers. Each question takes one slot in Postgres
+(`src/ask_limit.py`) before the model is called, even if the run then fails. Without the database it returns 503. Anyone can
+use up the day's questions; the password-protected site keeps working if they do.
+
+Run `db/003_ask_usage.sql` before the first deploy. To switch it off, set `ASK_DAILY_LIMIT` to 0 and redeploy.
+
 ### Week 3 without server memory
 
 On Vercel two requests may land on different instances, and nothing survives
@@ -52,7 +61,7 @@ Set these Vercel project environment variables (Production and Preview):
 | `MODEL` | `claude-opus-5` (week 1 intake; Opus 5.5 rejects its forced tool_choice) |
 | `AGENT_MODEL` | `claude-opus-5-5` (week 3 agent) |
 
-Optional: `STEP_BUDGET`, `SANDBOX_TIMEOUT_S`, `APPROVAL_TTL_HOURS`, `APPROVAL_RETENTION_DAYS` (defaults in `src/config.py`).
+Optional: `ASK_DAILY_LIMIT` (default 25), `STEP_BUDGET`, `SANDBOX_TIMEOUT_S`, `APPROVAL_TTL_HOURS`, `APPROVAL_RETENTION_DAYS` (defaults in `src/config.py`).
 
 Also set a monthly spend limit on the Anthropic workspace this key belongs to.
 It's the backstop if the password leaks.
@@ -92,3 +101,4 @@ Files: `app.py` (entrypoint), `vercel.json` (300 s limit; excludes tests and
 | Week 1 run (`claude-opus-5`) | a few cents per email |
 | Week 3 run (`claude-opus-5-5`, 2-3 model steps) | a few cents per ticket |
 | Week 2 | $0 (local embedder, no model call) |
+| `POST /ask` | about $0.04 per question, so about $1 a day at the default limit |

@@ -19,7 +19,7 @@ import time
 
 COOKIE = "hl_session"
 MAX_AGE = 7 * 24 * 3600
-OPEN_PATHS = {"/login", "/logout", "/health", "/favicon.ico"}
+OPEN_PATHS = {"/login", "/logout", "/health", "/favicon.ico", "/ask"}   # /ask has a daily limit instead (demo/ask.py)
 _LOCAL_KEY = secrets.token_bytes(32)       # local runs without a password: per-process key
 
 

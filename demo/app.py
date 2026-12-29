@@ -41,6 +41,7 @@ from pydantic import BaseModel, Field  # noqa: E402
 from src.config import Config, ConfigError, load_config  # noqa: E402
 from src.deliverables import EMAILS_DIR, EXPECTED, build, check_expectations  # noqa: E402
 from src.deliverables_w23 import build_week2, build_week3  # noqa: E402
+from demo import ask  # noqa: E402
 from demo import gate  # noqa: E402
 from demo import reviewer  # noqa: E402
 from demo.week4 import router as week4_router  # noqa: E402
@@ -61,14 +62,15 @@ app.include_router(weeks_router)
 app.include_router(week4_router)
 app.include_router(week5_router)
 app.include_router(reviewer.router)
+app.include_router(ask.router)
 
 
 # ---------------------------------------------------------------- access gate (hosted)
 
 @app.middleware("http")
 async def require_login(request: Request, call_next):
-    """With DEMO_PASSWORD set, everything except /login and /health needs the
-    signed session cookie. Week 1 and week 3 runs spend API credit."""
+    """With DEMO_PASSWORD set, everything except /login, /health and /ask needs the
+    signed session cookie. Week 1 and week 3 runs spend API credit. /ask is open, with a daily limit."""
     path = request.url.path
     if gate.on_vercel() and not gate.enabled() and path != "/health":
         # Fail closed: a hosted deployment without a password would expose paid runs.

@@ -25,6 +25,7 @@ Settings come from the environment: `.env` locally, project settings on Vercel. 
 | `STEP_BUDGET` | 8 | Model calls per ticket before it goes to a person |
 | `SANDBOX_CREDENTIAL` | `sbx_c1003_demo` | The sandbox id. Reads one synthetic customer, and cannot read billing |
 | `DATABASE_URL`, `DEMO_PASSWORD`, `SESSION_SECRET` | secret | Hosted site only ([details](../docs/deploy.md)) |
+| `ASK_DAILY_LIMIT` | 25 | Questions a day for `POST /ask`, which is open to anyone ([details](../docs/deploy.md#one-question-without-the-password)). 0 switches it off |
 | Active prompt | `prompts/ACTIVE` | One line naming the prompt file in use |
 
 ## Monitor

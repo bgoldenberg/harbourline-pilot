@@ -178,6 +178,11 @@ def load_approval_config() -> ApprovalConfig:
     )
 
 
+def load_ask_daily_limit() -> int:
+    """Questions per UTC day that POST /ask answers, over all callers. 0 = switched off."""
+    return _int("ASK_DAILY_LIMIT", 25, 0)
+
+
 def require_agent_model(cfg: AgentConfig) -> str:
     """The agent model name, or a ConfigError naming the missing variable."""
     if not cfg.agent_model:

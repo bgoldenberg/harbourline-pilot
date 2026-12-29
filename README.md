@@ -91,6 +91,20 @@ To run the agent, copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`, `MO
 | The release gate on that run | `python scripts/gate.py runs/<run>.jsonl` |
 | Five sample emails through the intake step | `python scripts/run_samples.py --check` |
 
+### Ask one question
+
+`POST /ask` takes one question and returns the draft reply. It needs no password.
+
+```bash
+curl -s https://harbourline-intake.vercel.app/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "My policy is HM-20418. My GP referred me to a dermatologist. Is the visit covered?"}'
+```
+
+The reply has `answer`, `status`, `clauses`, `internal_note`, `steps` and `remaining_today`. The draft is not saved or sent.
+All callers share a daily limit of 25 questions, then get a 429 until 00:00 UTC. HM-20418 is the synthetic policy to use; without a
+policy number, the assistant asks for one.
+
 ## 8. Deliverables
 
 | Item | Where |
